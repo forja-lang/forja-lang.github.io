@@ -10,19 +10,19 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-brick-wall"/></svg> Plantilla</span></div>
-    <pre><code><span class="kw">clase</span> Nombre &lbrace;
+    <pre><code><span class="kw">clase</span> Nombre &#123;
     campo1
     campo2
 
-    <span class="kw">constructor</span>(param1, param2) &lbrace;
+    <span class="kw">constructor</span>(param1, param2) &#123;
         <span class="kw">este</span>.campo1 = param1
         <span class="kw">este</span>.campo2 = param2
-    &rbrace;
+    &#125;
 
-    <span class="kw">funcion</span> metodo() &lbrace;
+    <span class="kw">funcion</span> metodo() &#123;
         <span class="co">// usar este.campo</span>
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>Ejemplo completo</h2>
@@ -31,33 +31,33 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-graduation-cap"/></svg> Clase Estudiante</span></div>
-    <pre><code><span class="kw">clase</span> Estudiante &lbrace;
+    <pre><code><span class="kw">clase</span> Estudiante &#123;
     nombre
     edad
 
-    <span class="kw">constructor</span>(n, e) &lbrace;
+    <span class="kw">constructor</span>(n, e) &#123;
         <span class="kw">este</span>.nombre = n
         <span class="kw">este</span>.edad = e
-    &rbrace;
+    &#125;
 
-    <span class="kw">funcion</span> presentarse() &lbrace;
+    <span class="kw">funcion</span> presentarse() &#123;
         <span class="fn">escribir</span>(<span class="st">"Hola, soy "</span> + <span class="kw">este</span>.nombre +
                 <span class="st">" y tengo "</span> + <span class="kw">este</span>.edad + <span class="st">" años"</span>)
-    &rbrace;
+    &#125;
 
-    <span class="kw">funcion</span> esMayorDeEdad() -> <span class="ty">Booleano</span> &lbrace;
+    <span class="kw">funcion</span> esMayorDeEdad() -> <span class="ty">Booleano</span> &#123;
         <span class="kw">retornar</span> <span class="kw">este</span>.edad >= 18
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="co">// Uso</span>
 <span class="kw">variable</span> alumno = <span class="kw">nuevo</span> Estudiante(<span class="st">"Ana"</span>, 20)
 alumno.presentarse()
 <span class="co">// → Hola, soy Ana y tengo 20 años</span>
 
-<span class="kw">si</span> (alumno.esMayorDeEdad()) &lbrace;
+<span class="kw">si</span> (alumno.esMayorDeEdad()) &#123;
     <span class="fn">escribir</span>(<span class="st">"Es mayor de edad"</span>)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>Keyword <code>este</code></h2>
@@ -76,17 +76,17 @@ alumno.presentarse()
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg> Instanciación posicional</span></div>
-    <pre><code><span class="kw">clase</span> Persona &lbrace;
+    <pre><code><span class="kw">clase</span> Persona &#123;
     nombre
-    <span class="kw">constructor</span>(nombre) &lbrace;
+    <span class="kw">constructor</span>(nombre) &#123;
         <span class="kw">este</span>.nombre = nombre
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
-<span class="kw">clase</span> Punto &lbrace;
+<span class="kw">clase</span> Punto &#123;
     x
     <span class="kw">y</span>
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> p = <span class="kw">nuevo</span> <span class="fn">Persona</span>(<span class="st">&quot;Juan&quot;</span>)    <span class="co">// constructor posicional</span>
 <span class="kw">variable</span> q = <span class="kw">nuevo</span> <span class="fn">Punto</span>()            <span class="co">// sin constructor</span>
@@ -100,18 +100,18 @@ alumno.presentarse()
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-building-2"/></svg> Struct-literal</span></div>
-    <pre><code><span class="kw">clase</span> Persona &lbrace;
+    <pre><code><span class="kw">clase</span> Persona &#123;
     nombre
     edad
-&rbrace;
+&#125;
 
 <span class="co">// Inicialización con llaves y nombres de campo</span>
-<span class="kw">variable</span> p = <span class="kw">nuevo</span> Persona &lbrace; nombre: <span class="st">"Ana"</span>, edad: 25 &rbrace;
+<span class="kw">variable</span> p = <span class="kw">nuevo</span> Persona &#123; nombre: <span class="st">"Ana"</span>, edad: 25 &#125;
 <span class="fn">escribir</span>(p.nombre) <span class="co">// → "Ana"</span>
 <span class="fn">escribir</span>(p.edad)   <span class="co">// → 25</span></code></pre>
   </div>
 
-  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> La sintaxis struct-literal <code>nuevo Clase &lbrace; campo: valor &rbrace;</code> es especialmente útil cuando la clase tiene muchos campos. El orden de los campos no importa y el código resulta más legible.</div>
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> La sintaxis struct-literal <code>nuevo Clase &#123; campo: valor &#125;</code> es especialmente útil cuando la clase tiene muchos campos. El orden de los campos no importa y el código resulta más legible.</div>
 
   <h2>Clase sin constructor</h2>
 
@@ -119,10 +119,10 @@ alumno.presentarse()
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg> Punto 2D</span></div>
-    <pre><code><span class="kw">clase</span> Punto &lbrace;
+    <pre><code><span class="kw">clase</span> Punto &#123;
     x
     y
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> p = <span class="kw">nuevo</span> Punto()
 <span class="fn">escribir</span>(p.x)  <span class="co">// → nulo (no inicializado)</span></code></pre>
@@ -134,20 +134,20 @@ alumno.presentarse()
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-dna"/></svg> Rasgo + Clase</span></div>
-    <pre><code><span class="kw">rasgo</span> Volador &lbrace;
+    <pre><code><span class="kw">rasgo</span> Volador &#123;
     <span class="kw">funcion</span> <span class="fn">volar</span>() -> <span class="ty">Texto</span>
-&rbrace;
+&#125;
 
-<span class="kw">clase</span> Pajaro &lbrace;
+<span class="kw">clase</span> Pajaro &#123;
     nombre
-    <span class="kw">constructor</span>(n) &lbrace; <span class="kw">este</span>.nombre = n &rbrace;
-&rbrace;
+    <span class="kw">constructor</span>(n) &#123; <span class="kw">este</span>.nombre = n &#125;
+&#125;
 
-<span class="kw">implementa</span> Volador <span class="kw">para</span> Pajaro &lbrace;
-    <span class="kw">funcion</span> <span class="fn">volar</span>() -> <span class="ty">Texto</span> &lbrace;
+<span class="kw">implementa</span> Volador <span class="kw">para</span> Pajaro &#123;
+    <span class="kw">funcion</span> <span class="fn">volar</span>() -> <span class="ty">Texto</span> &#123;
         <span class="kw">retornar</span> <span class="kw">este</span>.nombre + <span class="st">" vuela"</span>
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Los rasgos se definen con <code>rasgo</code> y se implementan con <code>implementa ... para</code>. Son equivalentes a <code>trait</code> e <code>impl ... for</code> en Rust.</div>
@@ -156,11 +156,11 @@ alumno.presentarse()
 
   <table>
     <tr><th>Forja</th><th>Rust generado</th></tr>
-    <tr><td><code>clase X &lbrace; ... &rbrace;</code></td><td><code>struct X &lbrace; ... &rbrace;</code> + <code>impl X &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>constructor(p) &lbrace; ... &rbrace;</code></td><td><code>fn nuevo(p: String) -> Self &lbrace; ... &rbrace;</code></td></tr>
+    <tr><td><code>clase X &#123; ... &#125;</code></td><td><code>struct X &#123; ... &#125;</code> + <code>impl X &#123; ... &#125;</code></td></tr>
+    <tr><td><code>constructor(p) &#123; ... &#125;</code></td><td><code>fn nuevo(p: String) -> Self &#123; ... &#125;</code></td></tr>
     <tr><td><code>este.campo</code></td><td><code>self.campo</code></td></tr>
     <tr><td><code>nuevo X(args)</code></td><td><code>X::nuevo(args)</code></td></tr>
-    <tr><td><code>nuevo X &lbrace; campo: val &rbrace;</code></td><td><code>X &lbrace; campo: val &rbrace;</code></td></tr>
+    <tr><td><code>nuevo X &#123; campo: val &#125;</code></td><td><code>X &#123; campo: val &#125;</code></td></tr>
     <tr><td><code>objeto.metodo()</code></td><td><code>objeto.metodo()</code></td></tr>
   </table>
 </Layout>

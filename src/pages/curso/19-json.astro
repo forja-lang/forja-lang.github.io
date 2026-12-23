@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 19 · JSON — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={19} />
   <h1>Día 19 · JSON</h1>
   <p class="lead">El módulo <code>std/json</code> permite convertir entre valores de Forja y texto JSON.</p>
 
@@ -21,14 +23,16 @@ import Layout from '../../layouts/Layout.astro';
   </div>
 
   <h2>Generar JSON</h2>
-  <p><code>stringificar(valor)</code> convierte un valor de Forja a texto JSON.</p>
+  <p><code>json.serializar(valor)</code> convierte un valor de Forja a texto JSON y devuelve un <code>Resultado</code>.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>generar.fa</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"std/json"</span>
 
 <span class="kw">variable</span> datos = &#123;<span class="st">"nombre"</span>: <span class="st">"Ana"</span>, <span class="st">"edad"</span>: <span class="st">30</span>&#125;
-<span class="kw">variable</span> texto = <span class="fn">stringificar</span>(datos)
-<span class="fn">escribir</span>(texto)</code></pre>
+<span class="kw">coincidir</span> (json.<span class="fn">serializar</span>(datos)) &#123;
+    <span class="kw">caso</span> Ok(texto) -> &#123; <span class="fn">escribir</span>(texto) &#125;
+    <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
+&#125;</code></pre>
   </div>
 
   <div class="info">
@@ -36,9 +40,9 @@ import Layout from '../../layouts/Layout.astro';
   </div>
 
   <div class="warning">
-    <strong>Ejercicio del día:</strong> creá un mapa con dos claves, convertilo a JSON con <code>stringificar</code> y mostralo.
+    <strong>Ejercicio del día:</strong> creá un mapa con dos claves, convertilo a JSON con <code>json.serializar</code> y mostralo.
     <br /><a href="/curso/solucionario/#dia-19">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/20-pruebas/">Día 20 · Pruebas →</a></p>
+  <CursoPie dia={19} />
 </Layout>

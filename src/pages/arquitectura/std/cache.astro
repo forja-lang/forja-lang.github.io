@@ -1,0 +1,22 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo cache (stdlib) — Forja">
+  <h1>Módulo <code>cache</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/cache.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Caché de valores de texto sobre Redis (std/redis).</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>crear_cache(cliente_redis, prefijo: Texto)</code></td><td>Crea cache</td></tr>
+    <tr><td><code>obtener_cache(c, clave: Texto)</code></td><td>Valor cacheado o nulo si no existe.</td></tr>
+    <tr><td><code>guardar(c, clave: Texto, valor: Texto, segundos: Entero)</code></td><td>Guarda un valor de texto por `segundos` (0 = sin vencimiento).</td></tr>
+    <tr><td><code>borrar(c, clave: Texto)</code></td><td>Borra la clave; verdadero si existía.</td></tr>
+    <tr><td><code>recordar(c, clave: Texto, segundos: Entero, calcular)</code></td><td>Devuelve el valor cacheado o calcula, guarda y devuelve el nuevo.</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/cache.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

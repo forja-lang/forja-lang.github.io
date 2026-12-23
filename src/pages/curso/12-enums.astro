@@ -1,42 +1,61 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
-<Layout title="Día 12 · Tipos enumerados — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+<Layout title="Día 12 · Tipos algebraicos — Curso Forja">
+  <CursoBarra dia={12} />
   <h1>Día 12 · Tipos enumerados</h1>
-  <p class="lead">Un <strong>tipo enumerado</strong> representa un valor que puede ser una de varias opciones. En Forja se modelan con <code>constante</code> para las variantes y se comparan con <code>si</code> o <code>coincidir</code>.</p>
+  <p class="lead">Un <strong>tipo algebraico</strong> representa un valor que puede ser una de varias variantes. En Forja se declara con <code>tipo</code> y se procesa con <code>coincidir</code>.</p>
 
-  <h2>Variantes con constantes</h2>
-  <p>La forma más directa de representar un conjunto cerrado de opciones es declarar una <code>constante</code> por cada variante.</p>
+  <h2>Variantes simples</h2>
+  <p>Las variantes sin datos se escriben separadas por <code>|</code>:</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>enums.fa</span></div>
-    <pre><code><span class="kw">constante</span> NORTE = <span class="st">0</span>
-<span class="kw">constante</span> SUR = <span class="st">1</span>
-<span class="kw">constante</span> ESTE = <span class="st">2</span>
-<span class="kw">constante</span> OESTE = <span class="st">3</span>
+    <pre><code><span class="kw">tipo</span> <span class="ty">Direccion</span> = Norte | Sur | Este | Oeste
 
-<span class="kw">variable</span> d = NORTE</code></pre>
+<span class="kw">variable</span> d = Norte
+
+<span class="kw">funcion</span> <span class="fn">describir</span>(dir) -> <span class="ty">Texto</span> &#123;
+    <span class="kw">coincidir</span> (dir) &#123;
+        <span class="kw">caso</span> Norte -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el norte"</span> &#125;
+        <span class="kw">caso</span> Sur -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el sur"</span> &#125;
+        <span class="kw">caso</span> Este -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el este"</span> &#125;
+        <span class="kw">caso</span> Oeste -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el oeste"</span> &#125;
+    &#125;
+&#125;
+
+<span class="fn">escribir</span>(<span class="fn">describir</span>(d))   <span class="co">// Hacia el norte</span></code></pre>
   </div>
 
-  <p>Las variantes se usan directamente por su nombre y se comparan con <code>==</code>.</p>
-
   <h2>Variantes con datos</h2>
-  <p>Cuando cada variante necesita transportar valores, se usa un <strong>mapa</strong> con una clave <code>"tipo"</code> que identifica la variante y claves adicionales para los datos.</p>
+  <p>Cada variante puede transportar uno o más valores:</p>
   <div class="code-block-wrapper">
-    <div class="code-header"><span>variantes.fa</span></div>
-    <pre><code><span class="kw">variable</span> circulo = &#123;<span class="st">"tipo"</span>: <span class="st">"circulo"</span>, <span class="st">"radio"</span>: <span class="st">2.5</span>&#125;
-<span class="kw">variable</span> rectangulo = &#123;<span class="st">"tipo"</span>: <span class="st">"rectangulo"</span>, <span class="st">"ancho"</span>: <span class="st">3.0</span>, <span class="st">"alto"</span>: <span class="st">4.0</span>&#125;</code></pre>
+    <div class="code-header"><span>figuras.fa</span></div>
+    <pre><code><span class="kw">tipo</span> <span class="ty">Figura</span> = Circulo(<span class="ty">Decimal</span>) | Rectangulo(<span class="ty">Decimal</span>, <span class="ty">Decimal</span>)
+
+<span class="kw">funcion</span> <span class="fn">area</span>(f) -> <span class="ty">Decimal</span> &#123;
+    <span class="kw">coincidir</span> (f) &#123;
+        <span class="kw">caso</span> Circulo(radio) -> &#123; <span class="kw">retornar</span> <span class="st">3.1416</span> * radio * radio &#125;
+        <span class="kw">caso</span> Rectangulo(ancho, alto) -> &#123; <span class="kw">retornar</span> ancho * alto &#125;
+    &#125;
+&#125;
+
+<span class="kw">variable</span> c = Circulo(<span class="st">2.0</span>)
+<span class="kw">variable</span> r = Rectangulo(<span class="st">3.0</span>, <span class="st">4.0</span>)
+<span class="fn">escribir</span>(<span class="fn">area</span>(c))
+<span class="fn">escribir</span>(<span class="fn">area</span>(r))   <span class="co">// 12.0</span></code></pre>
   </div>
 
   <div class="info">
-    <strong>Tip:</strong> los mapas con clave <code>"tipo"</code> se procesan comparando esa clave con <code>si</code> / <code>sino si</code> (día 13) para tratar cada variante de forma clara.
+    <strong>Tip:</strong> el compilador comprueba que <code>coincidir</code> cubra todas las variantes (<strong>exhaustividad</strong>). Si falta una, avisa al compilar.
   </div>
 
   <div class="warning">
-    <strong>Ejercicio del día:</strong> define las constantes <code>ACTIVO</code>, <code>INACTIVO</code> y <code>SUSPENDIDO</code>. Crea una variable <code>estado = SUSPENDIDO</code> y mostrá un mensaje distinto según su valor.
+    <strong>Ejercicio del día:</strong> declarar un <code>tipo Estado = Activo | Inactivo | Suspendido</code>, crear <code>estado = Suspendido</code> y mostrar un mensaje distinto según su valor con <code>coincidir</code>.
     <br /><a href="/curso/solucionario/#dia-12">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/13-coincidir/">Día 13 · Pattern matching →</a></p>
+  <CursoPie dia={12} />
 </Layout>

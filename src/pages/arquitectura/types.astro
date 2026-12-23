@@ -19,7 +19,7 @@ import Layout from '../../layouts/Layout.astro';
   </table>
 
   <h2>Modo estricto</h2>
-  <p><code>set_estricto</code> / <code>con_estricto</code> activan el modo estricto: <code>nulo</code> explícito en tipos no anulables, llamadas a funciones no declaradas y ownership estricto. La CLI lo enciende con <code>estricto: verdadero</code> en <code>forja.yaml</code>.</p>
+  <p><code>fijar_estricto</code> / <code>con_estricto</code> activan el modo estricto: <code>nulo</code> explícito en tipos no anulables, llamadas a funciones no declaradas, ownership estricto, constantes que desbordan <code>i64</code>, división por cero constante e índices constantes fuera de arreglos literales o inmutables. La CLI lo enciende con <code>estricto: verdadero</code> en <code>forja.yaml</code>.</p>
 
   <h2>Quién lo consume</h2>
   <p><a href="/arquitectura/ir/">forja-ir</a>, <a href="/arquitectura/bytecode/">forja-bytecode</a> y <a href="/arquitectura/vm/">forja-vm</a>. La CLI y el LSP lo invocan a través de <code>forja</code>.</p>

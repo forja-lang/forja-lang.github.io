@@ -34,7 +34,7 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
     <div id="output" class="output" style={`min-height:${alto}px`}>
       <span class="placeholder">Presioná <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Ejecutar para correr el código</span>
     </div>
-    <canvas id="forja-canvas" class="gui-canvas" width="600" height="400" hidden></canvas>
+    <div id="forja-gui" class="gui-salida" hidden></div>
   </div>
 </div>
 
@@ -58,7 +58,6 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
       <button class="example-btn" data-code='tipo Forma = Circulo(Decimal) | Rectangulo(Decimal, Decimal)\nfuncion area(f: Forma) -> Decimal &#123;\n    coincidir (f) &#123;\n        caso Circulo(r) -> &#123; retornar 3.14159 * r * r &#125;\n        caso Rectangulo(a, b) -> &#123; retornar a * b &#125;\n    &#125;\n&#125;\nescribir(area(Circulo(2.0)))\nescribir(area(Rectangulo(3.0, 4.0)))'>Enums y match</button>
       <button class="example-btn" data-code='variable arr = [5, 2, 9, 1, 7, 3]\nvariable n = longitud(arr)\npara (variable i = 0; i < n; i = i + 1) &#123;\n    para (variable j = 0; j < n - i - 1; j = j + 1) &#123;\n        si (arr[j] > arr[j + 1]) &#123;\n            variable tmp = arr[j]\n            arr[j] = arr[j + 1]\n            arr[j + 1] = tmp\n        &#125;\n    &#125;\n&#125;\nescribir(arr)'>Ordenamiento</button>
       <button class="example-btn" data-code='funcion es_primo(n) &#123;\n    si (n < 2) &#123; retornar falso &#125;\n    variable i = 2\n    mientras (i * i <= n) &#123;\n        si (n % i == 0) &#123; retornar falso &#125;\n        i = i + 1\n    &#125;\n    retornar verdadero\n&#125;\npara (variable i = 1; i <= 20; i = i + 1) &#123;\n    si (es_primo(i)) &#123; escribir(i + " es primo") &#125;\n&#125;'>Primos</button>
-      <button class="example-btn" data-code='importar gui\nvariable contador = 0\nfuncion incrementar() -> Texto &#123;\n    contador = contador + 1\n    retornar ""\n&#125;\nfuncion main() &#123;\n    columna(\n        titulo("Contador"),\n        escribir(contador),\n        boton("Incrementar", &incrementar)\n    )\n&#125;'>GUI: contador</button>
       <button class="example-btn" data-code='importar std/json\nfuncion ejecutar() -> Resultado<Texto, ErrorJSON> &#123;\n    variable datos = &#123;"nombre": "Ana", "edad": 25, "activo": verdadero&#125;\n    variable texto = serializar(datos)?\n    escribir(texto)\n    variable recuperado = parsear(texto)?\n    escribir(recuperado["nombre"])\n    retornar Ok(texto)\n&#125;\nejecutar()'>JSON</button>
     </div>
   </>
@@ -228,14 +227,17 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
   .example-btn:hover {
     border-color: var(--fuego); color: var(--fuego-light); background: var(--fuego-bg);
   }
-  .gui-canvas {
+  .gui-salida {
     display: block;
     flex: none;
-    align-self: center;
+    align-self: stretch;
+    padding: .8rem;
     border-radius: 6px;
-    background: #fef7ff;
+    background: #fbfbf8;
+    color: #1c1c1e;
+    overflow: auto;
   }
-  .gui-canvas[hidden] { display: none; }
+  .gui-salida[hidden] { display: none; }
   @media (max-width: 768px) { .playground-layout { grid-template-columns: 1fr; } }
 
 </style>
@@ -245,13 +247,6 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
 
   let wasmLoaded: boolean = false;
   let forjaWasm: any = null;
-  let guiWasmLoaded: boolean = false;
-  let forjaWasmGui: any = null;
-  let guiError: string | null = null;
-
-  // Los builtins de GUI (columna, fila, titulo, boton…) sólo existen en el
-  // runtime GUI: un programa así no produce salida en la VM.
-  const RE_GUI = /\b(columna|fila|pila|titulo|boton)\s*\(/;
 
   async function cargarWASM() {
     try {
@@ -271,20 +266,6 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
     }
   }
 
-  async function cargarWASMGUI() {
-    try {
-      // @ts-ignore
-      forjaWasmGui = await import('../wasm/forja_wasm_gui.js');
-      await forjaWasmGui.default();
-      guiWasmLoaded = true;
-      console.log('Forja WASM GUI cargado exitosamente');
-    } catch (e: any) {
-      console.warn('Forja WASM GUI no disponible:', e.message);
-      guiError = e.message;
-      guiWasmLoaded = false;
-    }
-  }
-
   function initPlayground() {
     const codigo = document.getElementById('codigo') as HTMLTextAreaElement;
     if (!codigo || codigo.dataset.listo === '1') return;
@@ -297,7 +278,7 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
     const btnClear = document.getElementById('btnClear') as HTMLButtonElement;
     const liveSwitch = document.getElementById('liveSwitch') as HTMLInputElement;
     const editorHighlight = document.getElementById('editorHighlight') as HTMLPreElement;
-    const forjaCanvas = document.getElementById('forja-canvas') as HTMLCanvasElement;
+    const forjaGui = document.getElementById('forja-gui') as HTMLDivElement;
     let liveTimeout: any = null;
 
     if (!output || !status || !btnRun || !btnExpand || !btnClear || !liveSwitch) {
@@ -318,20 +299,9 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
       editorHighlight.scrollLeft = codigo.scrollLeft;
     }
 
-    function ajustarCanvas() {
-      const layout = forjaCanvas.closest('.playground-layout');
-      const panel = forjaCanvas.closest('.output-panel') as HTMLElement | null;
-      // forzar reflow para leer dimensiones actualizadas tras expandir/colapsar
-      if (layout) void layout.offsetHeight;
-      const header = panel?.querySelector('.panel-header');
-      const w = panel ? panel.clientWidth - 2 : 600;
-      const h = panel ? panel.clientHeight - (header?.offsetHeight ?? 40) - 2 : 400;
-      forjaCanvas.width = Math.max(320, w);
-      forjaCanvas.height = Math.max(240, h);
-    }
 
     function mostrarOutput(texto: string) {
-      forjaCanvas.hidden = true;
+      forjaGui.hidden = true;
       output.hidden = false;
       output.innerHTML = '';
       if (!texto) {
@@ -350,17 +320,13 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
     function ejecutar() {
       const source = codigo.value.trim();
       if (!source) {
-        forjaCanvas.hidden = true;
+        forjaGui.hidden = true;
         output.hidden = false;
         output.innerHTML = '<span class="stderr">No hay código para ejecutar</span>';
         return;
       }
-      if (RE_GUI.test(source)) {
-        ejecutarGUI();
-        return;
-      }
       setStatus('ejecutando...', 'status-running');
-      forjaCanvas.hidden = true;
+      forjaGui.hidden = true;
       output.hidden = false;
       output.innerHTML = '<span class="placeholder">Ejecutando...</span>';
 
@@ -387,64 +353,9 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
       }, 50);
     }
 
-    function ejecutarGUI() {
-      const source = codigo.value.trim();
-      if (!source) {
-        forjaCanvas.hidden = true;
-        output.hidden = false;
-        output.innerHTML = '<span class="stderr">No hay código para ejecutar</span>';
-        return;
-      }
-      if (!RE_GUI.test(source)) {
-        setStatus('sin GUI', 'status-error');
-        forjaCanvas.hidden = true;
-        output.hidden = false;
-        output.innerHTML = '<span class="stderr">Este código no arma una interfaz. Usá los builtins de GUI (columna, fila, titulo, boton…) dentro de main().</span>';
-        return;
-      }
-
-      setStatus('renderizando GUI...', 'status-running');
-      ajustarCanvas();
-
-      setTimeout(async () => {
-        try {
-          if (!(guiWasmLoaded && forjaWasmGui && typeof forjaWasmGui.ejecutar_gui === 'function')) {
-            setStatus('sin GUI WASM', 'status-error');
-            forjaCanvas.hidden = true;
-            output.hidden = false;
-            output.innerHTML =
-              '<span class="stderr">El runtime GUI no cargó' +
-              (guiError ? ': ' + guiError : '') +
-              '</span>';
-            return;
-          }
-          const inicio = performance.now();
-          const resultado = forjaWasmGui.ejecutar_gui('forja-canvas', source);
-          const tiempoMs = (performance.now() - inicio).toFixed(2);
-          if (resultado === 'ok') {
-            output.hidden = true;
-            forjaCanvas.hidden = false;
-            setStatus(tiempoMs + ' ms', 'status-timing');
-          } else {
-            forjaCanvas.hidden = true;
-            output.hidden = false;
-            setStatus(resultado, 'status-error');
-            output.innerHTML = '<span class="stderr">' + resultado + '</span>';
-          }
-        } catch (err: any) {
-          guiWasmLoaded = false;
-          guiError = err.message;
-          setStatus('error GUI', 'status-error');
-          forjaCanvas.hidden = true;
-          output.hidden = false;
-          output.innerHTML = '<span class="stderr">' + err.message + '</span>';
-        }
-      }, 50);
-    }
-
     function limpiar() {
       codigo.value = '';
-      forjaCanvas.hidden = true;
+      forjaGui.hidden = true;
       output.hidden = false;
       output.innerHTML = '<span class="placeholder">Editor limpiado</span>';
       setStatus('listo', 'status-idle');
@@ -453,7 +364,7 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
 
     function cargarEjemplo(code: string) {
       codigo.value = code.replace(/\\n/g, '\n');
-      forjaCanvas.hidden = true;
+      forjaGui.hidden = true;
       output.hidden = false;
       output.innerHTML = '<span class="placeholder">Código cargado</span>';
       actualizarHighlight();
@@ -491,14 +402,6 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
       // haya refloweado el layout tras agregar/quitar .is-expanded.
       requestAnimationFrame(() => requestAnimationFrame(() => {
         actualizarHighlight();
-        // Resetear el canvas a un tamaño mínimo primero, para que ajustarCanvas
-        // lea las dimensiones reales del panel (no las expandidas anteriores).
-        forjaCanvas.width = 1;
-        forjaCanvas.height = 1;
-        ajustarCanvas();
-        if (!forjaCanvas.hidden && typeof forjaWasmGui?.rerenderizar === 'function') {
-          forjaWasmGui.rerenderizar('forja-canvas');
-        }
       }));
     });
 
@@ -509,10 +412,7 @@ const { alto = 350, mostrarEjemplos = true } = Astro.props;
       });
     });
 
-    Promise.all([
-      cargarWASM(),
-      cargarWASMGUI(),
-    ]).then(() => {
+    cargarWASM().then(() => {
       actualizarHighlight();
       if (codigo.value.trim() && liveSwitch.checked) ejecutar();
     });

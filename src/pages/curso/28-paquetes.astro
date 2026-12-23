@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 28 · Paquetes y dependencias — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={28} />
   <h1>Día 28 · Paquetes y dependencias</h1>
   <p class="lead">Forja tiene un gestor de paquetes integrado: crea proyectos, añade dependencias y publica tus propias librerías.</p>
 
@@ -30,7 +32,7 @@ cd mi_proyecto</code></pre>
   </div>
 
   <div class="info">
-    <strong>Tip:</strong> el registro local guarda índice y tarballs firmados; la publicación remota está en desarrollo (ver <a href="/roadmap/">roadmap</a>).
+    <strong>Tip:</strong> el registro guarda índice y paquetes firmados y puede publicarse/servirse por HTTP (<code>forja registro-server</code>); revisá <code>forja.lock</code> para fijar versiones y hashes.
   </div>
 
   <div class="warning">
@@ -38,5 +40,5 @@ cd mi_proyecto</code></pre>
     <br /><a href="/curso/solucionario/#dia-28">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/29-rendimiento/">Día 29 · Rendimiento →</a></p>
+  <CursoPie dia={28} />
 </Layout>

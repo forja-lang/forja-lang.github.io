@@ -1,0 +1,27 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo trabajos (stdlib) — Forja">
+  <h1>Módulo <code>trabajos</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/trabajos.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Cola de trabajos en segundo plano sobre Redis (listas + reintentos).</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>cola(cliente_redis, nombre: Texto, max_intentos: Entero)</code></td><td>cola</td></tr>
+    <tr><td><code>cola_con_retraso(cliente_redis, nombre: Texto, max_intentos: Entero, retraso_ms: Entero)</code></td><td>cola con retraso</td></tr>
+    <tr><td><code>encolar(c, trabajo)</code></td><td>Encola un trabajo (mapa). Devuelve falso si no se pudo serializar.</td></tr>
+    <tr><td><code>sacar(c)</code></td><td>Saca el trabajo más viejo (LPUSH + RPOP = FIFO). Nulo si la cola está vacía.</td></tr>
+    <tr><td><code>sacar_bloqueante(c, espera_segundos: Entero)</code></td><td>Saca con BRPOP: espera hasta `espera_segundos` si la cola está vacía.</td></tr>
+    <tr><td><code>pendientes(c)</code></td><td>pendientes</td></tr>
+    <tr><td><code>fallidos(c)</code></td><td>fallidos</td></tr>
+    <tr><td><code>reintentar(c, mut trabajo, motivo: Texto)</code></td><td>Devuelve el trabajo a la cola con el intento incrementado. `max_intentos` cuenta REINTENTOS: con 2, el trabajo se reintenta dos veces y al tercer fallo va a la lista de fallidos.</td></tr>
+    <tr><td><code>procesar(c, manejador, maximo: Entero)</code></td><td>Procesa hasta `maximo` trabajos (o hasta vaciar). Devuelve cuántos sacó.  `manejador(trabajo)`: nulo o verdadero → hecho cualquier otra cosa → se reintenta, usando el valor como motivo</td></tr>
+    <tr><td><code>procesar_bloqueante(c, manejador, maximo: Entero, espera_segundos: Entero)</code></td><td>Como `procesar`, pero si la cola está vacía espera con BRPOP hasta `espera_segundos` (0 = sin límite). Devuelve cuántos trabajos procesó.</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/trabajos.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

@@ -5,7 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 <Layout title="Ownership y préstamos — Forja">
   <h1>Ownership y préstamos</h1>
 
-  <p>Forja incorpora los conceptos de <strong>ownership</strong> (propiedad) y <strong>préstamos</strong> (borrowing) de Rust, adaptados al español. Este sistema previene errores de memoria <strong>sin necesidad de un garbage collector</strong>, verificando las reglas en tiempo de compilación.</p>
+  <p>Forja incorpora los conceptos de <strong>ownership</strong> (propiedad) y <strong>préstamos</strong> (borrowing) de Rust, adaptados al español. El <strong>Borrow Checker</strong> verifica préstamos, mutabilidad y ámbitos en tiempo de compilación; además, en tiempo de ejecución la VM y el AOT usan un <strong>GC conservador</strong> para administrar la memoria dinámica. Con <code>estricto: verdadero</code> en <code>forja.yaml</code> los chequeos de tipos y ownership son más exigentes.</p>
 
   <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg> <strong>Idea central:</strong> Cada valor tiene un <strong>único dueño</strong>. Cuando asignás una variable a otra, la propiedad se transfiere (move). Si solo querés prestarla, usá <code>&</code>.</div>
 
@@ -50,9 +50,9 @@ contador = contador + 1   <span class="co">// OK OK: es mutable</span>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Referencia inmutable</span></div>
-    <pre><code><span class="kw">funcion</span> mostrar(<span class="kw">prestado</span> valor) &lbrace;
+    <pre><code><span class="kw">funcion</span> mostrar(<span class="kw">prestado</span> valor) &#123;
     <span class="fn">escribir</span>(<span class="st">"El valor es: "</span> + valor)
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> dato = 100
 mostrar(dato)                          <span class="co">// presta dato a la función</span>
@@ -67,10 +67,10 @@ mostrar(dato)                          <span class="co">// presta dato a la func
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Referencia mutable</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">duplicar</span>(<span class="kw">prestado</span> <span class="kw">mut</span> valor) -&gt; <span class="ty">Entero</span> &lbrace;
+    <pre><code><span class="kw">funcion</span> <span class="fn">duplicar</span>(<span class="kw">prestado</span> <span class="kw">mut</span> valor) -&gt; <span class="ty">Entero</span> &#123;
     valor = valor * <span class="nu">2</span>    <span class="co">// se puede modificar</span>
     <span class="kw">retornar</span> valor
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> x = <span class="nu">5</span>
 <span class="fn">escribir</span>(<span class="fn">duplicar</span>(&amp;<span class="kw">mut</span> x))     <span class="co">// pasamos &amp;mut explícitamente → 10</span>
@@ -106,9 +106,9 @@ contador = contador + 1
 <span class="fn">escribir</span>(<span class="st">"Valor de x: "</span> + x)
 
 <span class="co">// Función con parámetro prestado</span>
-<span class="kw">funcion</span> mostrar(<span class="kw">prestado</span> valor) &lbrace;
+<span class="kw">funcion</span> mostrar(<span class="kw">prestado</span> valor) &#123;
     <span class="fn">escribir</span>(<span class="st">"El valor es: "</span> + valor)
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> dato = 100
 mostrar(dato)
@@ -127,5 +127,5 @@ mostrar(dato)
     <tr><td><code>prestado mut param</code></td><td><code>param: &mut Tipo</code></td></tr>
   </table>
 
-  <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>Estado actual:</strong> El Borrow Checker de Forja está operativo para verificar declaración de variables, mutabilidad y ámbitos. El tracking completo de movimientos (move) para tipos no-Copy está en desarrollo activo. La keyword <code><span class="kw">prestado</span></code> en parámetros de función habilita el borrowing explícito.</div>
+  <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>Estado actual:</strong> el Borrow Checker de Forja está operativo para verificar declaración de variables, mutabilidad, préstamos y ámbitos (por ejemplo, no podés leer una variable mientras tiene un préstamo mutable activo). El tracking completo de movimientos (move) automáticos está en desarrollo; la keyword <code><span class="kw">prestado</span></code> en parámetros habilita el borrowing explícito. La memoria dinámica se gestiona con GC conservador en runtime.</div>
 </Layout>

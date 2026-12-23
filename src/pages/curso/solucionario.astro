@@ -113,43 +113,37 @@ import Layout from '../../layouts/Layout.astro';
   <h2 id="dia-12">Día 12 · Tipos enumerados</h2>
   <div class="code-block-wrapper">
     <div class="code-header"><span>solucion.fa</span></div>
-    <pre><code><span class="kw">constante</span> ACTIVO = <span class="st">0</span>
-<span class="kw">constante</span> INACTIVO = <span class="st">1</span>
-<span class="kw">constante</span> SUSPENDIDO = <span class="st">2</span>
+    <pre><code><span class="kw">tipo</span> <span class="ty">Estado</span> = Activo | Inactivo | Suspendido
 
-<span class="kw">variable</span> estado = SUSPENDIDO
+<span class="kw">variable</span> estado = Suspendido
 
-<span class="kw">si</span> (estado == ACTIVO) &#123;
-    <span class="fn">escribir</span>(<span class="st">"Activo"</span>)
-&#125; <span class="kw">sino</span> <span class="kw">si</span> (estado == INACTIVO) &#123;
-    <span class="fn">escribir</span>(<span class="st">"Inactivo"</span>)
-&#125; <span class="kw">sino</span> &#123;
-    <span class="fn">escribir</span>(<span class="st">"Suspendido"</span>)
+<span class="kw">coincidir</span> (estado) &#123;
+    <span class="kw">caso</span> Activo -> &#123; <span class="fn">escribir</span>(<span class="st">"Activo"</span>) &#125;
+    <span class="kw">caso</span> Inactivo -> &#123; <span class="fn">escribir</span>(<span class="st">"Inactivo"</span>) &#125;
+    <span class="kw">caso</span> Suspendido -> &#123; <span class="fn">escribir</span>(<span class="st">"Suspendido"</span>) &#125;
 &#125;</code></pre>
   </div>
 
   <h2 id="dia-13">Día 13 · Pattern matching</h2>
   <div class="code-block-wrapper">
     <div class="code-header"><span>solucion.fa</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">area</span>(f) &#123;
-    <span class="kw">variable</span> tipo = f[<span class="st">"tipo"</span>]
-    <span class="kw">si</span> (tipo == <span class="st">"circulo"</span>) &#123;
-        <span class="kw">retornar</span> <span class="st">3.1416</span> * f[<span class="st">"radio"</span>] * f[<span class="st">"radio"</span>]
-    &#125; <span class="kw">sino</span> <span class="kw">si</span> (tipo == <span class="st">"rectangulo"</span>) &#123;
-        <span class="kw">retornar</span> f[<span class="st">"ancho"</span>] * f[<span class="st">"alto"</span>]
-    &#125; <span class="kw">sino</span> &#123;
-        <span class="kw">retornar</span> <span class="st">0.0</span>
+    <pre><code><span class="kw">tipo</span> <span class="ty">Figura</span> = Circulo(<span class="ty">Decimal</span>) | Rectangulo(<span class="ty">Decimal</span>, <span class="ty">Decimal</span>)
+
+<span class="kw">funcion</span> <span class="fn">area</span>(f) -> <span class="ty">Decimal</span> &#123;
+    <span class="kw">coincidir</span> (f) &#123;
+        <span class="kw">caso</span> Circulo(radio) -> &#123; <span class="kw">retornar</span> <span class="st">3.1416</span> * radio * radio &#125;
+        <span class="kw">caso</span> Rectangulo(ancho, alto) -> &#123; <span class="kw">retornar</span> ancho * alto &#125;
     &#125;
 &#125;
 
-<span class="kw">variable</span> forma = &#123;<span class="st">"tipo"</span>: <span class="st">"rectangulo"</span>, <span class="st">"ancho"</span>: <span class="st">3.0</span>, <span class="st">"alto"</span>: <span class="st">4.0</span>&#125;
+<span class="kw">variable</span> forma = Rectangulo(<span class="st">3.0</span>, <span class="st">4.0</span>)
 <span class="fn">escribir</span>(<span class="fn">area</span>(forma))   <span class="co">// 12.0</span></code></pre>
   </div>
 
   <h2 id="dia-14">Día 14 · Genéricos</h2>
   <div class="code-block-wrapper">
     <div class="code-header"><span>solucion.fa</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">ultimo</span>&lt;<span class="ty">T</span>&gt;(lista) &#123;
+    <pre><code><span class="kw">funcion</span> <span class="fn">ultimo</span>&lt;<span class="ty">T</span>&gt;(lista: <span class="ty">Arreglo</span>&lt;T&gt;) -> T &#123;
     <span class="kw">retornar</span> lista[<span class="fn">longitud</span>(lista) - <span class="st">1</span>]
 &#125;
 
@@ -176,7 +170,10 @@ import Layout from '../../layouts/Layout.astro';
     <span class="kw">funcion</span> <span class="fn">area</span>() &#123;
         <span class="kw">retornar</span> <span class="kw">este</span>.lado * <span class="kw">este</span>.lado
     &#125;
-&#125;</code></pre>
+&#125;
+
+<span class="kw">variable</span> c = <span class="kw">nuevo</span> <span class="ty">Cuadrado</span>(<span class="st">4.0</span>)
+<span class="fn">escribir</span>(c.<span class="fn">area</span>())   <span class="co">// 16.0</span></code></pre>
   </div>
 
   <h2 id="dia-16">Día 16 · Resultado y Opción</h2>
@@ -202,8 +199,8 @@ import Layout from '../../layouts/Layout.astro';
     <span class="kw">retornar</span> <span class="st">"Bienvenido, "</span> + nombre
 &#125;</code></pre>
   </div>
-  <div class="code-block-wrapper">
-    <div class="code-header"><span>main.fa</span></div>
+  <div class="code-block-wrapper" data-sin-ejecutar>
+    <div class="code-header"><span>main.fa (junto a saludos.fa en el mismo directorio)</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"saludos"</span>
 
 <span class="kw">funcion</span> main() &#123;
@@ -212,20 +209,29 @@ import Layout from '../../layouts/Layout.astro';
   </div>
 
   <h2 id="dia-18">Día 18 · Archivos</h2>
-  <div class="code-block-wrapper">
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span>solucion.fa</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"std/archivo"</span>
 
-<span class="kw">funcion</span> main() &#123;
+<span class="kw">funcion</span> <span class="fn">main</span>() &#123;
     <span class="kw">variable</span> texto = <span class="st">""</span>
     <span class="kw">variable</span> i = <span class="st">1</span>
     <span class="kw">mientras</span> (i &lt;= <span class="st">5</span>) &#123;
         texto = texto + <span class="fn">a_texto</span>(i) + <span class="st">"\n"</span>
         i = i + <span class="st">1</span>
     &#125;
-    <span class="fn">escribir_archivo</span>(<span class="st">"numeros.txt"</span>, texto)
-    <span class="fn">escribir</span>(<span class="fn">leer_archivo</span>(<span class="st">"numeros.txt"</span>))
-&#125;</code></pre>
+    <span class="kw">coincidir</span> (archivo.<span class="fn">escribir_archivo</span>(<span class="st">"numeros.txt"</span>, texto)) &#123;
+        <span class="kw">caso</span> Ok(_) -> &#123;
+            <span class="kw">coincidir</span> (archivo.<span class="fn">leer_archivo</span>(<span class="st">"numeros.txt"</span>)) &#123;
+                <span class="kw">caso</span> Ok(contenido) -> &#123; <span class="fn">escribir</span>(contenido) &#125;
+                <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
+            &#125;
+        &#125;
+        <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
+    &#125;
+&#125;
+
+<span class="fn">main</span>()</code></pre>
   </div>
 
   <h2 id="dia-19">Día 19 · JSON</h2>
@@ -233,10 +239,15 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span>solucion.fa</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"std/json"</span>
 
-<span class="kw">funcion</span> main() &#123;
+<span class="kw">funcion</span> <span class="fn">main</span>() &#123;
     <span class="kw">variable</span> libro = &#123; <span class="st">"titulo"</span>: <span class="st">"Forja"</span>, <span class="st">"anio"</span>: <span class="st">2025</span> &#125;
-    <span class="fn">escribir</span>(<span class="fn">stringificar</span>(libro))
-&#125;</code></pre>
+    <span class="kw">coincidir</span> (json.<span class="fn">serializar</span>(libro)) &#123;
+        <span class="kw">caso</span> Ok(texto) -> &#123; <span class="fn">escribir</span>(texto) &#125;
+        <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
+    &#125;
+&#125;
+
+<span class="fn">main</span>()</code></pre>
   </div>
 
   <h2 id="dia-20">Día 20 · Pruebas</h2>
@@ -310,76 +321,106 @@ import Layout from '../../layouts/Layout.astro';
 &#125;</code></pre>
   </div>
 
-  <h2 id="dia-24">Día 24 · GUI</h2>
+  <h2 id="dia-24">Día 24 · UI inmediata nativa</h2>
   <div class="code-block-wrapper">
     <div class="code-header"><span>solucion.fa</span></div>
-    <pre><code><span class="kw">importar</span> <span class="st">"gui"</span>
+    <pre><code><span class="kw">importar</span> <span class="st">"std/ui"</span>
 
-<span class="kw">funcion</span> al_pulsar() &#123;
-    <span class="fn">escribir</span>(<span class="st">"clic"</span>)
+<span class="kw">funcion</span> main() &#123;
+    <span class="kw">variable</span> contador = <span class="st">0</span>
+    <span class="kw">si</span> (!<span class="fn">ui.iniciar</span>(<span class="st">"Demo"</span>, <span class="st">480</span>, <span class="st">320</span>)) &#123; <span class="kw">retornar</span> &#125;
+    <span class="kw">mientras</span> (<span class="fn">ui.abierta</span>()) &#123;
+        <span class="fn">ui.cuadro</span>()
+        <span class="fn">ui.titulo_ventana</span>(<span class="st">"Demo"</span>)
+        <span class="fn">ui.etiqueta</span>(<span class="st">"Clics: "</span> + <span class="fn">a_texto</span>(contador))
+        <span class="kw">si</span> (<span class="fn">ui.boton_clic</span>(<span class="st">"Saludar"</span>)) &#123; contador = contador + <span class="st">1</span> &#125;
+        <span class="fn">ui.progreso</span>(contador / <span class="st">10.0</span>)
+        <span class="fn">ui.fin_cuadro</span>()
+    &#125;
+    <span class="fn">ui.cerrar</span>()
 &#125;
 
-<span class="kw">funcion</span> main() &#123;
-    <span class="fn">tema_material</span>(<span class="st">"#6750A4"</span>, <span class="fn">columna</span>([
-        <span class="fn">texto_grande</span>(<span class="st">"Demo"</span>),
-        <span class="fn">texto_mediano</span>(<span class="st">"Pulsa el botón"</span>),
-        <span class="fn">boton</span>(<span class="st">"Pulsar"</span>, &#38;al_pulsar)
-    ]))
-&#125;</code></pre>
+<span class="fn">main</span>()</code></pre>
   </div>
+  <p>Se compila con <code>forja aot solucion.fa solucion.exe</code>.</p>
 
-  <h2 id="dia-25">Día 25 · GUI avanzada</h2>
+  <h2 id="dia-25">Día 25 · UI: layout, estilos y fotos</h2>
   <div class="code-block-wrapper">
     <div class="code-header"><span>solucion.fa</span></div>
-    <pre><code><span class="kw">importar</span> <span class="st">"gui"</span>
-
-<span class="kw">variable</span> contador = <span class="st">0</span>
-
-<span class="kw">funcion</span> incrementar() &#123; contador = contador + <span class="st">1</span> &#125;
-<span class="kw">funcion</span> decrementar() &#123; contador = contador - <span class="st">1</span> &#125;
+    <pre><code><span class="kw">importar</span> <span class="st">"std/ui"</span>
 
 <span class="kw">funcion</span> main() &#123;
-    <span class="fn">tema_material</span>(<span class="st">"#1565C0"</span>, <span class="fn">columna</span>([
-        <span class="fn">etiqueta_dinamica</span>(<span class="st">"contador"</span>),
-        <span class="fn">boton</span>(<span class="st">"+"</span>, &#38;incrementar),
-        <span class="fn">boton</span>(<span class="st">"−"</span>, &#38;decrementar)
-    ]))
+    <span class="kw">variable</span> activo = <span class="st">verdadero</span>
+    <span class="kw">variable</span> edad = <span class="st">30.0</span>
+    <span class="kw">si</span> (!<span class="fn">ui.iniciar</span>(<span class="st">"Grilla"</span>, <span class="st">1100</span>, <span class="st">640</span>)) &#123; <span class="kw">retornar</span> &#125;
+    <span class="kw">mientras</span> (<span class="fn">ui.abierta</span>()) &#123;
+        <span class="fn">ui.cuadro</span>()
+        <span class="fn">ui.centrar_columna</span>(<span class="st">1040.0</span>)
+        <span class="fn">ui.titulo_ventana</span>(<span class="st">"Grilla"</span>)
+        <span class="fn">ui.etiqueta</span>(<span class="st">"último cuadro: "</span> + <span class="fn">a_texto</span>(<span class="fn">ui.latencia_ms</span>()) + <span class="st">" ms"</span>)
+        <span class="fn">ui.fila_celdas</span>(<span class="st">3</span>)
+        <span class="fn">ui.tarjeta</span>(<span class="st">"Controles"</span>, <span class="st">0</span>)
+        activo = <span class="fn">ui.casilla</span>(<span class="st">"Activo"</span>, activo)
+        <span class="kw">si</span> (<span class="fn">ui.boton_clic</span>(<span class="st">"Guardar"</span>)) &#123; <span class="fn">ui.etiqueta</span>(<span class="st">"guardado"</span>) &#125;
+        <span class="fn">ui.fin_tarjeta</span>()
+        <span class="fn">ui.tarjeta</span>(<span class="st">"Entrada"</span>, <span class="st">0</span>)
+        edad = <span class="fn">ui.deslizador</span>(<span class="st">"Edad"</span>, edad, <span class="st">0.0</span>, <span class="st">100.0</span>)
+        <span class="fn">ui.progreso</span>(edad / <span class="st">100.0</span>)
+        <span class="fn">ui.fin_tarjeta</span>()
+        <span class="fn">ui.tarjeta</span>(<span class="st">"Datos"</span>, <span class="st">0</span>)
+        <span class="fn">ui.grafico_barras</span>([<span class="st">3</span>, <span class="st">7</span>, <span class="st">5</span>, <span class="st">9</span>, <span class="st">6</span>, <span class="st">8</span>], <span class="st">0.0</span>)
+        <span class="fn">ui.fin_tarjeta</span>()
+        <span class="fn">ui.fin_fila</span>()
+        <span class="fn">ui.fin_cuadro</span>()
+    &#125;
+    <span class="fn">ui.cerrar</span>()
 &#125;</code></pre>
   </div>
 
   <h2 id="dia-26">Día 26 · Red</h2>
-  <div class="code-block-wrapper">
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span>solucion.fa</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"std/servidor_web"</span>
 
-<span class="kw">funcion</span> responder(peticion) &#123;
-    <span class="kw">retornar</span> <span class="st">"OK"</span>
+<span class="kw">funcion</span> <span class="fn">main</span>() &#123;
+    <span class="kw">variable</span> servidor = <span class="kw">nuevo</span> <span class="ty">ServidorWeb</span>(<span class="st">3000</span>)
+    servidor_web.<span class="fn">registrar_obtener</span>(servidor, <span class="st">"/"</span>, func(peticion, respuesta) &#123;
+        servidor_web.<span class="fn">texto_plano</span>(respuesta, <span class="st">"OK"</span>)
+    &#125;)
+    servidor_web.<span class="fn">iniciar</span>(servidor)
 &#125;
 
-<span class="kw">funcion</span> main() &#123;
-    <span class="kw">variable</span> servidor = <span class="fn">crear_servidor</span>(<span class="st">3000</span>)
-    <span class="fn">obtener</span>(servidor, <span class="st">"/"</span>, &#38;responder)
-    <span class="fn">iniciar_servidor</span>(servidor)
-&#125;</code></pre>
+<span class="fn">main</span>()</code></pre>
   </div>
 
   <h2 id="dia-27">Día 27 · SQLite</h2>
-  <div class="code-block-wrapper">
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span>solucion.fa</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"std/sqlite"</span>
 
-<span class="kw">funcion</span> main() &#123;
-    <span class="kw">variable</span> db = <span class="fn">sqlite.abrir</span>(<span class="st">"tareas.db"</span>)
-    <span class="fn">sqlite.ejecutar</span>(db, <span class="st">"CREATE TABLE IF NOT EXISTS tareas (id INTEGER, descripcion TEXT)"</span>)
-    <span class="fn">sqlite.ejecutar</span>(db, <span class="st">"INSERT INTO tareas VALUES (1, 'Comprar')"</span>)
-    <span class="fn">sqlite.ejecutar</span>(db, <span class="st">"INSERT INTO tareas VALUES (2, 'Estudiar')"</span>)
-    <span class="kw">variable</span> filas = <span class="fn">sqlite.consultar</span>(db, <span class="st">"SELECT descripcion FROM tareas"</span>)
-    <span class="kw">variable</span> i = <span class="st">0</span>
-    <span class="kw">mientras</span> (i &lt; <span class="fn">longitud</span>(filas)) &#123;
-        <span class="fn">escribir</span>(filas[i][<span class="st">"descripcion"</span>])
-        i = i + <span class="st">1</span>
+<span class="kw">funcion</span> <span class="fn">main</span>() &#123;
+    <span class="kw">coincidir</span> (sqlite.<span class="fn">abrir</span>(<span class="st">"tareas.db"</span>)) &#123;
+        <span class="kw">caso</span> Ok(db) -> &#123;
+            sqlite.<span class="fn">ejecutar</span>(db, <span class="st">"CREATE TABLE IF NOT EXISTS tareas (id INTEGER, descripcion TEXT)"</span>)
+            sqlite.<span class="fn">ejecutar</span>(db, <span class="st">"INSERT INTO tareas VALUES (1, 'Comprar')"</span>)
+            sqlite.<span class="fn">ejecutar</span>(db, <span class="st">"INSERT INTO tareas VALUES (2, 'Estudiar')"</span>)
+            <span class="kw">coincidir</span> (sqlite.<span class="fn">consultar</span>(db, <span class="st">"SELECT descripcion FROM tareas"</span>)) &#123;
+                <span class="kw">caso</span> Ok(filas) -> &#123;
+                    <span class="kw">variable</span> i = <span class="st">0</span>
+                    <span class="kw">mientras</span> (i &lt; <span class="fn">longitud</span>(filas)) &#123;
+                        <span class="fn">escribir</span>(filas[i][<span class="st">"descripcion"</span>])
+                        i = i + <span class="st">1</span>
+                    &#125;
+                &#125;
+                <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
+            &#125;
+            sqlite.<span class="fn">cerrar</span>(db)
+        &#125;
+        <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
     &#125;
-&#125;</code></pre>
+&#125;
+
+<span class="fn">main</span>()</code></pre>
   </div>
 
   <h2 id="dia-28">Día 28 · Paquetes</h2>
@@ -406,17 +447,136 @@ cd mi_proyecto
   </div>
 
   <h2 id="dia-30">Día 30 · Proyecto final</h2>
-  <p>El proyecto final es abierto: se evalúa con la rúbrica del capítulo. Una solución de referencia completa combina:</p>
-  <ul>
-    <li>Una clase <code>Tarea</code> y constantes para el <code>Estado</code> (por ejemplo <code>PENDIENTE</code>, <code>EN_CURSO</code>, <code>HECHA</code>).</li>
-    <li>Persistencia con <code>std/sqlite</code>.</li>
-    <li>Interfaz con <code>gui</code> (columna, tarjeta, botones).</li>
-    <li>Manejo de errores con <code>Resultado</code>.</li>
-    <li>Pruebas con <code><span class="cmd">forja</span> <span class="sub">test</span></code>.</li> 
-  </ul>
-  <div class="info">
-    <strong>Consejo:</strong> consulta la <a href="/ejemplos/">galería de ejemplos</a> para ver apps completas de referencia.
-  </div>
+  <p>El proyecto final es abierto y se evalúa con la <a href="/curso/30-proyecto-final/">rúbrica del capítulo</a>. Esta es una solución de referencia completa: gestor de tareas con <code>std/ui</code> (AOT), persistencia en <code>tareas.json</code> con <code>std/archivo</code> + <code>std/json</code>, manejo de errores con <code>Resultado</code> y separación en funciones (cargar, serializar, guardar, eliminar). Compila con <code>forja aot tareas.fa tareas.exe</code> y puede correrse sin ventana con <code>FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 tareas.exe</code>.</p>
+  <div class="code-block-wrapper" data-sin-ejecutar>
+    <div class="code-header"><span>tareas.fa (solución de referencia)</span></div>
+    <pre><code>importar &quot;std/ui&quot;
+importar &quot;std/archivo&quot;
+importar &quot;std/json&quot;
 
+clase Tarea &#123;
+    descripcion: Texto
+    completada: Booleano
+
+    constructor(descripcion) &#123;
+        este.descripcion = descripcion
+        este.completada = falso
+    &#125;
+&#125;
+
+funcion cargar_tareas(ruta) -&gt; Arreglo&lt;Tarea&gt; &#123;
+    variable vacio = []
+    coincidir (archivo.leer_archivo(ruta)) &#123;
+        caso Ok(texto) -&gt; &#123;
+            coincidir (json.parsear(texto)) &#123;
+                caso Ok(datos) -&gt; &#123;
+                    variable tareas = []
+                    variable i = 0
+                    mientras (i &lt; longitud(datos)) &#123;
+                        variable item = datos[i]
+                        variable t = nuevo Tarea(item[&quot;descripcion&quot;])
+                        si (item[&quot;completada&quot;] == verdadero) &#123;
+                            t.completada = verdadero
+                        &#125;
+                        tareas.empujar(t)
+                        i = i + 1
+                    &#125;
+                    retornar tareas
+                &#125;
+                caso Error(e) -&gt; &#123; retornar vacio &#125;
+            &#125;
+        &#125;
+        caso Error(e) -&gt; &#123; retornar vacio &#125;
+    &#125;
+&#125;
+
+funcion tareas_a_datos(tareas) &#123;
+    variable datos = []
+    variable i = 0
+    mientras (i &lt; longitud(tareas)) &#123;
+        datos.empujar(&#123;
+            &quot;descripcion&quot;: tareas[i].descripcion,
+            &quot;completada&quot;: tareas[i].completada
+        &#125;)
+        i = i + 1
+    &#125;
+    retornar datos
+&#125;
+
+funcion guardar_tareas(ruta, tareas) -&gt; Booleano &#123;
+    coincidir (json.serializar(tareas_a_datos(tareas))) &#123;
+        caso Ok(texto) -&gt; &#123;
+            coincidir (archivo.escribir_archivo(ruta, texto)) &#123;
+                caso Ok(_) -&gt; &#123; retornar verdadero &#125;
+                caso Error(e) -&gt; &#123; retornar falso &#125;
+            &#125;
+        &#125;
+        caso Error(e) -&gt; &#123; retornar falso &#125;
+    &#125;
+&#125;
+
+funcion eliminar_tarea(tareas, indice) -&gt; Arreglo&lt;Tarea&gt; &#123;
+    variable resultado = []
+    variable i = 0
+    mientras (i &lt; longitud(tareas)) &#123;
+        si (i != indice) &#123;
+            resultado.empujar(tareas[i])
+        &#125;
+        i = i + 1
+    &#125;
+    retornar resultado
+&#125;
+
+funcion main() &#123;
+    variable ruta = &quot;tareas.json&quot;
+    variable tareas = cargar_tareas(ruta)
+    variable nueva = &quot;&quot;
+    variable aviso = &quot;&quot;
+    si (!ui.iniciar(&quot;Tareas&quot;, 640, 480)) &#123; retornar &#125;
+    mientras (ui.abierta()) &#123;
+        ui.cuadro()
+        ui.titulo_ventana(&quot;Tareas&quot;)
+        variable pendientes = 0
+        variable k = 0
+        mientras (k &lt; longitud(tareas)) &#123;
+            si (!tareas[k].completada) &#123; pendientes = pendientes + 1 &#125;
+            k = k + 1
+        &#125;
+        ui.etiqueta(&quot;Pendientes: &quot; + a_texto(pendientes) + &quot;   &quot; + aviso)
+        nueva = ui.campo_texto(&quot;Nueva tarea&quot;, nueva)
+        si (ui.boton_clic(&quot;Agregar&quot;) &amp;&amp; nueva != &quot;&quot;) &#123;
+            tareas.empujar(nuevo Tarea(nueva))
+            nueva = &quot;&quot;
+            si (!guardar_tareas(ruta, tareas)) &#123; aviso = &quot;no se pudo guardar&quot; &#125; sino &#123; aviso = &quot;&quot; &#125;
+        &#125;
+        ui.separador()
+        variable i = 0
+        mientras (i &lt; longitud(tareas)) &#123;
+            variable t = tareas[i]
+            variable estado = &quot;pendiente&quot;
+            si (t.completada) &#123; estado = &quot;hecha&quot; &#125;
+            ui.fila()
+            ui.etiqueta(a_texto(i + 1) + &quot;. &quot; + t.descripcion + &quot; (&quot; + estado + &quot;)&quot;)
+            si (ui.boton_clic(&quot;Hecha &quot; + a_texto(i))) &#123;
+                t.completada = !t.completada
+                si (!guardar_tareas(ruta, tareas)) &#123; aviso = &quot;no se pudo guardar&quot; &#125; sino &#123; aviso = &quot;&quot; &#125;
+            &#125;
+            si (ui.boton_clic(&quot;Borrar &quot; + a_texto(i))) &#123;
+                tareas = eliminar_tarea(tareas, i)
+                si (!guardar_tareas(ruta, tareas)) &#123; aviso = &quot;no se pudo guardar&quot; &#125; sino &#123; aviso = &quot;&quot; &#125;
+                i = i - 1
+            &#125;
+            ui.fin_fila()
+            i = i + 1
+        &#125;
+        ui.fin_cuadro()
+    &#125;
+    ui.cerrar()
+&#125;
+
+main()
+</code></pre>
+  </div>
+  <p>Ideas para ampliarlo: separar el modelo en un módulo propio (<code>importar "tareas_modelo"</code>), agregar pruebas <code>@test</code> para <code>eliminar_tarea</code> y el round-trip JSON, y añadir contratos <code>requiere</code>/<code>asegura</code> a las funciones puras.</p>
   <p class="nav-siguiente"><a href="/curso/">← Volver al índice del curso</a></p>
 </Layout>

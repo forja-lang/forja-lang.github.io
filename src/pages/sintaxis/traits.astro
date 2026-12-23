@@ -10,30 +10,30 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg> Sintaxis</span></div>
-    <pre><code><span class="kw">rasgo</span> NombreRasgo &lbrace;
+    <pre><code><span class="kw">rasgo</span> NombreRasgo &#123;
     <span class="kw">funcion</span> metodo1(param1: <span class="ty">Tipo</span>) -> <span class="ty">Retorno</span>
     <span class="kw">funcion</span> metodo2() <span class="co">// opcional: cuerpo por defecto</span>
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>Implementar un rasgo</h2>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-dna"/></svg> Implementación</span></div>
-    <pre><code><span class="kw">rasgo</span> Mostrar &lbrace;
+    <pre><code><span class="kw">rasgo</span> Mostrar &#123;
     <span class="kw">funcion</span> <span class="fn">mostrar</span>() -&gt; <span class="ty">Texto</span>
-&rbrace;
+&#125;
 
-<span class="kw">clase</span> Punto &lbrace;
+<span class="kw">clase</span> Punto &#123;
     x
-    <span class="kw">constructor</span>(x) &lbrace; <span class="kw">este</span>.x = x &rbrace;
-&rbrace;
+    <span class="kw">constructor</span>(x) &#123; <span class="kw">este</span>.x = x &#125;
+&#125;
 
-<span class="kw">implementa</span> Mostrar <span class="kw">para</span> Punto &lbrace;
-    <span class="kw">funcion</span> <span class="fn">mostrar</span>() -&gt; <span class="ty">Texto</span> &lbrace;
+<span class="kw">implementa</span> Mostrar <span class="kw">para</span> Punto &#123;
+    <span class="kw">funcion</span> <span class="fn">mostrar</span>() -&gt; <span class="ty">Texto</span> &#123;
         <span class="kw">retornar</span> <span class="st">&quot;Punto(&quot;</span> + <span class="kw">este</span>.x + <span class="st">&quot;)&quot;</span>
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="kw">variable</span> p = <span class="kw">nuevo</span> <span class="fn">Punto</span>(<span class="nu">3</span>)
 <span class="fn">escribir</span>(p.<span class="fn">mostrar</span>())</code></pre>
@@ -43,24 +43,24 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-graduation-cap"/></svg> Rasgos + Clases</span></div>
-    <pre><code><span class="kw">rasgo</span> Volador &lbrace;
+    <pre><code><span class="kw">rasgo</span> Volador &#123;
     <span class="kw">funcion</span> <span class="fn">volar</span>() -&gt; <span class="ty">Texto</span>
     <span class="kw">funcion</span> <span class="fn">aterrizar</span>() -&gt; <span class="ty">Texto</span>
-&rbrace;
+&#125;
 
-<span class="kw">clase</span> Pajaro &lbrace;
+<span class="kw">clase</span> Pajaro &#123;
     nombre
-    <span class="kw">constructor</span>(n) &lbrace; <span class="kw">este</span>.nombre = n &rbrace;
-&rbrace;
+    <span class="kw">constructor</span>(n) &#123; <span class="kw">este</span>.nombre = n &#125;
+&#125;
 
-<span class="kw">implementa</span> Volador <span class="kw">para</span> Pajaro &lbrace;
-    <span class="kw">funcion</span> <span class="fn">volar</span>() -&gt; <span class="ty">Texto</span> &lbrace;
+<span class="kw">implementa</span> Volador <span class="kw">para</span> Pajaro &#123;
+    <span class="kw">funcion</span> <span class="fn">volar</span>() -&gt; <span class="ty">Texto</span> &#123;
         <span class="kw">retornar</span> <span class="kw">este</span>.nombre + <span class="st">&quot; está volando...&quot;</span>
-    &rbrace;
-    <span class="kw">funcion</span> <span class="fn">aterrizar</span>() -&gt; <span class="ty">Texto</span> &lbrace;
+    &#125;
+    <span class="kw">funcion</span> <span class="fn">aterrizar</span>() -&gt; <span class="ty">Texto</span> &#123;
         <span class="kw">retornar</span> <span class="kw">este</span>.nombre + <span class="st">&quot; aterrizó&quot;</span>
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="kw">variable</span> p = <span class="kw">nuevo</span> <span class="fn">Pajaro</span>(<span class="st">&quot;Tweety&quot;</span>)
 <span class="fn">escribir</span>(p.<span class="fn">volar</span>())
@@ -71,9 +71,9 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Genéricos boundeados</span></div>
-    <pre><code><span class="kw">funcion</span> imprimir&lt;T&gt;(valor: T) &lbrace;
+    <pre><code><span class="kw">funcion</span> imprimir&lt;T&gt;(valor: T) &#123;
     <span class="fn">escribir</span>(valor)
-&rbrace;
+&#125;
 
 <span class="fn">imprimir</span>(<span class="st">&quot;texto&quot;</span>)
 <span class="fn">imprimir</span>(<span class="nu">42</span>)</code></pre>
@@ -85,9 +85,9 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg> Where</span></div>
-    <pre><code><span class="kw">funcion</span> procesar&lt;T&gt;(valor: T) -&gt; <span class="ty">Texto</span> &lbrace;
+    <pre><code><span class="kw">funcion</span> procesar&lt;T&gt;(valor: T) -&gt; <span class="ty">Texto</span> &#123;
     <span class="kw">retornar</span> <span class="st">&quot;procesado: &quot;</span> + valor
-&rbrace;
+&#125;
 
 <span class="fn">escribir</span>(<span class="fn">procesar</span>(<span class="st">&quot;dato&quot;</span>))</code></pre>
   </div>

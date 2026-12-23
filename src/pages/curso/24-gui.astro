@@ -1,46 +1,53 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
-<Layout title="Día 24 · Interfaces gráficas — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+<Layout title="Día 24 · UI inmediata nativa — Curso Forja">
+  <CursoBarra dia={24} />
   <h1>Día 24 · Interfaces gráficas</h1>
-  <p class="lead">Forja incluye un sistema de GUI nativa con Material You. Puedes construir ventanas y widgets directamente desde el lenguaje.</p>
+  <p class="lead">Forja incluye una UI inmediata nativa (<code>std/ui</code>) que se compila con <code>forja aot</code>. Cada cuadro describís los widgets y el runtime los dibuja; la latencia en milisegundos se muestra en la propia ventana.</p>
 
   <h2>Una app mínima</h2>
-  <p>Se importa el módulo <code>gui</code> y se describe la interfaz con funciones de layout como <code>columna</code>, <code>texto_grande</code> y <code>boton</code>.</p>
+  <p>Se importa <code>std/ui</code>, se inicia la ventana y se dibuja dentro del bucle <code>ui.abierta()</code>, cerrando cada cuadro con <code>ui.fin_cuadro()</code>.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>app.fa</span></div>
-    <pre><code><span class="kw">importar</span> <span class="st">"gui"</span>
+    <pre><code>importar "std/ui"
 
-<span class="kw">funcion</span> saludar() &#123;
-    <span class="fn">escribir</span>(<span class="st">"¡Hola!"</span>)
+funcion main() &#123;
+    variable contador = 0
+    si (!ui.iniciar("Mi app", 500, 360)) &#123; retornar &#125;
+    mientras (ui.abierta()) &#123;
+        ui.cuadro()
+        ui.centrar_columna(460.0)
+        ui.titulo_ventana("Mi primera app")
+        ui.etiqueta("Hola, Forja UI · cuadro " + a_texto(ui.frames()) + " · " + a_texto(ui.latencia_ms()) + " ms")
+        si (ui.boton_clic("Saludar")) &#123; contador = contador + 1 &#125;
+        ui.etiqueta("clics: " + a_texto(contador))
+        ui.fin_cuadro()
+    &#125;
+    ui.cerrar()
 &#125;
 
-<span class="kw">funcion</span> main() &#123;
-    <span class="fn">tema_material</span>(<span class="st">"#6750A4"</span>, <span class="fn">columna</span>([
-        <span class="fn">texto_grande</span>(<span class="st">"Mi primera app"</span>),
-        <span class="fn">espacio</span>(<span class="st">16</span>),
-        <span class="fn">texto_mediano</span>(<span class="st">"Hola, Forja GUI"</span>),
-        <span class="fn">boton</span>(<span class="st">"Saludar"</span>, &#38;saludar)
-    ]))
-&#125;</code></pre>
+main()</code></pre>
   </div>
 
-  <h2>Ejecutar la app</h2>
+  <h2>Compilar y ejecutar</h2>
   <div class="code-block-wrapper">
     <div class="code-header"><span>terminal</span></div>
-    <pre><code><span class="cmd">forja</span> <span class="sub">ejecutar</span> app.fa</code></pre>
+    <pre><code>forja aot app.fa app.exe
+./app.exe</code></pre>
   </div>
 
   <div class="info">
-    <strong>Tip:</strong> <code>tema_material(seed, contenido)</code> genera una paleta Material You completa a partir de un color semilla y envuelve el layout raíz. Si preferís un diseño listo, usá <code>tema_fluent(contenido)</code> (Windows 11) o <code>tema_liquid_glass(contenido)</code>; agregá el sufijo <code>_oscuro</code> para el modo oscuro.
+    <strong>Tip:</strong> <code>ui.titulo_ventana</code>, <code>ui.sub_titulo</code> y <code>ui.etiqueta</code> sirven para textos; <code>ui.boton_clic</code> devuelve <code>verdadero</code> cuando se suelta el clic adentro. Todo se puede re-estilizar con <code>ui.tema(...)</code> o la pila <code>ui.empujar_estilo()</code>/<code>ui.quitar_estilo()</code>. En CI se corre sin ventana con <code>FORJA_UI_HEADLESS=1</code> y <code>FORJA_UI_FRAMES=N</code>.
   </div>
 
   <div class="warning">
-    <strong>Ejercicio del día:</strong> crea una app con un título, un texto y un botón que imprima <code>"clic"</code> en consola al pulsarlo.
+    <strong>Ejercicio del día:</strong> agregá un botón que reste 1 al contador (sin bajar de 0) y una barra <code>ui.progreso(contador / 10.0)</code>.
     <br /><a href="/curso/solucionario/#dia-24">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/25-gui-avanzada/">Día 25 · GUI avanzada →</a></p>
+  <CursoPie dia={24} />
 </Layout>

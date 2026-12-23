@@ -1,0 +1,19 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo gzip (stdlib) — Forja">
+  <h1>Módulo <code>gzip</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/gzip.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Compresión gzip a Base64 (deflate almacenado, sin dependencias).</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>tamano_b64(b64: Texto)</code></td><td>Longitud en bytes del contenido decodificado de un Base64.</td></tr>
+    <tr><td><code>comprimir_b64(texto: Texto)</code></td><td>Devuelve un gzip válido del texto (UTF-8) codificado en Base64.</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/gzip.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

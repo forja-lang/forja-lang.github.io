@@ -1,0 +1,40 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo vista (stdlib) — Forja">
+  <h1>Módulo <code>vista</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/vista.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>HTML seguro y accesible armado con funciones (SSR).</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>escapar(texto: Texto)</code></td><td>escapar</td></tr>
+    <tr><td><code>crudo(html: Texto)</code></td><td>HTML que ya viene escapado (o generado por vos). No escapa nada.</td></tr>
+    <tr><td><code>atributo(nombre: Texto, valor)</code></td><td>` nombre="valor"` con el valor escapado. Con `valor` nulo no emite el atributo.</td></tr>
+    <tr><td><code>atributos(mapa)</code></td><td>Atributos desde un mapa: `&#123;"class": "x", "id": "y"&#125;`.</td></tr>
+    <tr><td><code>nodo(etiqueta: Texto, atributos_mapa, hijos_html: Texto)</code></td><td>Elemento con hijos YA renderizados (HTML de confianza).</td></tr>
+    <tr><td><code>nodo_texto(etiqueta: Texto, atributos_mapa, texto: Texto)</code></td><td>Elemento cuyo contenido es un texto que hay que escapar.</td></tr>
+    <tr><td><code>texto_nodo(texto)</code></td><td>texto nodo</td></tr>
+    <tr><td><code>encabezado(texto: Texto, nivel: Entero)</code></td><td>encabezado</td></tr>
+    <tr><td><code>parrafo(texto: Texto)</code></td><td>parrafo</td></tr>
+    <tr><td><code>enlace(url: Texto, etiqueta: Texto)</code></td><td>enlace</td></tr>
+    <tr><td><code>contenedor(hijos_html)</code></td><td>Envuelve hijos ya renderizados (los une sin separador).</td></tr>
+    <tr><td><code>lista_textos(textos)</code></td><td>Lista con ítems que se ESCAPAN (texto plano).</td></tr>
+    <tr><td><code>lista_html(items_html)</code></td><td>Lista con ítems que son HTML ya renderizado (de confianza).</td></tr>
+    <tr><td><code>lista_html_con_clases(items_html, clases)</code></td><td>Igual que `lista_html` pero cada ítem lleva una clase (`clases[i]`).</td></tr>
+    <tr><td><code>tabla_html(cabeceras_html, filas_html)</code></td><td>Tabla con celdas HTML ya renderizado.</td></tr>
+    <tr><td><code>tabla_textos(cabeceras, filas)</code></td><td>Tabla con celdas de texto plano (se escapan).</td></tr>
+    <tr><td><code>campo(nombre: Texto, valor: Texto, tipo: Texto, marcador: Texto, requerido: Logico)</code></td><td>Campo con `&lt;label for&gt;` (accesible) y `id`/`name` iguales.</td></tr>
+    <tr><td><code>csrf(token: Texto)</code></td><td>Campo oculto con el token CSRF.</td></tr>
+    <tr><td><code>boton(etiqueta: Texto, tipo: Texto)</code></td><td>boton</td></tr>
+    <tr><td><code>formulario(accion: Texto, metodo: Texto, hijos_html)</code></td><td>`formulario("/tareas", "post", [...])`</td></tr>
+    <tr><td><code>errores(mensajes)</code></td><td>errores</td></tr>
+    <tr><td><code>aviso(texto: Texto)</code></td><td>aviso</td></tr>
+    <tr><td><code>pagina(titulo_pagina: Texto, contenido: Texto, hoja_estilos: Texto)</code></td><td>Documento HTML5 con `lang`, viewport y una hoja de estilos opcional. `contenido` es HTML ya renderizado (por ejemplo con `contenedor`).</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/vista.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

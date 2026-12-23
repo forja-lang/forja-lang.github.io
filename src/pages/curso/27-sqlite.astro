@@ -1,35 +1,38 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 27 · SQLite — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={27} />
   <h1>Día 27 · SQLite</h1>
   <p class="lead">Forja integra SQLite de forma nativa para persistir datos estructurados sin dependencias externas.</p>
 
   <h2>Abrir una base de datos</h2>
-  <p>El módulo <code>std/sqlite</code> expone <code>sqlite.abrir</code> y <code>sqlite.ejecutar</code>.</p>
-  <div class="code-block-wrapper">
+  <p>El módulo <code>std/sqlite</code> expone <code>sqlite.abrir</code> (devuelve <code>Resultado</code>), <code>sqlite.ejecutar</code> y <code>sqlite.consultar</code> (también <code>Resultado</code>).</p>
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span>sqlite.fa</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"std/sqlite"</span>
 
-<span class="kw">funcion</span> main() &#123;
-    <span class="kw">variable</span> db = <span class="fn">sqlite.abrir</span>(<span class="st">"datos.db"</span>)
-    <span class="fn">sqlite.ejecutar</span>(db, <span class="st">"CREATE TABLE IF NOT EXISTS usuarios (id INTEGER, nombre TEXT)"</span>)
-&#125;</code></pre>
-  </div>
-
-  <h2>Insertar y consultar</h2>
-  <div class="code-block-wrapper">
-    <div class="code-header"><span>crud.fa</span></div>
-    <pre><code><span class="fn">sqlite.ejecutar</span>(db, <span class="st">"INSERT INTO usuarios VALUES (1, 'Ana')"</span>)
-<span class="fn">sqlite.ejecutar</span>(db, <span class="st">"INSERT INTO usuarios VALUES (2, 'Luis')"</span>)
-
-<span class="kw">variable</span> filas = <span class="fn">sqlite.consultar</span>(db, <span class="st">"SELECT nombre FROM usuarios"</span>)
-<span class="kw">variable</span> i = <span class="st">0</span>
-<span class="kw">mientras</span> (i &lt; <span class="fn">longitud</span>(filas)) &#123;
-    <span class="fn">escribir</span>(filas[i][<span class="st">"nombre"</span>])
-    i = i + <span class="st">1</span>
+<span class="kw">coincidir</span> (sqlite.<span class="fn">abrir</span>(<span class="st">"datos.db"</span>)) &#123;
+    <span class="kw">caso</span> Ok(db) -> &#123;
+        sqlite.<span class="fn">ejecutar</span>(db, <span class="st">"CREATE TABLE IF NOT EXISTS usuarios (id INTEGER, nombre TEXT)"</span>)
+        sqlite.<span class="fn">ejecutar</span>(db, <span class="st">"INSERT INTO usuarios VALUES (1, 'Ana')"</span>)
+        sqlite.<span class="fn">ejecutar</span>(db, <span class="st">"INSERT INTO usuarios VALUES (2, 'Luis')"</span>)
+        <span class="kw">coincidir</span> (sqlite.<span class="fn">consultar</span>(db, <span class="st">"SELECT nombre FROM usuarios"</span>)) &#123;
+            <span class="kw">caso</span> Ok(filas) -> &#123;
+                <span class="kw">variable</span> i = <span class="st">0</span>
+                <span class="kw">mientras</span> (i &lt; <span class="fn">longitud</span>(filas)) &#123;
+                    <span class="fn">escribir</span>(filas[i][<span class="st">"nombre"</span>])
+                    i = i + <span class="st">1</span>
+                &#125;
+            &#125;
+            <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
+        &#125;
+        sqlite.<span class="fn">cerrar</span>(db)
+    &#125;
+    <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
 &#125;</code></pre>
   </div>
 
@@ -42,5 +45,5 @@ import Layout from '../../layouts/Layout.astro';
     <br /><a href="/curso/solucionario/#dia-27">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/28-paquetes/">Día 28 · Paquetes y dependencias →</a></p>
+  <CursoPie dia={27} />
 </Layout>

@@ -10,7 +10,7 @@ import Layout from '../../layouts/Layout.astro';
   <table>
     <tr><th>Motor</th><th>Cómo funciona</th></tr>
     <tr><td><strong>ForjaFast</strong> (<code>vm_fast/</code>)</td><td>Intérprete de bytecode con <em>NaN tagging</em>, quickening y opcodes fusionados. Es el motor por defecto.</td></tr>
-    <tr><td><strong>JIT tiered</strong> (<code>jit_tiered.rs</code>)</td><td>Compila a código máquina x86-64 las funciones calientes y cae a ForjaFast si no puede.</td></tr>
+    <tr><td><strong>JIT tiered</strong> (<code>jit_tiered.rs</code>)</td><td>Orquesta la compilación en caliente a x86-64 por niveles/OSR; hoy <code>motor: jit</code> mantiene ForjaFast como respaldo seguro.</td></tr>
   </table>
   <p>La VM original <em>v1</em> se retiró en 0.9.0: hoy sólo existen estos dos motores.</p>
 
@@ -25,7 +25,7 @@ import Layout from '../../layouts/Layout.astro';
     <tr><td><code>vm_fast/gc_bridge.rs</code></td><td>Puente con el GC de <code>forja-runtime</code>.</td></tr>
     <tr><td><code>jit_tiered.rs</code></td><td>Umbrales de calentamiento, emisión de código y fallback.</td></tr>
     <tr><td><code>pgo.rs</code></td><td>Perfil de ejecución para optimizar en la segunda pasada.</td></tr>
-    <tr><td><code>module.rs</code></td><td>Resolución de módulos en runtime.</td></tr>
+    <tr><td><code>modulo.rs</code></td><td>Resolución de módulos, caché persistente de AST y metadatos.</td></tr>
     <tr><td><code>host_impl.rs</code></td><td>Implementación del trait <code>Host</code> del runtime.</td></tr>
     <tr><td><code>natives_vm/</code></td><td>Nativas que necesitan el intérprete (hot reload).</td></tr>
   </table>

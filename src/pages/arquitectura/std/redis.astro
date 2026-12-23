@@ -1,0 +1,51 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo redis (stdlib) — Forja">
+  <h1>Módulo <code>redis</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/redis.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Cliente Redis (protocolo RESP) sobre sockets TCP.</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>conectar(host: Texto, puerto: Entero)</code></td><td>Abre una conexión. Un puerto cerrado aborta con `conexion_rechazada` (el nativo lo informa): no hay reintentos todavía.</td></tr>
+    <tr><td><code>desconectar(cliente)</code></td><td>desconectar</td></tr>
+    <tr><td><code>reconectar(cliente)</code></td><td>Reconecta usando el host/puerto guardados en el cliente. Devuelve verdadero si el nuevo socket quedó activo.</td></tr>
+    <tr><td><code>comando_crudo(cliente, argumentos)</code></td><td>Envía un comando y devuelve la respuesta parseada completa: &#123;"tipo", "valor", "fin"&#125;. Devuelve nulo si la conexión se cerró.</td></tr>
+    <tr><td><code>fijar(cliente, clave: Texto, valor: Texto)</code></td><td>fijar</td></tr>
+    <tr><td><code>fijar_por_segundos(cliente, clave: Texto, valor: Texto, segundos: Entero)</code></td><td>fijar por segundos</td></tr>
+    <tr><td><code>traer(cliente, clave: Texto)</code></td><td>traer</td></tr>
+    <tr><td><code>eliminar(cliente, clave: Texto)</code></td><td>Elimina una clave y devuelve cuántas borró</td></tr>
+    <tr><td><code>existe(cliente, clave: Texto)</code></td><td>existe</td></tr>
+    <tr><td><code>expirar(cliente, clave: Texto, segundos: Entero)</code></td><td>expirar</td></tr>
+    <tr><td><code>segundos_de_vida(cliente, clave: Texto)</code></td><td>segundos de vida</td></tr>
+    <tr><td><code>incrementar(cliente, clave: Texto)</code></td><td>incrementar</td></tr>
+    <tr><td><code>incrementar_en(cliente, clave: Texto, delta: Entero)</code></td><td>incrementar en</td></tr>
+    <tr><td><code>hash_fijar(cliente, clave: Texto, campo: Texto, valor: Texto)</code></td><td>hash fijar</td></tr>
+    <tr><td><code>hash_obtener(cliente, clave: Texto, campo: Texto)</code></td><td>hash obtener</td></tr>
+    <tr><td><code>hash_obtener_todo(cliente, clave: Texto)</code></td><td>HGETALL como mapa. Los valores de un hash son texto.</td></tr>
+    <tr><td><code>hash_eliminar(cliente, clave: Texto, campo: Texto)</code></td><td>hash eliminar</td></tr>
+    <tr><td><code>lista_empujar(cliente, clave: Texto, valor: Texto)</code></td><td>lista empujar</td></tr>
+    <tr><td><code>lista_sacar(cliente, clave: Texto)</code></td><td>lista sacar</td></tr>
+    <tr><td><code>lista_largo(cliente, clave: Texto)</code></td><td>lista largo</td></tr>
+    <tr><td><code>lista_sacar_bloqueante(cliente, clave: Texto, espera_segundos: Entero)</code></td><td>`canal` es palabra reservada del lenguaje: por eso el parámetro se llama `nombre_canal`. RPOP bloqueante (BRPOP): espera hasta `espera_segundos` (0 = sin límite) a que haya un elemento. Devuelve el valor o nulo si venció/la conexión se cerró.</td></tr>
+    <tr><td><code>publicar(cliente, nombre_canal: Texto, mensaje: Texto)</code></td><td>publicar</td></tr>
+    <tr><td><code>ping(cliente)</code></td><td>ping</td></tr>
+    <tr><td><code>autenticar(cliente, clave: Texto)</code></td><td>autenticar</td></tr>
+    <tr><td><code>seleccionar(cliente, base: Entero)</code></td><td>seleccionar</td></tr>
+    <tr><td><code>recibir_crudo(cliente, max_bytes: Entero)</code></td><td>Lee bytes crudos del socket (para suscripciones: `SUBSCRIBE` + este bucle).</td></tr>
+    <tr><td><code>pool_crear(host: Texto, puerto: Entero, tamano: Entero)</code></td><td>pool crear</td></tr>
+    <tr><td><code>pool_tomar(pool)</code></td><td>Toma una conexión libre o abre una nueva si el pool está vacío.</td></tr>
+    <tr><td><code>subcadena_arreglo(a, ini: Entero, fin: Entero)</code></td><td>subcadena arreglo</td></tr>
+    <tr><td><code>pool_devolver(pool, cliente)</code></td><td>pool devolver</td></tr>
+    <tr><td><code>pool_cerrar(pool)</code></td><td>pool cerrar</td></tr>
+    <tr><td><code>suscribir(cliente, canales)</code></td><td>Se suscribe a uno o más canales; deja el socket sin timeout para esperar mensajes con `recibir_mensaje`.</td></tr>
+    <tr><td><code>desuscribir(cliente, canales)</code></td><td>desuscribir</td></tr>
+    <tr><td><code>recibir_mensaje(cliente)</code></td><td>Espera el próximo mensaje de una suscripción. Devuelve &#123;"canal": texto, "mensaje": texto&#125; o nulo si la conexión se cerró.</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/redis.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

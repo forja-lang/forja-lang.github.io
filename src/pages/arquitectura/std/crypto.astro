@@ -11,7 +11,7 @@ import Layout from '../../../layouts/Layout.astro';
   <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>bytes_aleatorios(n: Entero)</code></td><td>Genera n bytes criptográficamente aleatorios</td></tr>
+    <tr><td><code>bytes_aleatorios(n: Entero)</code></td><td>Genera n bytes criptográficamente aleatorios, devueltos en HEX (2 caracteres por byte). Así el valor es ASCII seguro para usar como id de sesión, token CSRF o sal.</td></tr>
     <tr><td><code>sal(n: Entero)</code></td><td>Genera n bytes de sal criptográfico (alias)</td></tr>
     <tr><td><code>igualdad_tiempo_constante(a: Texto, b: Texto)</code></td><td>Compara dos textos en tiempo constante (protege contra timing attacks)</td></tr>
     <tr><td><code>aes_encriptar(clave: Texto, iv: Texto, datos: Texto)</code></td><td>Cifra datos con AES-256-CBC clave: 32 bytes, iv: 16 bytes</td></tr>

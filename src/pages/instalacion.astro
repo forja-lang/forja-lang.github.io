@@ -58,7 +58,7 @@ import Layout from '../layouts/Layout.astro';
     <li><strong>Clonar el repositorio</strong> — Descargá el código fuente de Forja</li>
     <li><strong>Compilar</strong> — Usá Cargo para build en modo debug o release</li>
     <li><strong>Verificar</strong> — Comprobá que el binario funciona</li>
-    <li><strong>Ejecutar los tests</strong> — Corré la suite de ~50 tests</li>
+    <li><strong>Ejecutar los tests</strong> — Corré la suite del workspace con <code>cargo test --workspace</code></li>
     <li><strong>Probar con un ejemplo</strong> — Ejecutá tu primer programa</li>
   </ol>
 
@@ -86,10 +86,12 @@ import Layout from '../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Probar el binario</span></div>
-    <pre><code>.\target\release\forja.exe --help</code></pre>
+    <pre><code>./target/release/forja version        # Linux / macOS
+.\target\release\forja.exe version    # Windows (PowerShell)
+./target/release/forja ayuda          # lista de comandos</code></pre>
   </div>
 
-  <p>Deberías ver la ayuda completa del comando Forja con todas las opciones disponibles.</p>
+  <p>Deberías ver la ayuda completa del comando Forja (los comandos y la configuración se describen en <a href="/uso/">Uso del CLI</a>).</p>
 
   <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg> <strong>Pro tip:</strong> Agregá la carpeta del binario a tu PATH para usar <code>forja</code> desde cualquier directorio:
   <br><code>$env:Path += ";C:\Users\tu.usuario\forja\target\release\"</code> (PowerShell)</div>
@@ -97,17 +99,16 @@ import Layout from '../layouts/Layout.astro';
   <h2>4. Ejecutar los tests</h2>
 
   <div class="code-block-wrapper">
-    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg> Suite de 90+ tests</span></div>
-    <pre><code><span class="co"># Todos los tests</span>
-cargo test
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg> Suite completa del workspace</span></div>
+    <pre><code><span class="co"># Todos los tests del workspace</span>
+cargo test --workspace
 
-<span class="co"># Tests por módulo</span>
-cargo test -- lexer
-cargo test -- parser
-cargo test -- semantics
-cargo test -- transpiler
-cargo test -- bytecode
-cargo test -- vm</code></pre>
+<span class="co"># Tests por paquete o módulo (ejemplos)</span>
+cargo test -p forja --test lexer_comprehensive_tests
+cargo test -p forja --test parser_comprehensive_tests
+cargo test -p forja --test inferencia_tipos
+cargo test -p forja --test corpus
+cargo bench --bench perf-regresion</code></pre>
   </div>
 
   <h2>5. Probar con un ejemplo</h2>
@@ -118,5 +119,5 @@ cargo test -- vm</code></pre>
 <span class="co">// → ¡Hola, mundo desde Forja!</span></code></pre>
   </div>
 
-  <p>Si ves el mensaje, ¡todo funciona! Ahora estás listo para <a href="/uso">usar Forja</a>.</p>
+  <p>Si ves el mensaje, ¡todo funciona! Ahora estás listo para <a href="/uso/">usar Forja</a>.</p>
 </Layout>

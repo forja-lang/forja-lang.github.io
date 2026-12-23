@@ -61,16 +61,16 @@ edad = 31
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/fundamentos/07_funciones.fa</span></div>
-    <pre><code><span class="kw">funcion</span> suma(a, b) &lbrace;
+    <pre><code><span class="kw">funcion</span> suma(a, b) &#123;
     <span class="kw">retornar</span> a + b
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> resultado = suma(3, 4)
 <span class="fn">escribir</span>(<span class="st">"Suma: "</span> + resultado)
 
-<span class="kw">funcion</span> saludo(nombre) &lbrace;
+<span class="kw">funcion</span> saludo(nombre) &#123;
     <span class="fn">escribir</span>(<span class="st">"Hola, "</span> + nombre + <span class="st">"!"</span>)
-&rbrace;
+&#125;
 
 saludo(<span class="st">"Mundo"</span>)
 saludo(<span class="st">"Forja"</span>)</code></pre>
@@ -83,23 +83,23 @@ saludo(<span class="st">"Forja"</span>)</code></pre>
     <pre><code><span class="kw">variable</span> x = 10
 <span class="kw">variable</span> y = 5
 
-<span class="kw">si</span> (x > y) &lbrace;
+<span class="kw">si</span> (x > y) &#123;
     <span class="fn">escribir</span>(<span class="st">"x es mayor que y"</span>)
-&rbrace; <span class="kw">sino</span> &lbrace;
+&#125; <span class="kw">sino</span> &#123;
     <span class="fn">escribir</span>(<span class="st">"x no es mayor que y"</span>)
-&rbrace;
+&#125;
 
 <span class="co">// Anidados</span>
 <span class="kw">variable</span> nota = 85
-<span class="kw">si</span> (nota >= 90) &lbrace;
+<span class="kw">si</span> (nota >= 90) &#123;
     <span class="fn">escribir</span>(<span class="st">"Excelente!"</span>)
-&rbrace; <span class="kw">sino</span> &lbrace;
-    <span class="kw">si</span> (nota >= 70) &lbrace;
+&#125; <span class="kw">sino</span> &#123;
+    <span class="kw">si</span> (nota >= 70) &#123;
         <span class="fn">escribir</span>(<span class="st">"Buen trabajo!"</span>)
-    &rbrace; <span class="kw">sino</span> &lbrace;
+    &#125; <span class="kw">sino</span> &#123;
         <span class="fn">escribir</span>(<span class="st">"Sigue intentando!"</span>)
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>6. Bucles</h2>
@@ -108,53 +108,53 @@ saludo(<span class="st">"Forja"</span>)</code></pre>
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/fundamentos/06_bucles.fa</span></div>
     <pre><code><span class="co">// Mientras</span>
 <span class="kw">variable</span> contador = 0
-<span class="kw">mientras</span> (contador &lbrace;'&lt;'&rbrace; 5) &lbrace;
+<span class="kw">mientras</span> (contador &lt; 5) &#123;
     <span class="fn">escribir</span>(<span class="st">"Contador: "</span> + contador)
     contador = contador + 1
-&rbrace;
+&#125;
 
 <span class="co">// Para</span>
-<span class="kw">para</span> (<span class="kw">variable</span> i = 0; i &lbrace;'&lt;'&rbrace; 3; i = i + 1) &lbrace;
+<span class="kw">para</span> (<span class="kw">variable</span> i = 0; i &lt; 3; i = i + 1) &#123;
     <span class="fn">escribir</span>(<span class="st">"i = "</span> + i)
-&rbrace;
+&#125;
 
 <span class="co">// Repetir</span>
-<span class="kw">repetir</span> (4) &lbrace;
+<span class="kw">repetir</span> (4) &#123;
     <span class="fn">escribir</span>(<span class="st">"Esto se repite 4 veces"</span>)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>7. Clases y POO</h2>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/fundamentos/10_clases.fa</span></div>
-    <pre><code><span class="kw">clase</span> Estudiante &lbrace;
+    <pre><code><span class="kw">clase</span> Estudiante &#123;
     nombre
     edad
 
-    <span class="kw">constructor</span>(n, e) &lbrace;
+    <span class="kw">constructor</span>(n, e) &#123;
         <span class="kw">este</span>.nombre = n
         <span class="kw">este</span>.edad = e
-    &rbrace;
+    &#125;
 
-    <span class="kw">funcion</span> presentarse() &lbrace;
+    <span class="kw">funcion</span> presentarse() &#123;
         <span class="fn">escribir</span>(<span class="st">"Hola, soy "</span> + <span class="kw">este</span>.nombre +
                 <span class="st">" y tengo "</span> + <span class="kw">este</span>.edad + <span class="st">" años"</span>)
-    &rbrace;
+    &#125;
 
-    <span class="kw">funcion</span> esMayorDeEdad() -> <span class="ty">Booleano</span> &lbrace;
+    <span class="kw">funcion</span> esMayorDeEdad() -> <span class="ty">Booleano</span> &#123;
         <span class="kw">retornar</span> <span class="kw">este</span>.edad >= 18
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="kw">variable</span> alumno = <span class="kw">nuevo</span> Estudiante(<span class="st">"Ana"</span>, 20)
 alumno.presentarse()
 
-<span class="kw">si</span> (alumno.esMayorDeEdad()) &lbrace;
+<span class="kw">si</span> (alumno.esMayorDeEdad()) &#123;
     <span class="fn">escribir</span>(<span class="st">"Es mayor de edad"</span>)
-&rbrace; <span class="kw">sino</span> &lbrace;
+&#125; <span class="kw">sino</span> &#123;
     <span class="fn">escribir</span>(<span class="st">"Es menor de edad"</span>)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>8. Pattern Matching</h2>
@@ -163,20 +163,20 @@ alumno.presentarse()
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/avanzado/112_match_exhaustivo.fa</span></div>
     <pre><code><span class="kw">variable</span> dia = 3
 
-<span class="kw">coincidir</span> (dia) &lbrace;
-    <span class="kw">caso</span> 1 -> &lbrace;
+<span class="kw">coincidir</span> (dia) &#123;
+    <span class="kw">caso</span> 1 -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Lunes"</span>)
-    &rbrace;
-    <span class="kw">caso</span> 2 -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> 2 -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Martes"</span>)
-    &rbrace;
-    <span class="kw">caso</span> 3 -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> 3 -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Miércoles"</span>)
-    &rbrace;
-    <span class="kw">caso</span> _ -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> _ -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Otro día"</span>)
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>9. Tipos algebraicos (enums)</h2>
@@ -185,31 +185,31 @@ alumno.presentarse()
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/avanzado/111_match_enum.fa</span></div>
     <pre><code><span class="kw">tipo</span> Resultado = Ok(Entero) | Error(Texto)
 
-<span class="kw">funcion</span> dividir(a, b) &lbrace;
-    <span class="kw">si</span> (b == 0) &lbrace;
+<span class="kw">funcion</span> dividir(a, b) &#123;
+    <span class="kw">si</span> (b == 0) &#123;
         <span class="kw">retornar</span> Error(<span class="st">"No se puede dividir por cero"</span>)
-    &rbrace; <span class="kw">sino</span> &lbrace;
+    &#125; <span class="kw">sino</span> &#123;
         <span class="kw">retornar</span> Ok(a / b)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="kw">variable</span> res = dividir(10, 2)
 
-<span class="kw">coincidir</span> (res) &lbrace;
-    <span class="kw">caso</span> Ok(valor) -> &lbrace;
+<span class="kw">coincidir</span> (res) &#123;
+    <span class="kw">caso</span> Ok(valor) -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Resultado: "</span> + valor)
-    &rbrace;
-    <span class="kw">caso</span> Error(msg) -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> Error(msg) -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Error: "</span> + msg)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 <span class="co">// → Resultado: 5</span></code></pre>
   </div>
 
   <h2>10. Módulos (importar)</h2>
 
-  <div class="code-block-wrapper">
-    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> main + modulos/utilidades.fa</span></div>
+  <div class="code-block-wrapper" data-sin-ejecutar>
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> main + modulos/utilidades.fa (dos archivos)</span></div>
     <pre><code><span class="co">// main.fa</span>
 <span class="kw">importar</span> <span class="st">"modulos/utilidades"</span>
 
@@ -219,13 +219,13 @@ alumno.presentarse()
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> modulos/utilidades.fa</span></div>
-    <pre><code><span class="kw">funcion</span> sumar(a, b) &lbrace;
+    <pre><code><span class="kw">funcion</span> sumar(a, b) &#123;
     <span class="kw">retornar</span> a + b
-&rbrace;
+&#125;
 
-<span class="kw">funcion</span> restar(a, b) &lbrace;
+<span class="kw">funcion</span> restar(a, b) &#123;
     <span class="kw">retornar</span> a - b
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>11. Arreglos</h2>
@@ -234,7 +234,7 @@ alumno.presentarse()
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/fundamentos/08_arrays.fa</span></div>
     <pre><code><span class="kw">variable</span> numeros = [10, 20, 30, 40, 50]
 <span class="fn">escribir</span>(<span class="st">"Primer elemento: "</span> + numeros[0])
-<span class="fn">escribir</span>(<span class="st">"Cantidad: "</span> + numeros.length())
+<span class="fn">escribir</span>(<span class="st">"Cantidad: "</span> + <span class="fn">longitud</span>(numeros))
 
 <span class="co">// Modificar elementos</span>
 numeros[2] = 99
@@ -259,7 +259,7 @@ numeros[2] = 99
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/fundamentos/11_mapas.fa</span></div>
-    <pre><code><span class="kw">variable</span> persona = &lbrace;<span class="st">"nombre"</span>: <span class="st">"Ana"</span>, <span class="st">"edad"</span>: 30&rbrace;
+    <pre><code><span class="kw">variable</span> persona = &#123;<span class="st">"nombre"</span>: <span class="st">"Ana"</span>, <span class="st">"edad"</span>: 30&#125;
 <span class="fn">escribir</span>(<span class="st">"Nombre: "</span> + persona[<span class="st">"nombre"</span>])
 <span class="fn">escribir</span>(<span class="st">"Edad: "</span> + persona[<span class="st">"edad"</span>])
 
@@ -288,40 +288,43 @@ persona[<span class="st">"edad"</span>] = 31
 <span class="kw">variable</span> intento = 0
 <span class="kw">variable</span> adivinado = falso
 
-<span class="kw">mientras</span> (!adivinado) &lbrace;
+<span class="kw">mientras</span> (!adivinado) &#123;
     <span class="fn">escribir</span>(<span class="st">"Tu intento: "</span>)
     <span class="kw">variable</span> guess = <span class="fn">leer</span>()
     intento = intento + 1
 
-    <span class="kw">si</span> (guess &lbrace;'&lt;'&rbrace; secreto) &lbrace;
+    <span class="kw">si</span> (guess &lt; secreto) &#123;
         <span class="fn">escribir</span>(<span class="st">"📈 Más alto"</span>)
-    &rbrace; <span class="kw">sino</span> <span class="kw">si</span> (guess &lbrace;'>'&rbrace; secreto) &lbrace;
+    &#125; <span class="kw">sino</span> <span class="kw">si</span> (guess &#123;'>'&#125; secreto) &#123;
         <span class="fn">escribir</span>(<span class="st">"📉 Más bajo"</span>)
-    &rbrace; <span class="kw">sino</span> &lbrace;
+    &#125; <span class="kw">sino</span> &#123;
         <span class="fn">escribir</span>(<span class="st">"🎉 Correcto! Lo lograste en "</span> + intento + <span class="st">" intentos"</span>)
         adivinado = verdadero
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>16. Traits y polimorfismo</h2>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/rasgos_genericos/91_rasgo_simple.fa</span></div>
-    <pre><code><span class="kw">trait</span> Volador &lbrace;
+    <pre><code><span class="kw">rasgo</span> Volador &#123;
     <span class="kw">funcion</span> <span class="fn">volar</span>() -> <span class="ty">Texto</span>
-&rbrace;
+&#125;
 
-<span class="kw">clase</span> Pajaro &lbrace;
+<span class="kw">clase</span> Pajaro &#123;
     nombre
-    <span class="kw">constructor</span>(n) &lbrace; <span class="kw">este</span>.nombre = n &rbrace;
-&rbrace;
+    <span class="kw">constructor</span>(n) &#123; <span class="kw">este</span>.nombre = n &#125;
+&#125;
 
-<span class="kw">implementa</span> Volador <span class="kw">para</span> Pajaro &lbrace;
-    <span class="kw">funcion</span> <span class="fn">volar</span>() -> <span class="ty">Texto</span> &lbrace;
-        <span class="kw">retornar</span> <span class="st">"</span><span class="kw">este</span>.nombre <span class="st"> está volando"</span>
-    &rbrace;
-&rbrace;</code></pre>
+<span class="kw">implementa</span> Volador <span class="kw">para</span> Pajaro &#123;
+    <span class="kw">funcion</span> <span class="fn">volar</span>() -> <span class="ty">Texto</span> &#123;
+        <span class="kw">retornar</span> <span class="st">"$&#123;este.nombre&#125; está volando"</span>
+    &#125;
+&#125;
+
+<span class="kw">variable</span> p = <span class="kw">nuevo</span> <span class="ty">Pajaro</span>(<span class="st">"Loro"</span>)
+<span class="fn">escribir</span>(p.<span class="fn">volar</span>())</code></pre>
   </div>
 
   <h2>17. Concurrencia</h2>
@@ -330,34 +333,34 @@ persona[<span class="st">"edad"</span>] = 31
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/concurrencia/70_concurrencia.fa</span></div>
     <pre><code><span class="kw">variable</span> tx, rx = <span class="fn">canal</span>()
 
-<span class="kw">hilo</span> &lbrace;
+<span class="kw">hilo</span> &#123;
     tx.<span class="fn">enviar</span>(<span class="st">"Hola desde el hilo"</span>)
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> msg = rx.<span class="fn">recibir</span>()
 <span class="fn">escribir</span>(msg) <span class="co">// → Hola desde el hilo</span></code></pre>
   </div>
 
-  <h2>18. GUI nativa</h2>
+  <h2>18. UI inmediata nativa</h2>
 
   <div class="code-block-wrapper">
-    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> ejemplos/gui/204_login_final.fa</span></div>
-    <pre><code><span class="kw">importar</span> <span class="st">"gui"</span>
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> demos/ui/widgets.fa</span></div>
+    <pre><code><span class="kw">importar</span> <span class="st">"std/ui"</span>
 
-<span class="kw">funcion</span> <span class="fn">login</span>() &lbrace;
-    <span class="kw">si</span> (usuario && clave) &lbrace;
-        <span class="fn">escribir</span>(<span class="st">"Ingresando..."</span>)
-    &rbrace;
-&rbrace;
+<span class="kw">funcion</span> <span class="fn">main</span>() &#123;
+    <span class="kw">variable</span> contador = <span class="st">0</span>
+    <span class="kw">si</span> (!<span class="fn">ui.iniciar</span>(<span class="st">"Contador"</span>, <span class="st">400</span>, <span class="st">300</span>)) &#123; <span class="kw">retornar</span> &#125;
+    <span class="kw">mientras</span> (<span class="fn">ui.abierta</span>()) &#123;
+        <span class="fn">ui.cuadro</span>()
+        <span class="fn">ui.titulo_ventana</span>(<span class="st">"Contador"</span>)
+        <span class="fn">ui.etiqueta</span>(<span class="st">"Valor: "</span> + <span class="fn">a_texto</span>(contador))
+        <span class="kw">si</span> (<span class="fn">ui.boton_clic</span>(<span class="st">"+1"</span>)) &#123; contador = contador + <span class="st">1</span> &#125;
+        <span class="fn">ui.fin_cuadro</span>()
+    &#125;
+    <span class="fn">ui.cerrar</span>()
+&#125;
 
-<span class="kw">funcion</span> <span class="fn">main</span>() &lbrace;
-    <span class="fn">columna</span>(
-        <span class="fn">etiqueta</span>(<span class="st">"Iniciar sesión"</span>),
-        <span class="fn">entrada_texto</span>(<span class="st">"usuario"</span>),
-        <span class="fn">entrada_texto</span>(<span class="st">"clave"</span>),
-        <span class="fn">boton</span>(<span class="st">"Ingresar"</span>, &login)
-    )
-&rbrace;</code></pre>
+<span class="fn">main</span>()</code></pre>
   </div>
 
   <h2>Probarlos todos</h2>
@@ -384,10 +387,12 @@ persona[<span class="st">"edad"</span>] = 31
 <span class="cmd">forja</span> <span class="sub">run</span> ejemplos/fundamentos/13_errores.fa
 <span class="cmd">forja</span> <span class="sub">run</span> ejemplos/fundamentos/14_adivina.fa
 
-<span class="co"># Avanzados (traits, concurrencia, GUI)</span>
+<span class="co"># Avanzados (traits, concurrencia, UI)</span>
 <span class="cmd">forja</span> <span class="sub">run</span> ejemplos/rasgos_genericos/91_rasgo_simple.fa
 <span class="cmd">forja</span> <span class="sub">run</span> ejemplos/concurrencia/70_concurrencia.fa
-# forja.yaml: destino: nativo
-cargo run --features gui --bin forja -- run ejemplos/gui/204_login_final.fa</code></pre>
+
+<span class="co"># UI inmediata nativa: compilar con AOT</span>
+<span class="cmd">forja</span> <span class="sub">aot</span> demos/ui/widgets.fa widgets.exe
+./widgets.exe</code></pre>
   </div>
 </Layout>

@@ -1,41 +1,57 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 29 · Rendimiento — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={29} />
   <h1>Día 29 · Rendimiento</h1>
-  <p class="lead">Forja ofrece varias estrategias de ejecución: VM, JIT y compilación AOT. Aprende a medir y elegir la mejor.</p>
+  <p class="lead">Forja ofrece VM, JIT con respaldo en la VM y compilación AOT nativa. Aprendé a medir, elegir el motor y activar las optimizaciones del compilador.</p>
 
   <h2>Medir con benchmarks</h2>
-  <div class="code-block-wrapper">
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span>terminal</span></div>
-    <pre><code><span class="cmd">forja</span> <span class="sub">bench</span> mi_programa.fa</code></pre>
+    <pre><code><span class="cmd">forja</span> <span class="sub">medir</span> mi_programa.fa
+<span class="cmd">forja</span> <span class="sub">medir</span> 100 mi_programa.fa   <span class="co"># 100 iteraciones (config: iteraciones)</span></code></pre>
   </div>
 
-  <h2>Modos de ejecución</h2>
-  <div class="code-block-wrapper">
-    <div class="code-header"><span>terminal</span></div>
-    <pre><code><span class="cmd">forja</span> <span class="sub">ejecutar</span> app.fa <span class="co"># VM canónica (motor: rapido, alias vm/fast)</span>
-<span class="cmd">forja</span> <span class="sub">ejecutar</span> app.fa <span class="co"># JIT por niveles si motor: jit en forja.yaml</span>
-<span class="cmd">forja</span> <span class="sub">compilar</span> app.fa <span class="co"># compilación AOT</span></code></pre>
+  <h2>Elegir motor y destino</h2>
+  <p>Todo se configura en <code>forja.yaml</code> (la CLI no usa flags):</p>
+  <div class="code-block-wrapper" data-sin-ejecutar>
+    <div class="code-header"><span>forja.yaml</span></div>
+    <pre><code>motor: rapido          # rapido | vm | jit | todas
+destino: maquina       # maquina | ensamblador | auto
+matematica_rapida: falso
+verificar_rangos: verdadero
+memoizacion: verdadero
+perfil: ''             # '' | recoger | usar
+memoria: ''            # '' | gc | sin_gc | arena (AOT)</code></pre>
   </div>
-
-  <h2>Consejos de optimización</h2>
   <ul>
-    <li>Prefiere operaciones sobre tipos concretos (evita conversiones en bucles calientes).</li>
-    <li>Pone <code>matematica_rapida: verdadero</code> en <code>forja.yaml</code> cuando trabajes con decimales y no necesites comprobaciones estrictas.</li>
-    <li>Reutiliza arreglos y evita asignaciones dentro de bucles intensivos.</li>
+    <li><strong>VM canónica</strong> (<code>motor: rapido</code>): compilación instantánea, ideal para desarrollo y scripts.</li>
+    <li><strong>JIT tiered</strong> (<code>motor: jit</code>): orquesta <code>jit_tiered</code> con respaldo seguro en la VM; en la práctica el rendimiento sostenido fuerte se busca con AOT.</li>
+    <li><strong>AOT nativo</strong> (<code>forja aot app.fa app.exe</code>): LLVM/clang -O3, sin intérprete ni bytecode; es la ruta recomendada para producción y GUI (<code>std/ui</code>).</li>
+    <li><strong>ASM nativo</strong> (<code>forja asm app.fa</code>): ensamblador x86-64/ARM64 + <code>gcc -O2</code>.</li>
+  </ul>
+
+  <h2>Optimizaciones de AOT</h2>
+  <ul>
+    <li><strong>Memoización exacta</strong> (<code>memoizacion: verdadero</code>): cachea funciones puras recursivas; con <code>perfil: usar</code> y un <code>.forjaprof</code> de la VM, también memoiza funciones puras calientes.</li>
+    <li><strong>Perfil PGO</strong>: <code>perfil: recoger</code> guarda un <code>.forjaprof</code> al ejecutar en VM; <code>perfil: usar</code> lo aplica en la VM y en la memoización de AOT.</li>
+    <li><strong>Rangos</strong>: dejá <code>verificar_rangos: verdadero</code> salvo en bucles muy calientes donde hayas demostrado los límites (<code>falso</code> es UB).</li>
+    <li><strong>Memoria</strong>: en servidores AOT de vida larga, <code>memoria: arena</code> hace GC completo al final de cada solicitud HTTP y devuelve bloques vacíos al SO.</li>
+    <li><strong>Contratos</strong>: <code>forja contratos archivo.fa</code> busca contraejemplos de <code>asegura</code> (simbólico + aleatorio) y reduce el caso mínimo; no reemplaza al chequeo de runtime.</li>
   </ul>
 
   <div class="info">
-    <strong>Tip:</strong> el JIT aprende de la ejecución (PGO) y especializa las rutas calientes automáticamente.
+    <strong>Tip:</strong> para elegir con datos, medí con <code><span class="cmd">forja</span> <span class="sub">medir</span></code> y compará contra <code>forja aot</code>; los benchmarks del repo viven en <code>benches/</code> y <code>scripts/bench-*.py</code>.
   </div>
 
   <div class="warning">
-    <strong>Ejercicio del día:</strong> escribe un bucle que sume los primeros 1.000.000 de enteros y compáralo con <code><span class="cmd">forja</span> <span class="sub">bench</span></code>. 
+    <strong>Ejercicio del día:</strong> escribí un bucle que sume los primeros 1.000.000 de enteros, ejecutalo con <code><span class="cmd">forja</span> <span class="sub">medir</span></code> y luego compilalo con <code><span class="cmd">forja</span> <span class="sub">aot</span></code> para comparar tiempos.
     <br /><a href="/curso/solucionario/#dia-29">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/30-proyecto-final/">Día 30 · Proyecto final →</a></p>
+  <CursoPie dia={29} />
 </Layout>

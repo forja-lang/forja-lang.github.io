@@ -1,57 +1,31 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 ---
-<Layout title="Módulos json / csv / toml / hex — Formatos de Datos (stdlib) — Forja">
-  <h1>Módulos <code>json</code>, <code>csv</code>, <code>toml</code>, <code>hex</code> — Formatos de Datos</h1>
-  <p><strong>Archivos:</strong> <code>library/std/json.fa</code>, <code>library/std/csv.fa</code>, <code>library/std/toml.fa</code>, <code>library/std/hex.fa</code>, <code>library/std/codificacion.fa</code>, <code>library/std/binario.fa</code></p>
+<Layout title="Módulo datos (stdlib) — Forja">
+  <h1>Módulo <code>datos</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/datos.fa</code></p>
 
-  <h2>¿Por qué existen?</h2>
-  <p>Proveen capacidades de serialización y deserialización en los formatos de datos más comunes: JSON, CSV, TOML, y codificaciones como hex, Base64 y binario. Son esenciales para interoperabilidad con otros sistemas y lenguajes.</p>
+  <h2>¿Por qué existe?</h2>
+  <p>Capa de acceso a SQLite con consultas parametrizadas, migraciones, transacciones y mapeo de filas a mapas. Se apoya en <code>std/sqlite</code>.</p>
 
-  <h2>Módulo <code>json</code> — JavaScript Object Notation</h2>
+  <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>json.parsear(texto)</code></td><td>Parsea un texto JSON a un valor Forja (mapa, arreglo, número, texto, booleano)</td></tr>
-    <tr><td><code>json.serializar(valor)</code></td><td>Convierte un valor Forja a texto JSON</td></tr>
-    <tr><td><code>json.leer_json(ruta)</code></td><td>Lee y parsea un archivo JSON</td></tr>
-    <tr><td><code>json.escribir_json(ruta, valor)</code></td><td>Escribe un valor como JSON a un archivo</td></tr>
+    <tr><td><code>abrir(ruta: Texto)</code></td><td>Abre (o crea) una base y la deja configurada: - WAL: lectores y escritor no se bloquean entre sí - foreign_keys: las FK se verifican (SQLite las ignora por defecto) - busy_timeout: espera en vez de fallar con "database is locked"</td></tr>
+    <tr><td><code>cerrar(db)</code></td><td>Cierra la conexión a la base</td></tr>
+    <tr><td><code>pool_abrir(ruta: Texto, tamano: Entero)</code></td><td>Abre la primera conexión (para validar la ruta) y arma un pool que reutiliza conexiones hasta `tamano`; `pool_tomar`/`pool_devolver` lo usan.</td></tr>
+    <tr><td><code>pool_tomar(pool)</code></td><td>pool tomar</td></tr>
+    <tr><td><code>pool_devolver(pool, db)</code></td><td>pool devolver</td></tr>
+    <tr><td><code>pool_cerrar(pool)</code></td><td>pool cerrar</td></tr>
+    <tr><td><code>migrar(db, directorio: Texto)</code></td><td>Aplica las migraciones pendientes de un directorio, en orden alfabético. Cada archivo es SQL puro; el nombre se registra en `migraciones_aplicadas`. Retorna Ok(cantidad_aplicadas).</td></tr>
+    <tr><td><code>con_transaccion(db, cuerpo: Funcion)</code></td><td>Ejecuta `cuerpo` dentro de una transacción. Si devuelve un `Error(...)` hace ROLLBACK y propaga; si devuelve cualquier otra cosa, COMMIT.  variable r = datos.con_transaccion(db, func(tx) &#123; datos.ejecutar(tx, "INSERT ...")? retornar Ok(nulo) &#125;)</td></tr>
+    <tr><td><code>ejecutar(db, sql: Texto)</code></td><td>Ejecuta una sentencia y devuelve Ok(filas_afectadas) o Error.</td></tr>
+    <tr><td><code>ejecutar_con(db, sql: Texto, valores)</code></td><td>Igual que `ejecutar` pero con parámetros (evita inyección de SQL).</td></tr>
+    <tr><td><code>consultar(db, sql: Texto)</code></td><td>Devuelve Ok(arreglo_de_mapas).</td></tr>
+    <tr><td><code>consultar_con(db, sql: Texto, valores)</code></td><td>consultar con</td></tr>
+    <tr><td><code>consultar_una(db, sql: Texto, valores)</code></td><td>Primera fila o nulo.</td></tr>
+    <tr><td><code>existe_tabla(db, tabla: Texto)</code></td><td>¿Existe la tabla?</td></tr>
   </table>
 
-  <h2>Módulo <code>csv</code> — Comma-Separated Values</h2>
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>csv.parsear(texto)</code></td><td>Parsea CSV a <code>Arreglo&lt;Arreglo&lt;Texto&gt;&gt;</code></td></tr>
-    <tr><td><code>csv.parsear_con_cabeceras(texto)</code></td><td>Parsea CSV a un arreglo de mapas (cabecera → valor)</td></tr>
-    <tr><td><code>csv.generar(filas)</code></td><td>Convierte filas en texto CSV</td></tr>
-    <tr><td><code>csv.generar_con_cabeceras(cabeceras, filas)</code></td><td>Genera CSV incluyendo la fila de cabeceras</td></tr>
-  </table>
-
-  <h2>Módulo <code>toml</code> — Tom's Obvious Minimal Language</h2>
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>toml.parsear(texto)</code></td><td>Parsea pares, tablas <code>[a.b]</code>, strings, números, booleanos y arreglos a un mapa Forja</td></tr>
-    <tr><td><code>toml.generar(mapa)</code></td><td>Convierte un mapa Forja a texto TOML</td></tr>
-  </table>
-
-  <h2>Módulo <code>hex</code> y <code>codificacion</code> — Codificaciones</h2>
-  <table>
-    <tr><th>Función</th><th>Módulo</th><th>Descripción</th></tr>
-    <tr><td><code>hex.texto_a_hex(texto)</code></td><td><code>hex</code></td><td>Convierte texto a su representación hexadecimal</td></tr>
-    <tr><td><code>hex.hex_a_texto(hex)</code></td><td><code>hex</code></td><td>Convierte hexadecimal a texto</td></tr>
-    <tr><td><code>base64_codificar(datos)</code></td><td><code>codificacion</code></td><td>Codifica bytes a Base64 (RFC 4648)</td></tr>
-    <tr><td><code>base64_decodificar(cadena)</code></td><td><code>codificacion</code></td><td>Decodifica Base64 a bytes</td></tr>
-    <tr><td><code>uuid_generar()</code></td><td><code>codificacion</code></td><td>Genera un UUID v4 aleatorio</td></tr>
-    <tr><td><code>binario_a_texto(bytes)</code></td><td><code>binario</code></td><td>Convierte datos binarios a texto legible</td></tr>
-  </table>
-
-  <h2>Casos de uso</h2>
-  <ul>
-    <li><strong>APIs REST:</strong> Parsear respuestas JSON de servicios web</li>
-    <li><strong>Archivos de configuración:</strong> Leer config en JSON, TOML o CSV</li>
-    <li><strong>Procesamiento de datos:</strong> Analizar datos tabulares con CSV</li>
-    <li><strong>Interoperabilidad:</strong> Intercambiar datos con otros lenguajes y sistemas</li>
-    <li><strong>Criptografía:</strong> Codificar claves y hashes en hex o Base64</li>
-  </ul>
-
-  <div class="tip"><strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Rendimiento:</strong> JSON usa <code>serde_json</code>; TOML tiene parser/generador nativo propio (<code>_toml_parsear</code>/<code>_toml_generar</code>). Ambos corren en Rust, no en el intérprete.</div>
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/datos.fa</code> para ver la implementación completa y todos los detalles. También podés ver el módulo <a href="../sqlite/">sqlite</a>.</div>
 </Layout>

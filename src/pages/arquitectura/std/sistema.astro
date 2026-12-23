@@ -18,6 +18,13 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>tiempo_ms()</code></td><td>Tiempo actual en milisegundos desde Unix epoch (1/1/1970) Útil para medir tiempos con precisión, timestamps, etc.</td></tr>
     <tr><td><code>sistema_operativo()</code></td><td>Nombre del sistema operativo Retorna: "windows", "linux", "macos" según corresponda (determinado en compilación)</td></tr>
     <tr><td><code>version_forja()</code></td><td>Versión del lenguaje Forja</td></tr>
+    <tr><td><code>variable_entorno_o(nombre: Texto, por_defecto: Texto)</code></td><td>Valor de la variable de entorno o `por_defecto` si no está definida.</td></tr>
+    <tr><td><code>hostname()</code></td><td>Nombre de la máquina (COMPUTERNAME en Windows, HOSTNAME en Unix).</td></tr>
+    <tr><td><code>usuario()</code></td><td>Usuario que ejecuta el proceso (USER / USERNAME).</td></tr>
+    <tr><td><code>cpus()</code></td><td>Cantidad de hilos de CPU disponibles.</td></tr>
+    <tr><td><code>directorio_temporal()</code></td><td>Directorio temporal del sistema, sin separador final.</td></tr>
+    <tr><td><code>es_windows()</code></td><td>Verifica si es windows</td></tr>
+    <tr><td><code>timestamp_segundos()</code></td><td>Timestamp Unix en segundos (los milisegundos de `tiempo_ms` / 1000).</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

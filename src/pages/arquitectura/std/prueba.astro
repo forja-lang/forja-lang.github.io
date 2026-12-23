@@ -11,8 +11,15 @@ import Layout from '../../../layouts/Layout.astro';
   <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>asegurar(condicion)</code></td><td>Verifica una condición en un test</td></tr>
-    <tr><td><code>error_verificacion(mensaje)</code></td><td>Genera un error de verificación para tests</td></tr>
+    <tr><td><code>asegurar(condicion)</code></td><td>Asegura que una condición sea verdadera. Uso: asegurar(condicion) Ejemplo: asegurar(suma(2, 2) == 4)</td></tr>
+    <tr><td><code>asegurar_igual(nombre, obtenido, esperado)</code></td><td>Asegura igualdad por contenido (arreglos y mapas incluidos).</td></tr>
+    <tr><td><code>asegurar_contiene(nombre, texto, fragmento)</code></td><td>Asegura que el texto contenga el fragmento.</td></tr>
+    <tr><td><code>asegurar_error(nombre, valor)</code></td><td>Asegura que el valor sea un Error/Ninguno.</td></tr>
+    <tr><td><code>asegurar_alguno(nombre, valor)</code></td><td>Asegura que el valor no sea nulo ni Error/Ninguno.</td></tr>
+    <tr><td><code>asegurar_cerca(nombre, obtenido, esperado, tolerancia)</code></td><td>Asegura que dos decimales estén a menos de `tolerancia`.</td></tr>
+    <tr><td><code>fallar(mensaje)</code></td><td>Falla el test con un mensaje propio.</td></tr>
+    <tr><td><code>error_verificacion(mensaje)</code></td><td>Función interna para reportar error de aserción.</td></tr>
+    <tr><td><code>partir_resultado(valor)</code></td><td>Función interna: [éxito, valor, error].</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

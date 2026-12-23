@@ -1,67 +1,113 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 30 · Proyecto final — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={30} />
   <h1>Día 30 · Proyecto final</h1>
-  <p class="lead">¡Felicidades! Has llegado al final del curso. Es momento de integrar todo lo aprendido en un proyecto completo.</p>
+  <p class="lead">¡Felicitaciones! Llegaste al final del curso. Es momento de integrar todo lo aprendido en una aplicación completa que compile con <code>forja aot</code>.</p>
 
   <h2>Objetivo</h2>
-  <p>Construye una <strong>aplicación de gestión de tareas</strong> con interfaz gráfica y persistencia en SQLite. Debe permitir:</p>
+  <p>Construí un <strong>gestor de tareas</strong> con interfaz gráfica (<code>std/ui</code>) y persistencia en un archivo local (<code>std/archivo</code> + <code>std/json</code>). Debe permitir:</p>
   <ul>
     <li>Añadir tareas con descripción.</li>
     <li>Listar todas las tareas.</li>
     <li>Marcar tareas como completadas.</li>
     <li>Eliminar tareas.</li>
-    <li>Persistir los datos entre ejecuciones.</li>
+    <li>Persistir los datos entre ejecuciones en <code>tareas.json</code>.</li>
   </ul>
 
+  <div class="info">
+    <strong>¿Por qué archivo y no SQLite?</strong> La UI inmediata se compila con <code>forja aot</code>, y SQLite no está disponible en AOT (decisión documentada: se usa en la VM, día 27). Para una app AOT autocontenida, la persistencia con <code>std/archivo</code>/<code>std/json</code> funciona en todas las plataformas.
+  </div>
+
   <h2>Estructura sugerida</h2>
-  <div class="code-block-wrapper">
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span>tareas.fa</span></div>
-    <pre><code><span class="kw">importar</span> <span class="st">"gui"</span>
-<span class="kw">importar</span> <span class="st">"std/sqlite"</span>
+    <pre><code>importar "std/ui"
+importar "std/archivo"
+importar "std/json"
 
-<span class="kw">clase</span> <span class="ty">Tarea</span> &#123;
-    id
-    descripcion
-    completada
+clase Tarea &#123;
+    descripcion: Texto
+    completada: Booleano
 
-    constructor(id, descripcion) &#123;
-        <span class="kw">este</span>.id = id
-        <span class="kw">este</span>.descripcion = descripcion
-        <span class="kw">este</span>.completada = falso
+    constructor(descripcion) &#123;
+        este.descripcion = descripcion
+        este.completada = falso
     &#125;
 &#125;
 
-<span class="kw">funcion</span> main() &#123;
-    <span class="kw">variable</span> db = <span class="fn">sqlite.abrir</span>(<span class="st">"tareas.db"</span>)
-    <span class="fn">sqlite.ejecutar</span>(db, <span class="st">"CREATE TABLE IF NOT EXISTS tareas (id INTEGER PRIMARY KEY, descripcion TEXT, completada INTEGER)"</span>)
-    <span class="co">// ... construir la interfaz y conectar los callbacks ...</span>
-&#125;</code></pre>
+funcion cargar_tareas(ruta) -> Arreglo&lt;Tarea&gt; &#123;
+    // leer_archivo devuelve Resultado; si falla, empezar vacío
+    coincidir (archivo.leer_archivo(ruta)) &#123;
+        caso Ok(texto) -&gt; &#123;
+            coincidir (json.parsear(texto)) &#123;
+                caso Ok(datos) -&gt; &#123;
+                    variable tareas = []
+                    variable i = 0
+                    mientras (i &lt; longitud(datos)) &#123;
+                        variable t = nuevo Tarea(datos[i]["descripcion"])
+                        t.completada = datos[i]["completada"]
+                        tareas.empujar(t)
+                        i = i + 1
+                    &#125;
+                    retornar tareas
+                &#125;
+                caso Error(e) -&gt; &#123; retornar [] &#125;
+            &#125;
+        &#125;
+        caso Error(e) -&gt; &#123; retornar [] &#125;
+    &#125;
+&#125;
+
+funcion main() &#123;
+    variable ruta = "tareas.json"
+    variable tareas = cargar_tareas(ruta)
+    variable nueva = ""
+    si (!ui.iniciar("Tareas", 640, 480)) &#123; retornar &#125;
+    mientras (ui.abierta()) &#123;
+        ui.cuadro()
+        ui.titulo_ventana("Tareas")
+        ui.etiqueta("Total: " + a_texto(longitud(tareas)))
+        nueva = ui.campo_texto("Nueva tarea", nueva)
+        si (ui.boton_clic("Agregar") && nueva != "") &#123;
+            tareas.empujar(nuevo Tarea(nueva))
+            nueva = ""
+        &#125;
+        // Acá se listan las tareas con ui.fila()/ui.boton_clic() y se guardan
+        // los cambios con archivo.escribir_archivo(ruta, json.serializar(...)).
+        ui.fin_cuadro()
+    &#125;
+    ui.cerrar()
+&#125;
+
+main()</code></pre>
   </div>
 
   <h2>Rúbrica de evaluación</h2>
   <ul>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Usa clases y enums para modelar los datos.</li>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Maneja errores con <code>Resultado</code>.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Usa clases y tipos algebraicos para modelar los datos.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Maneja errores con <code>Resultado</code> (<code>coincidir</code>).</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Organiza el código en módulos.</li>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Incluye pruebas con <code><span class="cmd">forja</span> <span class="sub">test</span></code>.</li> 
-    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> La interfaz responde correctamente a las acciones del usuario.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Incluye pruebas con <code>@test</code> y <code>forja test</code>.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Compila con <code>forja aot tareas.fa tareas.exe</code> y responde a la interfaz.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> Verifica los contratos con <code>forja contratos</code> en las funciones que los tengan.</li>
   </ul>
 
   <div class="info">
-    <strong>Tip:</strong> revisa los ejemplos en <a href="/ejemplos/">la galería de ejemplos</a> para inspirarte en patrones de GUI y SQLite.
+    <strong>Tip:</strong> revisá los ejemplos de <a href="/arquitectura/gui/">UI nativa</a> (<code>demos/ui/</code>) y la <a href="/ejemplos/">galería de ejemplos</a> para ver patrones de layout y persistencia.
   </div>
 
   <div class="warning">
-    <strong>Entrega:</strong> comparte tu proyecto y compáralo con el <a href="/curso/solucionario/#dia-30">solucionario de referencia</a>.
+    <strong>Entrega:</strong> compartí tu proyecto y comparalo con el <a href="/curso/solucionario/#dia-30">solucionario de referencia</a>.
   </div>
 
   <div class="info">
-    <strong>¡Enhorabuena!</strong> Has completado "Forja en 30 días". Ahora dominas los fundamentos, el nivel intermedio y los temas avanzados del lenguaje. Sigue explorando la <a href="/sintaxis/variables/">guía del lenguaje</a> y la <a href="/arquitectura/pipeline/">arquitectura</a> para profundizar.
+    <strong>¡Enhorabuena!</strong> Completaste "Forja en 30 días". Seguí con la <a href="/sintaxis/variables/">guía del lenguaje</a>, la <a href="/arquitectura/pipeline/">arquitectura</a> y la <a href="/ejemplos/">galería de ejemplos</a>.
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/">← Volver al índice del curso</a></p>
+  <CursoPie dia={30} />
 </Layout>

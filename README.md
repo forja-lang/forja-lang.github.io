@@ -17,7 +17,7 @@ npm run preview  # Previsualizar build
 src/
 ├── pages/           # Páginas del sitio
 │   ├── sintaxis/    # Documentación del lenguaje
-│   ├── gui/         # Documentación de la GUI
+│   └── arquitectura/gui.astro, sintaxis/gui.astro  # Documentación de la UI inmediata (std/ui)
 │   └── ...
 ├── components/      # Header, Sidebar, Footer, DemoForja
 ├── data/            # nav.ts (navegación), site.ts (datos del sitio) y codigo.ts (fuentes)
@@ -49,7 +49,12 @@ copiar/ejecutar y el paginador después de cada navegación.
 
 - **Ejecutar**: todo bloque de código Forja (el que lleva resaltado de sintaxis) recibe un
   botón *Ejecutar* y una mini consola pegada debajo. Corre la VM real compilada a WASM
-  (`src/wasm/run.js`, el mismo módulo que el playground).
+  (`src/wasm/run.js`, el mismo módulo que el playground). Los bloques que usan stdin,
+  archivos, red, SQLite, GUI (`std/ui`) o módulos no disponibles en WASM se omiten
+  automáticamente; para fragmentos, ejemplos multi-archivo o pseudocódigo en Forja usá
+  `data-sin-ejecutar` en el `<div class="code-block-wrapper">`.
+- **Curso**: los datos de los 30 días viven en `src/data/curso.ts`; la cabecera y el pie de
+  cada lección usan `CursoBarra.astro` y `CursoPie.astro` (estilos en `global.css`).
 - **Ver código**: las páginas de `arquitectura/` muestran un botón *Ver código* que descarga
   el fuente real desde GitHub (`src/data/codigo.ts`). Una página documenta **un crate**, así
   que el mapa página → fuente es una lista corta mantenida a mano: al agregar una página de

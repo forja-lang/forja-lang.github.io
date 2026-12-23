@@ -17,7 +17,7 @@ import Layout from '../../layouts/Layout.astro';
     <tr><td><code><span class="ty">Exacto</span></code></td><td><code>BigDecimal</code></td><td>Precisión arbitraria (coeficiente i128 + escala)</td><td><code>3.1415926535</code></td></tr>
     <tr><td><code>nulo</code></td><td><code>()</code></td><td>Valor nulo / unit</td><td><code>nulo</code></td></tr>
     <tr><td><code>[T]</code></td><td><code>Vec&lt;T&gt;</code></td><td>Arreglo dinámico</td><td><code>[1, 2, 3]</code></td></tr>
-    <tr><td><code>&lbrace;K: V&rbrace;</code></td><td><code>HashMap&lt;K, V&gt;</code></td><td>Mapa / diccionario</td><td><code>&lbrace;"clave": "valor"&rbrace;</code></td></tr>
+    <tr><td><code>&#123;K: V&#125;</code></td><td><code>HashMap&lt;K, V&gt;</code></td><td>Mapa / diccionario</td><td><code>&#123;"clave": "valor"&#125;</code></td></tr>
     <tr><td><code>Tipo</code></td><td><code>enum</code></td><td>Algebraico (con <code>tipo</code>)</td><td><code>Opcion = Algo | Nada</code></td></tr>
 </table>
 
@@ -66,24 +66,24 @@ import Layout from '../../layouts/Layout.astro';
 
   <h2>Interpolación de cadenas</h2>
 
-  <p>Podés incrustar expresiones dentro de literales de texto usando <code>&#123;expresion&#125;</code> o <code>$&#123;expresion&#125;</code>:</p>
+  <p>Podés incrustar expresiones dentro de literales de texto usando <code>$&#123;expresion&#125;</code>. Las llaves sueltas <code>&#123; &#125;</code> son caracteres literales:</p>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg> Interpolación</span></div>
     <pre><code><span class="kw">variable</span> nombre = <span class="st">"Mundo"</span>
 <span class="kw">variable</span> edad = 25
 
-<span class="co">// Interpolación directa con llaves</span>
-<span class="fn">escribir</span>(<span class="st">"Hola &#123;nombre&#125;, tenés &#123;edad&#125; años"</span>)
+<span class="co">// Interpolación con dólar-llave</span>
+<span class="fn">escribir</span>(<span class="st">"Hola $&#123;nombre&#125;, tenés $&#123;edad&#125; años"</span>)
 
-<span class="co">// Interpolación con dólar-llave (expresiones complejas)</span>
+<span class="co">// Expresiones complejas</span>
 <span class="fn">escribir</span>(<span class="st">"Resultado: $&#123;2 + 3&#125;"</span>)
 
-<span class="co">// Escape: \&#123; produce una llave literal</span>
-<span class="fn">escribir</span>(<span class="st">"Llave literal: \&#123;no interpola\&#125;"</span>)</code></pre>
+<span class="co">// Las llaves sueltas se imprimen literales</span>
+<span class="fn">escribir</span>(<span class="st">"JSON: &#123;\"clave\": \"valor\"&#125;"</span>)</code></pre>
   </div>
 
-  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Ambas formas (<code>&#123;expr&#125;</code> y <code>$&#123;expr&#125;</code>) son equivalentes. Usá la que te resulte más cómoda. Para incluir llaves literales, escapá con <code>\&#123;</code> y <code>\&#125;</code>.</div>
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Sólo <code>$&#123;expresión&#125;</code> interpola; <code>&#123;nombre&#125;</code> sin <code>$</code> se imprime tal cual. Si necesitás una llave literal junto a una interpolación, usá <code>\&#123;</code> y <code>\&#125;</code>.</div>
 
   <h2>Arreglos</h2>
 
@@ -96,20 +96,25 @@ import Layout from '../../layouts/Layout.astro';
 numeros[0]  <span class="co">// → 1</span>
 
 <span class="co">// Longitud</span>
-numeros.longitud()  <span class="co">// → 5 (alias: .length())</span>
+numeros.longitud()  <span class="co">// → 5</span>
 
 <span class="co">// Modificar</span>
 numeros[2] = 99
 
 <span class="co">// Agregar al final</span>
-numeros.empujar(6)  <span class="co">// (alias: .push())</span></code></pre>
+numeros.empujar(6)  <span class="co">// agrega 6 al final</span>
+
+<span class="co">// Arreglo de n copias (equivalente a vec![v; n] de Rust)</span>
+<span class="kw">variable</span> ceros = repetir_arreglo(0, 1000000)</code></pre>
   </div>
+
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> <code>repetir_arreglo(valor, n)</code> es la forma de crear un arreglo grande de golpe: se rellena en un solo recorrido, sin los realojamientos de llamar a <code>empujar</code> n veces.</div>
 
   <h2>Mapas (diccionarios)</h2>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg> Mapas</span></div>
-<pre><code><span class="kw">variable</span> persona = &lbrace;<span class="st">"nombre"</span>: <span class="st">"Ana"</span>, <span class="st">"edad"</span>: 30&rbrace;
+<pre><code><span class="kw">variable</span> persona = &#123;<span class="st">"nombre"</span>: <span class="st">"Ana"</span>, <span class="st">"edad"</span>: 30&#125;
 <span class="co">// Acceso por clave</span>
 persona[<span class="st">"nombre"</span>]  <span class="co">// → "Ana"</span>
 
@@ -123,7 +128,7 @@ persona[<span class="st">"edad"</span>] = 31</code></pre>
 
   <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> La sintaxis <code>mapa.clave</code> es azúcar sintáctico para <code>mapa["clave"]</code>. Podés usar ambas formas indistintamente.</div>
 
-  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Las claves de un mapa son <strong>texto</strong>. Una clave numérica o calculada se convierte a su representación: <code>&lbrace;1: "uno"&rbrace;</code> se accede con <code>m[1]</code> o <code>m["1"]</code>.</div>
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Las claves de un mapa son <strong>texto</strong>. Una clave numérica o calculada se convierte a su representación: <code>&#123;1: "uno"&#125;</code> se accede con <code>m[1]</code> o <code>m["1"]</code>.</div>
 
   <h2>Métodos integrados en primitivos</h2>
 
@@ -132,25 +137,26 @@ persona[<span class="st">"edad"</span>] = 31</code></pre>
   <h3>Métodos de <code>Texto</code></h3>
 
   <table>
-    <tr><th>Método</th><th>Alias</th><th>Descripción</th><th>Ejemplo</th></tr>
-    <tr><td><code>.longitud()</code></td><td><code>.length()</code></td><td>Cantidad de caracteres</td><td><code>"hola".longitud()</code> → <code>4</code></td></tr>
-    <tr><td><code>.a_mayusculas()</code></td><td><code>.to_upper()</code></td><td>Convierte a mayúsculas</td><td><code>"hola".a_mayusculas()</code> → <code>"HOLA"</code></td></tr>
-    <tr><td><code>.a_minusculas()</code></td><td><code>.to_lower()</code></td><td>Convierte a minúsculas</td><td><code>"HOLA".a_minusculas()</code> → <code>"hola"</code></td></tr>
-    <tr><td><code>.contiene(sub)</code></td><td><code>.contains(sub)</code></td><td>Verifica si contiene subcadena</td><td><code>"hola".contiene("ol")</code> → <code>verdadero</code></td></tr>
-    <tr><td><code>.dividir(sep)</code></td><td><code>.split(sep)</code></td><td>Divide por separador</td><td><code>"a,b,c".dividir(",")</code> → <code>["a", "b", "c"]</code></td></tr>
-    <tr><td><code>.recortar()</code></td><td><code>.trim()</code></td><td>Elimina espacios</td><td><code>" hola ".recortar()</code> → <code>"hola"</code></td></tr>
-    <tr><td><code>.invertir()</code></td><td><code>.reverse()</code></td><td>Invierte la cadena</td><td><code>"abc".invertir()</code> → <code>"cba"</code></td></tr>
-    <tr><td><code>.reemplazar(a, b)</code></td><td><code>.replace(a, b)</code></td><td>Reemplaza ocurrencias</td><td><code>"hola".reemplazar("o", "0")</code> → <code>"h0la"</code></td></tr>
+    <tr><th>Método</th><th>Descripción</th><th>Ejemplo</th></tr>
+    <tr><td><code>.longitud()</code> / <code>longitud(s)</code></td><td>Cantidad de caracteres</td><td><code>"hola".longitud()</code> → <code>4</code></td></tr>
+    <tr><td><code>.a_mayusculas()</code></td><td>Convierte a mayúsculas</td><td><code>"hola".a_mayusculas()</code> → <code>"HOLA"</code></td></tr>
+    <tr><td><code>.a_minusculas()</code></td><td>Convierte a minúsculas</td><td><code>"HOLA".a_minusculas()</code> → <code>"hola"</code></td></tr>
+    <tr><td><code>contiene(s, sub)</code></td><td>Verifica si contiene subcadena</td><td><code>contiene("hola", "ol")</code> → <code>verdadero</code></td></tr>
+    <tr><td><code>dividir(s, sep)</code></td><td>Divide por separador</td><td><code>dividir("a,b,c", ",")</code> → <code>["a", "b", "c"]</code></td></tr>
+    <tr><td><code>recortar(s)</code></td><td>Elimina espacios en los extremos</td><td><code>recortar(" hola ")</code> → <code>"hola"</code></td></tr>
+    <tr><td><code>invertir(s)</code></td><td>Invierte la cadena</td><td><code>invertir("abc")</code> → <code>"cba"</code></td></tr>
+    <tr><td><code>reemplazar(s, a, b)</code></td><td>Reemplaza ocurrencias</td><td><code>reemplazar("hola", "o", "0")</code> → <code>"h0la"</code></td></tr>
   </table>
 
   <h3>Métodos de <code>Arreglo</code></h3>
 
   <table>
-    <tr><th>Método</th><th>Alias</th><th>Descripción</th><th>Ejemplo</th></tr>
-    <tr><td><code>.longitud()</code></td><td><code>.length()</code></td><td>Cantidad de elementos</td><td><code>[1,2,3].longitud()</code> → <code>3</code></td></tr>
-    <tr><td><code>.empujar(elem)</code></td><td><code>.push(elem)</code></td><td>Agrega al final</td><td><code>arr.empujar(4)</code></td></tr>
-    <tr><td><code>.obtener(i)</code></td><td><code>.get(i)</code></td><td>Obtiene por índice</td><td><code>arr.obtener(0)</code></td></tr>
-    <tr><td><code>.remover(i)</code></td><td><code>.remove(i)</code></td><td>Elimina por índice</td><td><code>arr.remover(1)</code></td></tr>
+    <tr><th>Método</th><th>Descripción</th><th>Ejemplo</th></tr>
+    <tr><td><code>.longitud()</code> / <code>longitud(a)</code></td><td>Cantidad de elementos</td><td><code>[1,2,3].longitud()</code> → <code>3</code></td></tr>
+    <tr><td><code>.empujar(elem)</code></td><td>Agrega al final</td><td><code>arr.empujar(4)</code></td></tr>
+    <tr><td><code>.obtener(i)</code></td><td>Obtiene por índice</td><td><code>arr.obtener(0)</code></td></tr>
+    <tr><td><code>.remover(i)</code></td><td>Elimina por índice</td><td><code>arr.remover(1)</code></td></tr>
+    <tr><td><code>.intentar_reservar(n)</code> / <code>.intentar_empujar(v)</code> / <code>.intentar_fijar(i, v)</code></td><td>Versiones fallibles que devuelven <code>Booleano</code> sin abortar</td><td><code>arr.intentar_empujar(4)</code></td></tr>
   </table>
 
   <h2>Tipos algebraicos (enums)</h2>
@@ -164,14 +170,13 @@ persona[<span class="st">"edad"</span>] = 31</code></pre>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> Ejemplos</span></div>
-    <pre><code><span class="co">// Opción: puede ser Algo (con valor) o Nada</span>
-<span class="kw">tipo</span> Opcion = Algo | Nada
+    <pre><code><span class="co">// Variantes con datos</span>
+<span class="kw">tipo</span> Figura = Circulo(Decimal) | Rectangulo(Decimal, Decimal)
 
-<span class="co">// Resultado: Ok con valor, o Error con mensaje</span>
-<span class="kw">tipo</span> Resultado = Ok(Entero) | Error(Texto)
+<span class="co">// Variantes sin datos extra</span>
+<span class="kw">tipo</span> Color = Rojo | Verde | Azul
 
-<span class="co">// Color: variantes sin datos extra</span>
-<span class="kw">tipo</span> Color = Rojo | Verde | Azul</code></pre>
+<span class="co">// Los tipos Opcion y Resultado ya vienen en el preludio</span></code></pre>
   </div>
 
   <h2>Tipos compuestos</h2>
@@ -180,8 +185,8 @@ persona[<span class="st">"edad"</span>] = 31</code></pre>
 
   <table>
     <tr><th>Tipo Forja</th><th>Descripción</th><th>Ejemplo</th></tr>
-    <tr><td><code>Arreglo[T]</code></td><td>Arreglo dinámico de elementos <code>T</code></td><td><code>[1, 2, 3]</code></td></tr>
-    <tr><td><code>Mapa&lbrace;K: V&rbrace;</code></td><td>Mapa / diccionario con claves <code>K</code> y valores <code>V</code></td><td><code>&lbrace;"clave": "valor"&rbrace;</code></td></tr>
+    <tr><td><code>Arreglo&lt;T&gt;</code></td><td>Arreglo dinámico de elementos <code>T</code></td><td><code>[1, 2, 3]</code></td></tr>
+    <tr><td><code>Mapa&lt;K, V&gt;</code></td><td>Mapa / diccionario con claves <code>K</code> y valores <code>V</code></td><td><code>&#123;"clave": "valor"&#125;</code></td></tr>
     <tr><td><code>Resultado&lt;T, E&gt;</code></td><td>Operación que puede ser <code>Ok(T)</code> o <code>Error(E)</code></td><td><code>Resultado&lt;Entero, Texto&gt;</code></td></tr>
     <tr><td><code>Opcion&lt;T&gt;</code></td><td>Valor opcional: <code>Alguno(T)</code> o <code>Ninguno</code></td><td><code>Opcion&lt;Texto&gt;</code></td></tr>
   </table>
@@ -209,7 +214,7 @@ persona[<span class="st">"edad"</span>] = 31</code></pre>
     <tr><td><code>nulo</code></td><td><code>()</code></td></tr>
     <tr><td><code>Exacto</code></td><td><code>BigDecimal</code></td></tr>
     <tr><td><code>[valor, ...]</code></td><td><code>vec![valor, ...]</code></td></tr>
-    <tr><td><code>&lbrace;"k": v&rbrace;</code></td><td><code>HashMap</code></td></tr>
-<tr><td><code>tipo X = A | B</code></td><td><code>enum X &lbrace; A, B &rbrace;</code></td></tr>
+    <tr><td><code>&#123;"k": v&#125;</code></td><td><code>HashMap</code></td></tr>
+<tr><td><code>tipo X = A | B</code></td><td><code>enum X &#123; A, B &#125;</code></td></tr>
   </table>
 </Layout>

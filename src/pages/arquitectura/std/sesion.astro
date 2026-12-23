@@ -1,0 +1,34 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo sesion (stdlib) — Forja">
+  <h1>Módulo <code>sesion</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/sesion.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Sesiones con cookie firmada, almacén con expiración y CSRF.</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>almacen(secreto: Texto, duracion_segundos: Entero, seguro: Logico)</code></td><td>`seguro` en verdadero agrega `Secure` a la cookie: hace falta HTTPS.</td></tr>
+    <tr><td><code>almacen_compartido(secreto: Texto, duracion_segundos: Entero, seguro: Logico)</code></td><td>Almacén en memoria pero con mapa compartido entre hilos (`std/compartido`): apto para `servidor_web.iniciar_concurrente`. Las sesiones se guardan como JSON (mismo formato que el camino Redis).</td></tr>
+    <tr><td><code>almacen_redis(cliente_redis, secreto: Texto, duracion_segundos: Entero, seguro: Logico)</code></td><td>Almacén en Redis: las sesiones sobreviven al reinicio y las comparten varios procesos. Cada sesión es una clave `sesion:&lt;id&gt;` con el JSON de la sesión y TTL en Redis (el `expira_ms` propio manda; el TTL es la red de seguridad).</td></tr>
+    <tr><td><code>firmar(id: Texto, secreto: Texto)</code></td><td>Firma un id: `id.firma`. La firma es HMAC-SHA256(secreto, id) en hex.</td></tr>
+    <tr><td><code>verificar(cookie: Texto, secreto: Texto)</code></td><td>Devuelve el id si la firma es válida; nulo si fue alterada o la clave no es.</td></tr>
+    <tr><td><code>crear(almacen_sesiones, datos)</code></td><td>Crea </td></tr>
+    <tr><td><code>buscar(almacen_sesiones, id: Texto)</code></td><td>Devuelve la sesión vigente o nulo. Si expiró, la borra.</td></tr>
+    <tr><td><code>invalidar(almacen_sesiones, id: Texto)</code></td><td>invalidar</td></tr>
+    <tr><td><code>renovar(almacen_sesiones, sesion_actual)</code></td><td>Extiende la vida de una sesión (para "recordarme" o actividad).</td></tr>
+    <tr><td><code>rotar(almacen_sesiones, sesion_actual)</code></td><td>Cambia el id conservando los datos: obligatorio al iniciar sesión (evita fijación de sesión).</td></tr>
+    <tr><td><code>limpiar_expiradas(almacen_sesiones)</code></td><td>limpiar expiradas</td></tr>
+    <tr><td><code>cantidad(almacen_sesiones)</code></td><td>cantidad</td></tr>
+    <tr><td><code>leer_de_solicitud(almacen_sesiones, solicitud)</code></td><td>Lee la sesión de la cookie `sid` de la solicitud (firmada y vigente).</td></tr>
+    <tr><td><code>fijar_cookie(respuesta, almacen_sesiones, sesion_actual)</code></td><td>fijar cookie</td></tr>
+    <tr><td><code>borrar_cookie(respuesta)</code></td><td>borrar cookie</td></tr>
+    <tr><td><code>token_csrf(almacen_sesiones, sesion_actual)</code></td><td>Token derivado del id y el secreto: no hace falta guardarlo.</td></tr>
+    <tr><td><code>csrf_valido(almacen_sesiones, sesion_actual, token: Texto)</code></td><td>csrf valido</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/sesion.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

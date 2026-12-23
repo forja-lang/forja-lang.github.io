@@ -1,0 +1,23 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo limitador (stdlib) — Forja">
+  <h1>Módulo <code>limitador</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/limitador.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Limitador de intentos por clave y ventana de tiempo.</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>limitador(maximo: Entero, ventana_segundos: Entero)</code></td><td>limitador</td></tr>
+    <tr><td><code>permitir(l, clave: Texto)</code></td><td>Registra un intento. Verdadero si todavía está dentro del límite.</td></tr>
+    <tr><td><code>restantes(l, clave: Texto)</code></td><td>Intentos que le quedan a la clave (0 si está bloqueada).</td></tr>
+    <tr><td><code>espera_ms(l, clave: Texto)</code></td><td>Milisegundos hasta que la clave se desbloquee (0 si ya está libre).</td></tr>
+    <tr><td><code>reiniciar(l, clave: Texto)</code></td><td>reiniciar</td></tr>
+    <tr><td><code>limpiar(l)</code></td><td>limpiar</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/limitador.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

@@ -4,10 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Anuncio de lanzamiento — Forja"
-  description="Forja (fa) es un lenguaje de programación educativo en español con contratos y tipado que compila a nativo, GUI, WASM y Android. Esta es la historia del proyecto."
+  description="Forja (fa) es un lenguaje de programación educativo en español con contratos y tipado que compila a nativo, UI inmediata, WASM y más. Esta es la historia del proyecto."
 >
   <article class="post">
-    <p class="post-meta"><svg class="ico" aria-hidden="true"><use href="#i-newspaper"/></svg> Blog · Lanzamiento · Forja v0.9.3</p>
+    <p class="post-meta"><svg class="ico" aria-hidden="true"><use href="#i-newspaper"/></svg> Blog · Lanzamiento · Forja v0.13.1</p>
     <h1>Forja: un lenguaje de programación que habla tu idioma</h1>
 
     <p class="post-lead">
@@ -20,7 +20,7 @@ import Layout from '../../layouts/Layout.astro';
 
     <div class="info">
       <svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg> <strong>El pitch en una línea:</strong> aprendé a programar en español,
-      con contratos y tipado, y compilá a nativo, GUI y WASM.
+      con contratos y tipado, y compilá a nativo, UI inmediata y WASM.
     </div>
 
     <h2>El problema</h2>
@@ -73,13 +73,13 @@ import Layout from '../../layouts/Layout.astro';
         <strong>Muchos destinos, un mismo programa.</strong> Ejecutalo en la VM
         <strong>ForjaFast</strong>, en el <strong>JIT tiered</strong> x86-64, o
         compilalo a <strong>assembly</strong> nativo, a un proyecto
-        <strong>Rust</strong>, a <strong>WASM</strong> para el navegador o a
-        <strong>Android</strong> vía JNI.
+        <strong>Rust</strong>, a <strong>WASM</strong> para el navegador o a un
+        binario <strong>AOT con UI inmediata</strong> (<code>std/ui</code>).
       </li>
       <li>
-        <strong>Un ecosistema.</strong> Biblioteca estándar con 48 módulos
-        (red, JSON, SQLite, criptografía, archivos…), gestor de paquetes, GUI
-        nativa, LSP para tu editor y depurador integrado.
+        <strong>Un ecosistema.</strong> Biblioteca estándar con más de 55 módulos
+        (red, JSON, SQLite, criptografía, archivos…), gestor de paquetes, UI
+        inmediata nativa (<code>std/ui</code>), LSP para tu editor y depurador integrado.
       </li>
     </ul>
 
@@ -113,34 +113,39 @@ cd forja &amp;&amp; cargo build --release
       <pre><code><span class="co">// Tu primer programa: un saludo y un contrato</span>
 <span class="kw">funcion</span> <span class="fn">saludar</span>(nombre: <span class="ty">Texto</span>) -&gt; <span class="ty">Texto</span>
     <span class="kw">requiere</span> nombre != <span class="st">""</span>, <span class="st">"Necesito un nombre"</span>
-&lbrace;
+&#123;
     <span class="kw">retornar</span> <span class="st">"¡Hola, "</span> + nombre + <span class="st">"!"</span>
-&rbrace;
+&#125;
 
 <span class="fn">escribir</span>(<span class="fn">saludar</span>(<span class="st">"mundo"</span>))   <span class="co">// → ¡Hola, mundo!</span></code></pre>
     </div>
 
-    <h2>Una GUI en Forja</h2>
+    <h2>Una UI inmediata en Forja</h2>
 
     <p>
-      Forja puede describir interfaces nativas. Este contador se ejecuta como
-      ventana de escritorio con el runtime Xilem:
+      La interfaz gráfica de Forja es una UI inmediata nativa (<code>std/ui</code>)
+      que se compila con <code>forja aot</code> y corre sobre rasterizador software
+      (Win32/X11/Cocoa), sin GPU ni Cargo en runtime.
     </p>
 
     <div class="code-block-wrapper">
       <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> contador.fa</span></div>
-      <pre><code><span class="kw">variable</span> contador = 0
-<span class="kw">funcion</span> <span class="fn">incrementar</span>() &lbrace;
-    contador = contador + 1
-&rbrace;
-<span class="kw">funcion</span> <span class="fn">main</span>() &lbrace;
-    <span class="fn">columna</span> &lbrace;
-        <span class="fn">titulo</span>(<span class="st">"Contador"</span>)
-        <span class="fn">escribir</span>(<span class="st">"Valor: "</span> + contador)
-        <span class="fn">boton</span>(<span class="st">"Incrementar"</span>, &amp;incrementar)
-    &rbrace;
-&rbrace;</code></pre>
+      <pre><code><span class="kw">importar</span> <span class="st">"std/ui"</span>
+
+<span class="kw">funcion</span> <span class="fn">main</span>() &#123;
+    <span class="kw">variable</span> contador = <span class="st">0</span>
+    <span class="kw">si</span> (!<span class="fn">ui.iniciar</span>(<span class="st">"Contador"</span>, <span class="st">400</span>, <span class="st">300</span>)) &#123; <span class="kw">retornar</span> &#125;
+    <span class="kw">mientras</span> (<span class="fn">ui.abierta</span>()) &#123;
+        <span class="fn">ui.cuadro</span>()
+        <span class="fn">ui.titulo_ventana</span>(<span class="st">"Contador"</span>)
+        <span class="fn">ui.etiqueta</span>(<span class="st">"Valor: "</span> + <span class="fn">a_texto</span>(contador) + <span class="st">" · "</span> + <span class="fn">a_texto</span>(<span class="fn">ui.latencia_ms</span>()) + <span class="st">" ms"</span>)
+        <span class="kw">si</span> (<span class="fn">ui.boton_clic</span>(<span class="st">"Incrementar"</span>)) &#123; contador = contador + <span class="st">1</span> &#125;
+        <span class="fn">ui.fin_cuadro</span>()
+    &#125;
+    <span class="fn">ui.cerrar</span>()
+&#125;</code></pre>
     </div>
+    <p>Se compila con <code>forja aot contador.fa contador.exe</code> (~3 s, ~100–200 KB) y la latencia se mide en milisegundos en cada cuadro.</p>
 
     <h2>¿Para quién es Forja?</h2>
 
@@ -153,7 +158,7 @@ cd forja &amp;&amp; cargo build --release
     <h2>Estado y honestidad</h2>
 
     <p>
-      Forja está en <strong>v0.9.3</strong>: es software educativo real y en
+      Forja está en <strong>v0.13.1</strong>: es software educativo real y en
       desarrollo activo. Hay partes sólidas y partes en progreso, y lo
       documentamos abiertamente:
     </p>
@@ -161,7 +166,7 @@ cd forja &amp;&amp; cargo build --release
     <ul>
       <li>El pipeline de bytecode tiene un único camino canónico (VM + JIT).</li>
       <li>El IR intermedio todavía está completándose; su finalización es trabajo en curso.</li>
-      <li>La extracción de la GUI a crates independientes.</li>
+      <li>La UI inmediata nativa (<code>std/ui</code>) sobre el backend AOT, con atlas de glifos y repintado diferencial.</li>
       <li>El registry de paquetes funciona en modo local/offline; el servidor remoto es deuda futura.</li>
     </ul>
 

@@ -24,8 +24,8 @@ function aTexto(fuente: string): string {
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
-    .replace(/&lbrace;/g, "{")
-    .replace(/&rbrace;/g, "}")
+    .replace(/&#123;/g, "{")
+    .replace(/&#125;/g, "}")
     .replace(/&[a-z]+;/gi, " ");
   return s.replace(/\s+/g, " ").trim();
 }

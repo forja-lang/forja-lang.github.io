@@ -40,23 +40,23 @@ import Layout from '../../layouts/Layout.astro';
 
   <p>Proyecto con dos archivos:</p>
 
-  <div class="code-block-wrapper">
-    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> main.fa</span></div>
-    <pre><code><span class="kw">importar</span> <span class="st">&quot;std/matematica&quot;</span>
+  <div class="code-block-wrapper" data-sin-ejecutar>
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> main.fa (junto a modulos/matematica.fa)</span></div>
+    <pre><code><span class="kw">importar</span> <span class="st">&quot;modulos/matematica&quot;</span>
 
-<span class="fn">escribir</span>(<span class="fn">potencia</span>(<span class="nu">5</span>, <span class="nu">2</span>))
-<span class="fn">escribir</span>(<span class="fn">potencia</span>(<span class="nu">2</span>, <span class="nu">3</span>))</code></pre>
+<span class="fn">escribir</span>(<span class="fn">sumar</span>(<span class="nu">5</span>, <span class="nu">2</span>))
+<span class="fn">escribir</span>(<span class="fn">restar</span>(<span class="nu">10</span>, <span class="nu">4</span>))</code></pre>
   </div>
 
-  <div class="code-block-wrapper">
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> modulos/matematica.fa</span></div>
-    <pre><code><span class="kw">funcion</span> sumar(a, b) &lbrace;
+    <pre><code><span class="kw">funcion</span> sumar(a, b) &#123;
     <span class="kw">retornar</span> a + b
-&rbrace;
+&#125;
 
-<span class="kw">funcion</span> restar(a, b) &lbrace;
+<span class="kw">funcion</span> restar(a, b) &#123;
     <span class="kw">retornar</span> a - b
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>Resolución de rutas</h2>

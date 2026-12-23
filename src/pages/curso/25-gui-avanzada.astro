@@ -1,51 +1,73 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
-<Layout title="Día 25 · GUI avanzada — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
-  <h1>Día 25 · GUI avanzada</h1>
-  <p class="lead">Explora widgets avanzados: filas, tarjetas, listas desplazables y etiquetas dinámicas que reflejan el estado.</p>
+<Layout title="Día 25 · UI: layout, estilos y fotos — Curso Forja">
+  <CursoBarra dia={25} />
+  <h1>Día 25 · UI: layout, estilos y fotos</h1>
+  <p class="lead">Grillas responsivas, tarjetas, temas, imágenes y medición de latencia en milisegundos: la UI inmediata nativa está pensada para pantallas reales sin GPU.</p>
 
-  <h2>Estado y etiquetas dinámicas</h2>
-  <p>Una <code>etiqueta_dinamica</code> muestra el valor de una variable y se actualiza al cambiar.</p>
+  <h2>Grillas y filas</h2>
+  <p><code>ui.fila()</code> es flujo natural con envoltura; <code>ui.fila_celdas(n)</code> reparte en N columnas iguales y <code>ui.fila_responsiva(min)</code> recalcula las columnas según el ancho de la ventana. Cerrá siempre con <code>ui.fin_fila()</code>.</p>
   <div class="code-block-wrapper">
-    <div class="code-header"><span>estado.fa</span></div>
-    <pre><code><span class="kw">importar</span> <span class="st">"gui"</span>
-
-<span class="kw">variable</span> contador = <span class="st">0</span>
-
-<span class="kw">funcion</span> incrementar() &#123;
-    contador = contador + <span class="st">1</span>
-&#125;
-
-<span class="kw">funcion</span> main() &#123;
-    <span class="fn">tema_material</span>(<span class="st">"#1565C0"</span>, <span class="fn">columna</span>([
-        <span class="fn">texto_grande</span>(<span class="st">"Contador"</span>),
-        <span class="fn">etiqueta_dinamica</span>(<span class="st">"contador"</span>),
-        <span class="fn">boton</span>(<span class="st">"+"</span>, &#38;incrementar)
-    ]))
-&#125;</code></pre>
+    <div class="code-header"><span>grilla.fa</span></div>
+    <pre><code>ui.fila_celdas(3)
+ui.tarjeta("Controles", 0)
+si (ui.boton_clic("Guardar")) &#123; estado = "guardado" &#125;
+activo = ui.casilla("Activo", activo)
+ui.fin_tarjeta()
+ui.tarjeta("Entrada", 0)
+nombre = ui.campo_texto("Nombre", nombre)
+edad = ui.deslizador("Edad", edad, 0.0, 100.0)
+ui.fin_tarjeta()
+ui.tarjeta("Datos", 0)
+ui.progreso(edad / 100.0)
+ui.grafico_barras([3, 7, 5, 9, 6, 8], 0.0)
+ui.fin_tarjeta()
+ui.fin_fila()</code></pre>
   </div>
 
-  <h2>Filas, tarjetas y desplazamiento</h2>
+  <h2>Fotos en una grilla responsiva</h2>
+  <p><code>ui.imagen(ruta, ancho, alto)</code> decodifica jpg/png/bmp (<code>stb_image</code>, cacheada por ruta) y la escala bilineal; con ancho y alto 0 toma el ancho de la celda y conserva la proporción. La cabecera puede mostrar los ms de cada cuadro:</p>
   <div class="code-block-wrapper">
-    <div class="code-header"><span>listas.fa</span></div>
-    <pre><code><span class="fn">columna</span>([
-    <span class="fn">tarjeta</span>([<span class="fn">texto_grande</span>(<span class="st">"Título"</span>), <span class="fn">texto_mediano</span>(<span class="st">"Contenido"</span>)]),
-    <span class="fn">fila_con_gap</span>((<span class="fn">etiqueta</span>(<span class="st">"Uno"</span>), <span class="fn">etiqueta</span>(<span class="st">"Dos"</span>)), <span class="st">8</span>, <span class="st">"centro"</span>),
-    <span class="fn">desplazable</span>(<span class="fn">columna</span>([<span class="fn">etiqueta</span>(<span class="st">"Elemento"</span>)]))
-])</code></pre>
+    <div class="code-header"><span>fotos.fa</span></div>
+    <pre><code>ui.fila_responsiva(260.0)
+variable k = 0
+mientras (k &lt; longitud(fotos)) &#123;
+    si (ui.imagen(fotos[k], 0.0, 0.0)) &#123; /* dibujada */ &#125;
+    k = k + 1
+&#125;
+ui.fin_fila()</code></pre>
+  </div>
+  <div class="code-block-wrapper">
+    <div class="code-header"><span>terminal</span></div>
+    <pre><code>forja aot fotos.fa fotos.exe
+./fotos.exe
+# En CI/sin ventana: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=300 ./fotos.exe</code></pre>
+  </div>
+
+  <h2>Estilos y temas en vivo</h2>
+  <p>Los temas prearmados son <code>oscuro</code>, <code>claro</code>, <code>violeta</code>, <code>verde</code> y <code>ambar</code>; cualquier widget se re-estiliza con la pila de estilo:</p>
+  <div class="code-block-wrapper">
+    <div class="code-header"><span>tema.fa</span></div>
+    <pre><code>ui.tema("verde")
+ui.empujar_estilo()
+ui.color_estilo(4, 40, 160, 90)   # acento
+ui.medida(0, 12)                  # radio
+ui.boton_clic("Botón propio")
+ui.quitar_estilo()</code></pre>
   </div>
 
   <div class="info">
-    <strong>Tip:</strong> consulta la <a href="/arquitectura/gui/">documentación de la GUI</a> para el catálogo completo de widgets (charts, navigator, data table, etc.).
+    <strong>Tip:</strong> la latencia se consulta con <code>ui.latencia_ms()</code> (último cuadro), <code>ui.latencia_promedio_ms()</code> y <code>ui.frames()</code>. Sólo se repintan las zonas que cambiaron; un cuadro quieto cuesta ~0,01–0,03 ms. El catálogo completo de widgets está en <code>demos/ui/widgets.fa</code> y su guía en <code>demos/ui/README.md</code>; la arquitectura en <a href="/arquitectura/gui/">UI nativa</a>.
   </div>
 
   <div class="warning">
-    <strong>Ejercicio del día:</strong> amplía el contador con un botón <code>"−"</code> que reste 1, y muestra el valor actualizado.
+    <strong>Ejercicio del día:</strong> armá una ventana con una grilla responsiva de 3 columnas: una tarjeta con campos, una con botones/barras y una con <code>ui.grafico_barras</code>; mostrá <code>ui.latencia_ms()</code> en una etiqueta.
     <br /><a href="/curso/solucionario/#dia-25">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/26-red/">Día 26 · Red y HTTP →</a></p>
+  <CursoPie dia={25} />
 </Layout>

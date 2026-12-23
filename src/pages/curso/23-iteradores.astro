@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 23 · Iteradores — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={23} />
   <h1>Día 23 · Iteradores</h1>
   <p class="lead">El módulo <code>std/colecciones</code> permite procesar arreglos con operaciones expresivas: <code>mapa</code>, <code>filtrar</code>, <code>reducir</code> y <code>ordenar</code>.</p>
 
@@ -32,11 +34,14 @@ import Layout from '../../layouts/Layout.astro';
   <h2>Encadenar operaciones</h2>
   <div class="code-block-wrapper">
     <div class="code-header"><span>cadena.fa</span></div>
-    <pre><code><span class="kw">variable</span> resultado = <span class="fn">reducir</span>(
-    <span class="fn">filtrar</span>(numeros, &#38;es_par),
-    &#38;sumar,
-    <span class="st">0</span>
-)
+    <pre><code><span class="kw">importar</span> <span class="st">"std/colecciones"</span>
+
+<span class="kw">funcion</span> es_par(x) &#123; <span class="kw">retornar</span> x % <span class="st">2</span> == <span class="st">0</span> &#125;
+<span class="kw">funcion</span> sumar(acc, x) &#123; <span class="kw">retornar</span> acc + x &#125;
+
+<span class="kw">variable</span> numeros = [<span class="st">1</span>, <span class="st">2</span>, <span class="st">3</span>, <span class="st">4</span>, <span class="st">5</span>]
+<span class="kw">variable</span> pares = <span class="fn">filtrar</span>(numeros, &#38;es_par)
+<span class="kw">variable</span> resultado = <span class="fn">reducir</span>(pares, &#38;sumar, <span class="st">0</span>)
 <span class="fn">escribir</span>(resultado)   <span class="co">// 6 (2 + 4)</span></code></pre>
   </div>
 
@@ -49,5 +54,5 @@ import Layout from '../../layouts/Layout.astro';
     <br /><a href="/curso/solucionario/#dia-23">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/24-gui/">Día 24 · Interfaces gráficas →</a></p>
+  <CursoPie dia={23} />
 </Layout>

@@ -14,40 +14,40 @@ import Layout from '../../layouts/Layout.astro';
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Cuenta regresiva</span></div>
     <pre><code><span class="kw">variable</span> contador = 0
-<span class="kw">mientras</span> (contador &#x3C; 5) &lbrace;
+<span class="kw">mientras</span> (contador &#x3C; 5) &#123;
     <span class="fn">escribir</span>(<span class="st">"Contador: "</span> + contador)
     contador = contador + 1
-&rbrace;
+&#125;
 <span class="co">// → Contador: 0, 1, 2, 3, 4</span></code></pre>
   </div>
 
-  <h2><code>para</code> — For estilo C e iteradores</h2>
+  <h2><code>para</code> — Estilo C</h2>
 
-  <p>Además del estilo C clásico, <code>para</code> también puede iterar sobre colecciones directamente (como <code>for ... in</code> en Rust):</p>
+  <p><code>para</code> usa la forma clásica con inicialización, condición e incremento; para recorrer una colección usá <code>longitud</code> como límite (o las funciones de <code>std/colecciones</code>, día 23):</p>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Iteración sobre colección</span></div>
     <pre><code><span class="kw">variable</span> coleccion = [<span class="nu">10</span>, <span class="nu">20</span>, <span class="nu">30</span>]
 
-<span class="kw">para</span> (<span class="kw">variable</span> i = <span class="nu">0</span>; i &lt; <span class="fn">longitud</span>(coleccion); i = i + <span class="nu">1</span>) &lbrace;
+<span class="kw">para</span> (<span class="kw">variable</span> i = <span class="nu">0</span>; i &lt; <span class="fn">longitud</span>(coleccion); i = i + <span class="nu">1</span>) &#123;
     <span class="fn">escribir</span>(coleccion[i])
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
-  <p>También soporta el estilo clásico C, ideal cuando sabés exactamente cuántas veces iterar:</p>
+  <p>Sintaxis general:</p>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Sintaxis</span></div>
-    <pre><code><span class="kw">para</span> (<span class="kw">variable</span> i = <span class="nu">0</span>; i &lt; <span class="nu">3</span>; i = i + <span class="nu">1</span>) &lbrace;
+    <pre><code><span class="kw">para</span> (<span class="kw">variable</span> i = <span class="nu">0</span>; i &lt; <span class="nu">3</span>; i = i + <span class="nu">1</span>) &#123;
     <span class="fn">escribir</span>(<span class="st">&quot;Vuelta &quot;</span> + i)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-hash"/></svg> Ejemplo</span></div>
-    <pre><code><span class="kw">para</span> (<span class="kw">variable</span> i = 0; i &#x3C; 3; i = i + 1) &lbrace;
+    <pre><code><span class="kw">para</span> (<span class="kw">variable</span> i = 0; i &#x3C; 3; i = i + 1) &#123;
     <span class="fn">escribir</span>(<span class="st">"i = "</span> + i)
-&rbrace;
+&#125;
 <span class="co">// → i = 0, i = 1, i = 2</span></code></pre>
   </div>
 
@@ -59,9 +59,9 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg> Sin contador visible</span></div>
-    <pre><code><span class="kw">repetir</span> (4) &lbrace;
+    <pre><code><span class="kw">repetir</span> (4) &#123;
     <span class="fn">escribir</span>(<span class="st">"Esto se repite 4 veces"</span>)
-&rbrace;
+&#125;
 <span class="co">// → Esto se repite 4 veces (x4)</span></code></pre>
   </div>
 
@@ -69,10 +69,9 @@ import Layout from '../../layouts/Layout.astro';
 
   <table>
     <tr><th>Forja</th><th>Rust generado</th></tr>
-    <tr><td><code>mientras (c) &lbrace; ... &rbrace;</code></td><td><code>while c &lbrace; ... &rbrace;</code></td></tr>
+    <tr><td><code>mientras (c) &#123; ... &#125;</code></td><td><code>while c &#123; ... &#125;</code></td></tr>
     <tr><td><code>para (i=0; i&#x3C;N; i=i+1)</code></td><td><code>for i in 0..N</code> (optimizado)</td></tr>
-    <tr><td><code>para elem en coleccion</code></td><td><code>for elem in coleccion</code></td></tr>
-    <tr><td><code>para (genérico)</code></td><td><code>while</code> con variable temporal</td></tr>
-    <tr><td><code>repetir (N) &lbrace; ... &rbrace;</code></td><td><code>for _ in 0..N &lbrace; ... &rbrace;</code></td></tr>
+    <tr><td><code>para (i=0; i&lt;longitud(c); i=i+1)</code></td><td><code>for i in 0..c.len()</code></td></tr>
+    <tr><td><code>repetir (N) &#123; ... &#125;</code></td><td><code>for _ in 0..N &#123; ... &#125;</code></td></tr>
   </table>
 </Layout>

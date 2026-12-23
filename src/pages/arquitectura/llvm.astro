@@ -4,13 +4,31 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout title="Backend LLVM — Forja">
   <h1>Backend LLVM</h1>
-  <p><strong>Archivos:</strong> <code>src/backend_llvm.rs</code> y <code>src/backend_llvm/legacy.rs</code></p>
+  <p><strong>Archivos:</strong> <code>src/backend_llvm.rs</code> (tipos, layouts, GC, optimización) y <code>src/backend_llvm/lowering.rs</code> (+ <code>lowering/expresiones.rs</code>, <code>lowering/sentencias.rs</code>) con el lowering AST → LLVM IR. El runtime de soporte está en <code>src/backend_llvm/runtime.c</code>.</p>
 
-  <p>Forja emite LLVM IR y lo compila con <code>llc</code>/<code>clang</code>. Es el camino que reutiliza el backend de Rust para rendimiento nativo.</p>
+  <p>Forja emite LLVM IR (punteros opacos, valores tipados) y lo compila con <code>clang -O3</code> junto al runtime de soporte en C.</p>
 
   <h2>Estado</h2>
-  <p>En desarrollo. El emisor actual cubre una parte del lenguaje; el <a href="/arquitectura/asm/">ensamblador propio</a> es hoy la ruta nativa completa. La salida se puede generar como archivo <code>.ll</code> junto al binario.</p>
+  <p>El lowering es el único backend LLVM del proyecto: el antiguo módulo <code>legacy.rs</code> fue eliminado. Cubre funciones y recursión, globals, control de flujo, texto (concatenación y builtins), arreglos, mapas, enums con <code>coincidir</code>, clases con constructor y métodos, FFI (<code>funcion externa</code>), punteros a función, closures, hilos y canales, y <code>Resultado</code>/<code>Opcion</code> con el operador <code>?</code>. Cubre también <code>Exacto</code> y <code>seleccionar</code>. Lo que no baja devuelve un error explícito: nunca genera código que mienta.</p>
+
+  <h2>Rendimiento</h2>
+  <p>En la batería de <code>benches/competencias/</code> (10 programas típicos: FFI, dispatch dinámico, parsing, mapas, arreglos, concurrencia, AST recursivo) el binario nativo queda <strong>entre 0,2x y 1,5x</strong> del tiempo interno de <code>rustc -O</code> (8 de 10 casos empatan o ganan; quedan <code>parseo</code> 1,29x y <code>hash</code> 1,48x), y con memoización de funciones puras <code>fib(42)</code> tarda 49 ms contra 839 ms. <code>scripts/bench-competencias.sh</code> mide tiempo interno, RSS pico y tamaño de binario y compara contra una baseline versionada; el job <code>bench-competencias</code> de CI falla si un caso deja de compilar o el ratio empeora.</p>
+
+  <h2>Rangos y memoria</h2>
+  <ul>
+    <li>Los accesos a arreglos se chequean; el chequeo se elide solo cuando el índice es la variable de un bucle cotado por <code>longitud(arreglo)</code>.</li>
+    <li><code>verificar_rangos: falso</code> en <code>forja.yaml</code> desactiva el chequeo (equivale a <code>get_unchecked</code>): un índice fuera de rango es UB.</li>
+    <li>La memoria del programa se reparte desde una arena de bloques de 1 MB y no se libera durante la corrida (todavía no hay GC en la ruta nativa).</li>
+  </ul>
+
+  <h2>Qué significa "correcto" acá</h2>
+  <ul>
+    <li>El IR generado pasa <code>clang</code> sin parches de texto posteriores.</li>
+    <li>Las variables de nivel superior son globals reales inicializados en <code>@forja_init</code>.</li>
+    <li><code>Texto</code> es <code>ptr</code> y <code>Decimal</code> es <code>double</code>: <code>"x = " + n</code> concatena de verdad.</li>
+    <li>Los tets de <code>tests/llvm_backend.rs</code> compilan y ejecutan el binario resultante cuando hay <code>clang</code>.</li>
+  </ul>
 
   <h2>Cómo se usa</h2>
-  <p><code>forja compilar</code> con <code>destino: nativo</code> y <code>forja compilar-asm</code> eligen el backend según la configuración; el AOT con LLVM usa <code>llc</code> + <code>clang</code>. Ver <a href="/arquitectura/aot/">AOT</a>.</p>
+  <p><code>forja llvm archivo.fa</code> genera el <code>.ll</code> para inspeccionar; <code>forja aot archivo.fa</code> produce el ejecutable nativo y es <strong>estricto</strong>: si el programa usa algo no soportado falla con código ≠ 0 y mensaje claro, sin generar fallback a bytecode (para bytecode está <code>forja compilar</code>). Ver <a href="/arquitectura/aot/">AOT</a>.</p>
 </Layout>

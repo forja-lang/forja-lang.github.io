@@ -16,7 +16,7 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>validar_octal(s: Texto)</code></td><td>Valida si un string es un número octal válido (0-7)</td></tr>
     <tr><td><code>validar_base_n(s: Texto, base: Entero)</code></td><td>Valida si un string es válido en una base dada (2-36)</td></tr>
     <tr><td><code>base_n_a_decimal(numero: Texto, base: Entero)</code></td><td>Convierte un string en cualquier base (2-36) a entero Dígitos: 0-9, A-Z/a-z Retorna Error si el string está vacío, la base es inválida, o hay caracteres no válidos</td></tr>
-    <tr><td><code>decimal_a_base_n(n: Entero, base: Entero)</code></td><td>Convierte un entero a string en cualquier base (2-36) Los dígitos &gt; 9 se representan con letras mayúsculas (A-Z)</td></tr>
+    <tr><td><code>decimal_a_base_n(n: Entero, base: Entero)</code></td><td>decimal a base n</td></tr>
     <tr><td><code>hex_a_decimal(hex: Texto)</code></td><td>Convierte hexadecimal a entero decimal</td></tr>
     <tr><td><code>a_binario(hex: Texto)</code></td><td>Convierte hexadecimal a string binario</td></tr>
     <tr><td><code>a_octal(hex: Texto)</code></td><td>Convierte hexadecimal a string octal</td></tr>
@@ -50,8 +50,6 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>iguales(a: Texto, b: Texto)</code></td><td>Compara si dos strings hex representan el mismo valor</td></tr>
     <tr><td><code>mayor_que(a: Texto, b: Texto)</code></td><td>Verdadero si a &gt; b</td></tr>
     <tr><td><code>menor_que(a: Texto, b: Texto)</code></td><td>Verdadero si a &lt; b</td></tr>
-    <tr><td><code>_digito_a_valor(c: Texto)</code></td><td>Convierte un caracter (0-9, A-Z, a-z) a su valor numérico (0-35) Retorna -1 si el caracter no es válido</td></tr>
-    <tr><td><code>_valor_a_digito(v: Entero)</code></td><td>Convierte un valor numérico (0-35) a su caracter 0-9 → '0'-'9', 10-35 → 'A'-'Z'</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

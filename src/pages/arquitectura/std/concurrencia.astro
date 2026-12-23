@@ -18,7 +18,7 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>reintentar(max_intentos: Entero, callback)</code></td><td>============================================================ RETRY ============================================================  Ejecuta una función hasta N veces hasta que tenga éxito. El callback debe retornar un Resultado (Ok o Error).</td></tr>
     <tr><td><code>mapa_async(arr: Arreglo, callback: Funcion)</code></td><td>============================================================ MAPA ASYNC ============================================================  Aplica un callback a cada elemento usando hilos reales. Retorna un arreglo con los resultados (orden original).</td></tr>
     <tr><td><code>paralelo_for_async(inicio: Entero, fin: Entero, callback: Funcion)</code></td><td>============================================================ PARALLEL FOR ASYNC ============================================================  Ejecuta un callback en paralelo para cada índice en [inicio, fin) usando hilos reales. Retorna arreglo con resultados.</td></tr>
-    <tr><td><code>pool_async(num_trabajadores: Entero, procesar: Funcion)</code></td><td>============================================================ POOL DE TRABAJADORES ASYNC ============================================================  Crea un pool de N workers que procesan tareas en paralelo real. Cada worker ejecuta tareas en su propio hilo.  Retorna [tx_tareas, rx_resultados]: - tx_tareas:      canal para enviar tareas - rx_resultados:  canal para recibir resultados</td></tr>
+    <tr><td><code>pool_async(num_trabajadores: Entero, procesar: Funcion)</code></td><td>============================================================ POOL DE TRABAJADORES ASYNC ============================================================  Crea un pool de N workers que procesan tareas en paralelo real. Cada worker ejecuta tareas en su propio hilo.  Retorna [tx_tareas, rx_resultados]: - tx_tareas:      canal para enviar tareas - rx_resultados:  canal para recibir resultados   OJO: depende de compartir canales entre hilos, que hoy no funciona de forma confiable (los hilos clonan la VM). Ver N11 en plans/PLAN_WEB_Y_GUI.md.</td></tr>
     <tr><td><code>con_timeout_async(ms: Entero, callback: Funcion)</code></td><td>============================================================ TIMEOUT ASYNC ============================================================  Ejecuta una función asincrónicamente con límite de tiempo. Retorna Ok(valor) si terminó, Error("Tiempo agotado") si excede.  Usa un hilo real y espera con timeout.</td></tr>
   </table>
 
@@ -41,19 +41,19 @@ import Layout from '../../../layouts/Layout.astro';
 
 <span class="kw">variable</span> (tx, rx) = concurrencia.canal_crear()
 
-<span class="kw">funcion</span> productor() &brace;
-    <span class="kw">para</span> (<span class="kw">variable</span> i = 0; i &lt; 5; i = i + 1) &brace;
+<span class="kw">funcion</span> productor() &#123;
+    <span class="kw">para</span> (<span class="kw">variable</span> i = 0; i &lt; 5; i = i + 1) &#123;
         concurrencia.canal_enviar(tx, i)
         concurrencia.hilo_dormir(100)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
-<span class="kw">funcion</span> consumidor() &brace;
-    <span class="kw">para</span> (<span class="kw">variable</span> i = 0; i &lt; 5; i = i + 1) &brace;
+<span class="kw">funcion</span> consumidor() &#123;
+    <span class="kw">para</span> (<span class="kw">variable</span> i = 0; i &lt; 5; i = i + 1) &#123;
         <span class="kw">variable</span> msg = concurrencia.canal_recibir(rx)
         <span class="fn">escribir_linea</span>(<span class="st">"Recibido: "</span> + msg)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="kw">variable</span> h1 = concurrencia.hilo_crear(productor)
 <span class="kw">variable</span> h2 = concurrencia.hilo_crear(consumidor)

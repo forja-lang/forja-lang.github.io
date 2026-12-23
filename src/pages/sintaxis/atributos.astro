@@ -13,15 +13,15 @@ import Layout from '../../layouts/Layout.astro';
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg> Tests</span></div>
     <pre><code><span class="kw">@test</span>
-<span class="kw">funcion</span> <span class="fn">test_suma</span>() &lbrace;
+<span class="kw">funcion</span> <span class="fn">test_suma</span>() &#123;
     <span class="fn">asegurar</span>(<span class="fn">suma</span>(2, 3) == 5)
     <span class="fn">asegurar</span>(<span class="fn">suma</span>(-1, 1) == 0)
-&rbrace;
+&#125;
 
 <span class="kw">@test</span>
-<span class="kw">funcion</span> <span class="fn">test_resta</span>() &lbrace;
+<span class="kw">funcion</span> <span class="fn">test_resta</span>() &#123;
     <span class="fn">asegurar</span>(<span class="fn">resta</span>(10, 3) == 7)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2><code>@derive</code></h2>
@@ -30,26 +30,26 @@ import Layout from '../../layouts/Layout.astro';
 
   <table>
     <tr><th>Derive</th><th>Descripción</th></tr>
-    <tr><td><code>Mostrar</code></td><td>Hace que <code>escribir(obj)</code> imprima <code>Clase &lbrace; campo: valor &rbrace;</code>. En enums todavía se muestra <code>&lt;Tipo&gt;</code>.</td></tr>
+    <tr><td><code>Mostrar</code></td><td>Hace que <code>escribir(obj)</code> imprima <code>Clase &#123; campo: valor &#125;</code>. En enums todavía se muestra <code>&lt;Tipo&gt;</code>.</td></tr>
     <tr><td><code>Igual</code></td><td>Hace que <code>==</code> y <code>!=</code> comparen todos los campos (clases) o variante + datos (enums).</td></tr>
   </table>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> Derive</span></div>
     <pre><code>@<span class="fn">derive</span>(Mostrar, Igual)
-<span class="kw">clase</span> Punto &lbrace;
+<span class="kw">clase</span> Punto &#123;
     x
     <span class="kw">y</span>
-    <span class="kw">constructor</span>(x, <span class="kw">y</span>) &lbrace;
+    <span class="kw">constructor</span>(x, <span class="kw">y</span>) &#123;
         <span class="kw">este</span>.x = x
         <span class="kw">este</span>.<span class="kw">y</span> = <span class="kw">y</span>
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="kw">variable</span> a = <span class="kw">nuevo</span> <span class="fn">Punto</span>(<span class="nu">1</span>, <span class="nu">2</span>)
 <span class="kw">variable</span> b = <span class="kw">nuevo</span> <span class="fn">Punto</span>(<span class="nu">1</span>, <span class="nu">2</span>)
 <span class="fn">escribir</span>(a == b)   <span class="co">// verdadero: compara x e y campo por campo</span>
-<span class="fn">escribir</span>(a)       <span class="co">// Punto &lbrace; x: 1, y: 2 &rbrace;</span></code></pre>
+<span class="fn">escribir</span>(a)       <span class="co">// Punto &#123; x: 1, y: 2 &#125;</span></code></pre>
   </div>
 
   <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Sin <code>@derive(Igual)</code>, dos objetos distintos nunca son iguales aunque tengan los mismos campos. El derive también funciona en <code>tipo Color = Rojo | Verde</code>: <code>Rojo == Rojo</code> → verdadero; <code>Rojo == Verde</code> → falso.</div>
@@ -59,20 +59,20 @@ import Layout from '../../layouts/Layout.astro';
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg> + <svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span></div>
     <pre><code><span class="kw">@derive</span>(Mostrar, Igual)
-<span class="kw">clase</span> Usuario &lbrace;
+<span class="kw">clase</span> Usuario &#123;
     nombre
     edad
-    <span class="kw">constructor</span>(nombre, edad) &lbrace;
+    <span class="kw">constructor</span>(nombre, edad) &#123;
         <span class="kw">este</span>.nombre = nombre
         <span class="kw">este</span>.edad = edad
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="kw">@test</span>
-<span class="kw">funcion</span> <span class="fn">test_usuario</span>() &lbrace;
+<span class="kw">funcion</span> <span class="fn">test_usuario</span>() &#123;
     <span class="kw">variable</span> u1 = <span class="kw">nuevo</span> Usuario(<span class="st">"Ana"</span>, 30)
     <span class="kw">variable</span> u2 = <span class="kw">nuevo</span> Usuario(<span class="st">"Ana"</span>, 30)
     <span class="fn">asegurar</span>(u1 == u2)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 </Layout>

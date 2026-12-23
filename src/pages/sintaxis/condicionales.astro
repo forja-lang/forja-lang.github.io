@@ -19,11 +19,11 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg> Estructura básica</span></div>
     <pre><code><span class="kw">variable</span> edad = <span class="nu">20</span>
 
-<span class="kw">si</span> (edad &gt;= <span class="nu">18</span>) &lbrace;
+<span class="kw">si</span> (edad &gt;= <span class="nu">18</span>) &#123;
     <span class="fn">escribir</span>(<span class="st">&quot;Es mayor de edad&quot;</span>)
-&rbrace; <span class="kw">sino</span> &lbrace;
+&#125; <span class="kw">sino</span> &#123;
     <span class="fn">escribir</span>(<span class="st">&quot;Es menor de edad&quot;</span>)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>Ejemplo básico</h2>
@@ -33,11 +33,11 @@ import Layout from '../../layouts/Layout.astro';
     <pre><code><span class="kw">variable</span> x = 10
 <span class="kw">variable</span> y = 5
 
-<span class="kw">si</span> (x > y) &lbrace;
+<span class="kw">si</span> (x > y) &#123;
     <span class="fn">escribir</span>(<span class="st">"x es mayor que y"</span>)
-&rbrace; <span class="kw">sino</span> &lbrace;
+&#125; <span class="kw">sino</span> &#123;
     <span class="fn">escribir</span>(<span class="st">"x no es mayor que y"</span>)
-&rbrace;
+&#125;
 <span class="co">// → x es mayor que y</span></code></pre>
   </div>
 
@@ -47,26 +47,26 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span>↩ <code>retornar</code> como else directo</span></div>
-    <pre><code><span class="kw">funcion</span> max(a: Entero, b: Entero) -> Entero &lbrace;
-    <span class="kw">si</span> (a > b) &lbrace;
+    <pre><code><span class="kw">funcion</span> max(a: Entero, b: Entero) -> Entero &#123;
+    <span class="kw">si</span> (a > b) &#123;
         <span class="kw">retornar</span> a
-    &rbrace; <span class="kw">retornar</span> b
+    &#125; <span class="kw">retornar</span> b
     <span class="co">// ↑ equivale a: sino &#123; retornar b &#125;</span>
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <p>También funciona encadenado con <code>si</code>:</p>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg> <code>retornar si</code> como else-if</span></div>
-    <pre><code><span class="kw">funcion</span> clasificar_nota(nota: Entero) -> Texto &lbrace;
-    <span class="kw">si</span> (nota >= 90) &lbrace;
+    <pre><code><span class="kw">funcion</span> clasificar_nota(nota: Entero) -> Texto &#123;
+    <span class="kw">si</span> (nota >= 90) &#123;
         <span class="kw">retornar</span> <span class="st">"Excelente"</span>
-    &rbrace; <span class="kw">retornar si</span> (nota >= 70) &lbrace;
+    &#125; <span class="kw">retornar si</span> (nota >= 70) &#123;
         <span class="kw">retornar</span> <span class="st">"Bueno"</span>
-    &rbrace; <span class="kw">retornar</span> <span class="st">"A mejorar"</span>
+    &#125; <span class="kw">retornar</span> <span class="st">"A mejorar"</span>
     <span class="co">// ↑ encadena: sino si → sino &#123; retornar &#125;</span>
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <p><strong><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> Atención:</strong> <code>retornar</code> como <code>sino</code> solo tiene sentido dentro de funciones, ya que implica un retorno de la función.</p>
@@ -79,13 +79,13 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-bar-chart-3"/></svg> Evaluación de nota</span></div>
     <pre><code><span class="kw">variable</span> nota = 85
 
-<span class="kw">si</span> (nota >= 90) &lbrace;
+<span class="kw">si</span> (nota >= 90) &#123;
     <span class="fn">escribir</span>(<span class="st">"¡Excelente!"</span>)
-&rbrace; <span class="kw">sino si</span> (nota >= 70) &lbrace;
+&#125; <span class="kw">sino si</span> (nota >= 70) &#123;
     <span class="fn">escribir</span>(<span class="st">"Buen trabajo!"</span>)
-&rbrace; <span class="kw">sino</span> &lbrace;
+&#125; <span class="kw">sino</span> &#123;
     <span class="fn">escribir</span>(<span class="st">"Sigue intentando!"</span>)
-&rbrace;
+&#125;
 <span class="co">// → Buen trabajo!</span></code></pre>
   </div>
 
@@ -95,13 +95,13 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg> <code>o si</code> como alternativa</span></div>
     <pre><code><span class="kw">variable</span> x = 2
 
-<span class="kw">si</span> x == 1 &lbrace;
+<span class="kw">si</span> x == 1 &#123;
     <span class="fn">escribir</span>(<span class="st">"uno"</span>)
-&rbrace; <span class="kw">o si</span> x == 2 &lbrace;
+&#125; <span class="kw">o si</span> x == 2 &#123;
     <span class="fn">escribir</span>(<span class="st">"dos"</span>)
-&rbrace; <span class="kw">sino</span> &lbrace;
+&#125; <span class="kw">sino</span> &#123;
     <span class="fn">escribir</span>(<span class="st">"otro"</span>)
-&rbrace;
+&#125;
 <span class="co">// → dos</span></code></pre>
   </div>
 
@@ -114,11 +114,11 @@ import Layout from '../../layouts/Layout.astro';
     <pre><code><span class="kw">variable</span> edad = 20
 <span class="kw">variable</span> tiene_permiso = verdadero
 
-<span class="kw">si</span> (edad >= 18 <span class="kw">o</span> tiene_permiso) &lbrace;
+<span class="kw">si</span> (edad >= 18 <span class="kw">o</span> tiene_permiso) &#123;
     <span class="fn">escribir</span>(<span class="st">"Acceso permitido"</span>)
-&rbrace; <span class="kw">sino</span> &lbrace;
+&#125; <span class="kw">sino</span> &#123;
     <span class="fn">escribir</span>(<span class="st">"Acceso denegado"</span>)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>Tabla de operadores relacionales</h2>
@@ -143,22 +143,22 @@ import Layout from '../../layouts/Layout.astro';
     <pre><code><span class="kw">variable</span> activo = falso
 <span class="kw">variable</span> temporal = verdadero
 
-<span class="kw">si</span> (<span class="kw">no</span> activo <span class="kw">y</span> temporal) &lbrace;
+<span class="kw">si</span> (<span class="kw">no</span> activo <span class="kw">y</span> temporal) &#123;
     <span class="fn">escribir</span>(<span class="st">"Temporal inactivo"</span>)
-&rbrace; <span class="kw">o si</span> (activo <span class="kw">o</span> <span class="kw">no</span> temporal) &lbrace;
+&#125; <span class="kw">o si</span> (activo <span class="kw">o</span> <span class="kw">no</span> temporal) &#123;
     <span class="fn">escribir</span>(<span class="st">"Algo está activo"</span>)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>Equivalencia con Rust</h2>
 
   <table>
     <tr><th>Forja</th><th>Rust</th></tr>
-    <tr><td><code>si (cond) &lbrace; ... &rbrace; sino &lbrace; ... &rbrace;</code></td><td><code>if cond &lbrace; ... &rbrace; else &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>sino si (cond) &lbrace; ... &rbrace;</code></td><td><code>else if cond &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>o si (cond) &lbrace; ... &rbrace;</code></td><td><code>else if cond &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>&rbrace; retornar expr</code></td><td><code>&rbrace; else &lbrace; return expr; &rbrace;</code></td></tr>
-    <tr><td><code>&rbrace; retornar si (cond) &lbrace; ... &rbrace;</code></td><td><code>&rbrace; else if cond &lbrace; ... &rbrace;</code></td></tr>
+    <tr><td><code>si (cond) &#123; ... &#125; sino &#123; ... &#125;</code></td><td><code>if cond &#123; ... &#125; else &#123; ... &#125;</code></td></tr>
+    <tr><td><code>sino si (cond) &#123; ... &#125;</code></td><td><code>else if cond &#123; ... &#125;</code></td></tr>
+    <tr><td><code>o si (cond) &#123; ... &#125;</code></td><td><code>else if cond &#123; ... &#125;</code></td></tr>
+    <tr><td><code>&#125; retornar expr</code></td><td><code>&#125; else &#123; return expr; &#125;</code></td></tr>
+    <tr><td><code>&#125; retornar si (cond) &#123; ... &#125;</code></td><td><code>&#125; else if cond &#123; ... &#125;</code></td></tr>
     <tr><td><code>cond1 <span class="kw">o</span> cond2</code></td><td><code>cond1 || cond2</code></td></tr>
     <tr><td><code>verdadero</code></td><td><code>true</code></td></tr>
     <tr><td><code>falso</code></td><td><code>false</code></td></tr>

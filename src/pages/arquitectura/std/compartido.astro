@@ -1,0 +1,32 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo compartido (stdlib) — Forja">
+  <h1>Módulo <code>compartido</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/compartido.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Celdas y estado compartido entre hilos.</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>nueva(valor)</code></td><td>Crea una celda compartida con un valor inicial escalar y devuelve su handle.</td></tr>
+    <tr><td><code>valor(celda)</code></td><td>Lee el valor actual de la celda. (Se llama `valor` y no `obtener` porque `obtener` es un builtin del lenguaje.)</td></tr>
+    <tr><td><code>fijar(celda, valor)</code></td><td>Reemplaza el valor y devuelve el anterior.</td></tr>
+    <tr><td><code>sumar(celda, delta)</code></td><td>Suma `delta` de forma atómica y devuelve el valor nuevo.</td></tr>
+    <tr><td><code>intercambiar(celda, nuevo)</code></td><td>Intercambia el valor por `nuevo` y devuelve el anterior (alias de `fijar`).</td></tr>
+    <tr><td><code>nuevo_texto(valor: Texto)</code></td><td>Celdas compartidas de texto: se guarda una copia propia bajo el mutex, así que los hilos (que clonan el montículo en la VM) ven los cambios.</td></tr>
+    <tr><td><code>valor_texto(celda)</code></td><td>valor texto</td></tr>
+    <tr><td><code>fijar_texto(celda, valor: Texto)</code></td><td>fijar texto</td></tr>
+    <tr><td><code>mapa_nuevo()</code></td><td>Mapa compartido clave/valor de texto (copia propia bajo el mutex global).</td></tr>
+    <tr><td><code>mapa_fijar(mapa, clave: Texto, valor: Texto)</code></td><td>mapa fijar</td></tr>
+    <tr><td><code>mapa_obtener(mapa, clave: Texto)</code></td><td>mapa obtener</td></tr>
+    <tr><td><code>mapa_eliminar(mapa, clave: Texto)</code></td><td>mapa eliminar</td></tr>
+    <tr><td><code>mapa_largo(mapa)</code></td><td>mapa largo</td></tr>
+    <tr><td><code>mapa_listar_claves(mapa)</code></td><td>mapa listar claves</td></tr>
+    <tr><td><code>mapa_cas(mapa, clave: Texto, esperado: Texto, nuevo: Texto)</code></td><td>Reemplaza el valor solo si coincide con `esperado`; devuelve el valor anterior (cadena vacía si no existía). Base para incrementos atómicos.</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/compartido.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

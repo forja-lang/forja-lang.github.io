@@ -11,10 +11,15 @@ import Layout from '../../../layouts/Layout.astro';
   <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>parsear(texto: Texto)</code></td><td>Parsea un texto JSON y retorna el valor Forja correspondiente. El resultado puede ser un Arreglo, Mapa, Texto, Entero, Decimal, Booleano o Nulo.</td></tr>
+    <tr><td><code>parsear(texto: Texto)</code></td><td>Parsea un texto JSON y retorna el valor Forja correspondiente. El resultado puede ser un Arreglo, Mapa, Texto, Entero, Decimal, Booleano o Nulo. El payload puede ser mapa, arreglo, número, texto, booleano o nulo: el tipo es `auto` (antes decía `Resultado&lt;Texto, …&gt;`, que no lo es).</td></tr>
     <tr><td><code>serializar(valor)</code></td><td>Convierte un valor Forja a texto JSON.</td></tr>
     <tr><td><code>leer_json(ruta: Texto)</code></td><td>Lee un archivo JSON y lo parsea. Retorna Error si el archivo no existe o el JSON es inválido.</td></tr>
     <tr><td><code>escribir_json(ruta: Texto, valor)</code></td><td>Convierte un valor Forja a JSON y lo escribe en un archivo.</td></tr>
+    <tr><td><code>validar(texto: Texto)</code></td><td>Verdadero si el texto es JSON bien formado.</td></tr>
+    <tr><td><code>bonito(valor)</code></td><td>Igual que `serializar`, pero con sangría de 2 espacios (legible).</td></tr>
+    <tr><td><code>obtener_ruta(valor, ruta: Texto, por_defecto)</code></td><td>Busca un valor anidado con una ruta de puntos: "usuario.direccion.ciudad". Los tramos numéricos indexan arreglos ("items.0.id"). Retorna `por_defecto` si la ruta no existe.</td></tr>
+    <tr><td><code>requerir_ruta(valor, ruta: Texto)</code></td><td>Igual que `obtener`, pero falla si la ruta no existe.</td></tr>
+    <tr><td><code>escribir_json_bonito(ruta: Texto, valor)</code></td><td>Escribe JSON legible en un archivo.</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

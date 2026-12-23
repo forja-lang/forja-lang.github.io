@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 14 · Genéricos — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={14} />
   <h1>Día 14 · Genéricos</h1>
   <p class="lead">Los <strong>genéricos</strong> permiten escribir funciones y clases que funcionan con cualquier tipo, sin duplicar código.</p>
 
@@ -11,12 +13,14 @@ import Layout from '../../layouts/Layout.astro';
   <p>Los parámetros de tipo se declaran entre <code>&lt; ></code> después del nombre de la función.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>genericos.fa</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">primero</span>&lt;T>(lista: [T]) -> T &#123;
+    <pre><code><span class="kw">funcion</span> <span class="fn">primero</span>&lt;T>(lista: <span class="ty">Arreglo</span>&lt;T>) -> T &#123;
     <span class="kw">retornar</span> lista[0]
 &#125;
 
 <span class="kw">variable</span> n = <span class="fn">primero</span>([10, 20, 30])
-<span class="kw">variable</span> s = <span class="fn">primero</span>([<span class="st">"a"</span>, <span class="st">"b"</span>])</code></pre>
+<span class="kw">variable</span> s = <span class="fn">primero</span>([<span class="st">"a"</span>, <span class="st">"b"</span>])
+<span class="fn">escribir</span>(n)
+<span class="fn">escribir</span>(s)</code></pre>
   </div>
 
   <h2>Clases genéricas</h2>
@@ -35,7 +39,8 @@ import Layout from '../../layouts/Layout.astro';
     &#125;
 &#125;
 
-<span class="kw">variable</span> c = <span class="kw">nuevo</span> <span class="ty">Caja</span>(<span class="st">42</span>)</code></pre>
+<span class="kw">variable</span> c = <span class="kw">nuevo</span> <span class="ty">Caja</span>(<span class="st">42</span>)
+<span class="fn">escribir</span>(c.<span class="fn">obtener</span>())</code></pre>
   </div>
 
   <div class="info">
@@ -47,5 +52,5 @@ import Layout from '../../layouts/Layout.astro';
     <br /><a href="/curso/solucionario/#dia-14">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/15-traits/">Día 15 · Traits →</a></p>
+  <CursoPie dia={14} />
 </Layout>

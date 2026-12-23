@@ -1,327 +1,87 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 ---
-<Layout title="GUI (importar gui) — Forja">
-  <h1>GUI nativa con Xilem</h1>
 
-  <p>Forja abre una <strong>ventana gráfica nativa</strong> con <code>importar gui</code>. Internamente transpila tu código a Rust y usa <strong>Xilem</strong> con GPU (<strong>Vello</strong>/<strong>wgpu</strong>) para renderizar widgets reactivos.</p>
+<Layout title="UI inmediata (std/ui) — Forja">
+  <h1>UI inmediata nativa — <code>std/ui</code></h1>
 
-  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Para ejecutar código GUI necesitás compilar Forja con <code>--features gui</code> y poner <code>destino: nativo</code> en <code>forja.yaml</code>. Si no lo hiciste, visitá <a href="/instalacion">Instalación</a>. Los ejemplos de esta página no se ejecutan en el playground del navegador (la GUI necesita el runtime nativo).</div>
+  <p>Forja incluye una <strong>UI inmediata</strong> nativa (estilo egui) que se compila con <code>forja aot</code>. Cada cuadro el programa describe los widgets y el runtime los dibuja con el estado anterior; sin árbol retenido y sin GPU.</p>
+
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg>
+    Las apps con <code>std/ui</code> se ejecutan como binario nativo (<code>forja aot</code>) con ventana Win32 (Windows), X11 (Linux) o Cocoa (macOS) sobre rasterizador software; no corren en la VM ni en el playground del navegador. En CI o sin ventana usá <code>FORJA_UI_HEADLESS=1</code> y <code>FORJA_UI_FRAMES=N</code>.</div>
 
   <h2>Ejemplo mínimo</h2>
-
   <div class="code-block-wrapper">
-    <div class="code-header"><span>gui.fa</span></div>
-    <pre><code><span class="kw">importar</span> gui
+    <div class="code-header"><span>app.fa</span></div>
+    <pre><code>importar "std/ui"
 
-<span class="kw">funcion</span> <span class="fn">al_saludar</span>() &lbrace;
-    <span class="fn">escribir</span>(<span class="st">"¡Hola!"</span>)
-&rbrace;
-
-<span class="kw">funcion</span> <span class="fn">main</span>() &lbrace;
-    <span class="kw">variable</span> nombre = <span class="st">""</span>
-
-    <span class="fn">tema_fluent</span>(
-        <span class="fn">columna</span>(
-            <span class="fn">titulo</span>(<span class="st">"Forja GUI"</span>),
-            <span class="fn">campo_texto</span>(<span class="st">"nombre"</span>, <span class="st">"Tu nombre"</span>),
-            <span class="fn">boton_relleno</span>(<span class="st">"Saludar"</span>, &amp;al_saludar)
-        )
-    )
-&rbrace;</code></pre>
+funcion main() &#123;
+    variable contador = 0
+    si (!ui.iniciar("Mi app", 500, 360)) &#123; retornar &#125;
+    mientras (ui.abierta()) &#123;
+        ui.cuadro()
+        ui.centrar_columna(460.0)
+        ui.titulo_ventana("Mi primera app")
+        ui.etiqueta("Hola, Forja UI · cuadro " + a_texto(ui.frames()))
+        si (ui.boton_clic("Sumar")) &#123; contador = contador + 1 &#125;
+        ui.etiqueta("contador: " + a_texto(contador))
+        ui.progreso(contador / 10.0)
+        ui.fin_cuadro()
+    &#125;
+    ui.cerrar()
+&#125;</code></pre>
   </div>
-
-  <h2>Ventana</h2>
-
-  <p><code>ventana(...)</code> se declara dentro de <code>main</code> y no dibuja nada: configura la ventana nativa (título, tamaño, icono y comportamiento). Los argumentos después de <code>alto</code> son opcionales.</p>
-
   <div class="code-block-wrapper">
-    <div class="code-header"><span>ventana.fa</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">main</span>() &lbrace;
-    <span class="co">// titulo, ancho, alto, icono, ancho_minimo, alto_minimo, redimensionable, decoraciones</span>
-    <span class="fn">ventana</span>(<span class="st">"Mi app"</span>, 1200, 860, <span class="st">"assets/icono.png"</span>, 900, 600, verdadero, verdadero)
-
-    <span class="fn">tema_fluent</span>(<span class="fn">desplazable</span>(<span class="fn">columna</span>(...)))
-&rbrace;</code></pre>
+    <div class="code-header"><span>terminal</span></div>
+    <pre><code>forja aot app.fa app.exe
+./app.exe</code></pre>
   </div>
 
+  <h2>Widgets</h2>
   <table>
-    <tr><th>Argumento</th><th>Descripción</th></tr>
-    <tr><td><code>titulo</code></td><td>Texto de la barra. Si falta, se usa el nombre del diseño y el modo.</td></tr>
-    <tr><td><code>ancho</code>, <code>alto</code></td><td>Tamaño inicial en px lógicos (por defecto 1200×800).</td></tr>
-    <tr><td><code>icono</code></td><td>Ruta a PNG/JPG/BMP/ICO para la ventana y la barra de tareas.</td></tr>
-    <tr><td><code>ancho_minimo</code>, <code>alto_minimo</code></td><td>Tamaño mínimo al redimensionar.</td></tr>
-    <tr><td><code>redimensionable</code></td><td><code>falso</code> = tamaño fijo.</td></tr>
-    <tr><td><code>decoraciones</code></td><td><code>falso</code> = sin barra de título ni borde del sistema (para chrome propio).</td></tr>
+    <tr><th>Categoría</th><th>Funciones</th></tr>
+    <tr><td>Ventana</td><td><code>iniciar(titulo, ancho, alto) -&gt; Booleano</code>, <code>abierta() -&gt; Booleano</code>, <code>cerrar()</code>, <code>cuadro()</code>, <code>fin_cuadro()</code></td></tr>
+    <tr><td>Texto</td><td><code>titulo_ventana</code>, <code>sub_titulo</code>, <code>etiqueta</code></td></tr>
+    <tr><td>Botones</td><td><code>boton_clic(texto) -&gt; Booleano</code></td></tr>
+    <tr><td>Selección</td><td><code>casilla(texto, valor) -&gt; Booleano</code>, <code>interruptor(texto, valor) -&gt; Booleano</code>, <code>radio(texto, seleccionado) -&gt; Booleano</code>, <code>grupo_radio(opciones, indice) -&gt; Entero</code>, <code>selector(etiqueta, opciones, indice) -&gt; Entero</code>, <code>pestanas(etiquetas, indice) -&gt; Entero</code>, <code>desplegable_abierto() -&gt; Booleano</code></td></tr>
+    <tr><td>Entrada</td><td><code>campo_texto(etiqueta, valor) -&gt; Texto</code>, <code>contrasena(etiqueta, valor) -&gt; Texto</code>, <code>texto_largo(etiqueta, valor) -&gt; Texto</code> (multilínea), <code>deslizador(etiqueta, valor, min, max) -&gt; Decimal</code>, <code>numero(etiqueta, valor, paso, min, max) -&gt; Decimal</code></td></tr>
+    <tr><td>Datos</td><td><code>progreso(valor)</code>, <code>progreso_circular(valor, tam)</code>, <code>grafico_barras(valores, maximo)</code>, <code>insignia(texto, tipo)</code>, <code>alerta(texto, tipo)</code> (tipos: 0 info, 1 éxito, 2 aviso, 3 error, 4 neutro)</td></tr>
+    <tr><td>Contenedores</td><td><code>tarjeta(titulo, alto)</code>/<code>fin_tarjeta</code> (<code>alto</code> 0 = automático: reusa el alto del cuadro anterior, mínimo 60 px), <code>panel</code>/<code>fin_panel</code>, <code>separador</code>, <code>espacio(px)</code>, <code>fila</code>/<code>fila_celdas(n)</code>/<code>fila_responsiva(min)</code> + <code>fin_fila</code>; las tarjetas y paneles se pueden poner dentro de celdas</td></tr>
+    <tr><td>Imágenes</td><td><code>imagen(ruta, ancho, alto) -&gt; Booleano</code>: jpg/png/bmp decodificada con <code>stb_image</code> (cacheada por ruta) y escalada bilineal; <code>ancho</code> 0 = ancho de celda/columna, <code>alto</code> 0 = proporcional; falso si falla</td></tr>
+    <tr><td>Métricas</td><td><code>latencia_ms()</code>, <code>latencia_promedio_ms()</code>, <code>frames()</code>, <code>ancho()</code>, <code>alto()</code>, <code>raton_x()</code>, <code>raton_y()</code>, <code>pulsado()</code></td></tr>
+    <tr><td>Entrada guionada</td><td><code>mover(x, y)</code>, <code>pulsar()</code>, <code>soltar()</code>, <code>tecla(c)</code> (tests y headless)</td></tr>
   </table>
 
-  <div class="info">
-    <strong>Rendimiento:</strong> para medir lo que cuesta cada frame, lanzá con <code>FORJA_GUI_PERF=1</code> y mirá la salida: <code>[perf] 30 frames: 0.31 ms/frame (extraer 0.06 + construir 0.25) | 328/s | 58 widgets por frame</code>. Si compilás a mano con <code>cargo run</code>, agregá el perfil optimizado (<code>[profile.dev.package."*"] opt-level = 3</code>): el stack gráfico sin optimizar es 10-20x más lento y la interacción se siente pegajosa.
-  </div>
+  <h2>Layout</h2>
+  <ul>
+    <li><code>ui.centrar_columna(ancho)</code> centra una columna de ese ancho en la ventana (se reinicia cada cuadro); <code>ui.limitar_ancho(px)</code> acota el borde derecho desde el cursor.</li>
+    <li><code>ui.fila()</code> / <code>ui.fin_fila()</code>: fila de flujo natural; los widgets naturales (botones, radios, casillas, insignias…) van a su ancho y <strong>envuelven solos</strong>, los anchos (campos, selector, texto largo, deslizador, progreso, gráfico, alerta, imagen) ocupan lo que queda.</li>
+    <li><code>ui.fila_celdas(n)</code> / <code>ui.fin_fila()</code>: grilla de <code>n</code> columnas iguales.</li>
+    <li><code>ui.fila_responsiva(min)</code> / <code>ui.fin_fila()</code>: grilla responsiva; las columnas miden al menos <code>min</code> px y se reacomodan solas (2, 3… o 1 columna según el ancho), envolviendo a la fila siguiente.</li>
+    <li>Los widgets con etiqueta (<code>campo_texto</code>, <code>contrasena</code>, <code>texto_largo</code>, <code>selector</code>, <code>deslizador</code>, <code>numero</code>) dibujan la etiqueta arriba del control y se pueden ubicar en celdas sin desalinear la fila.</li>
+  </ul>
 
-  <div class="info">
-    <strong>Consola:</strong> en Windows las apps GUI no abren ventana de consola. Si necesitás ver los errores, pon <code>consola: verdadero</code> en <code>forja.yaml</code> y compilá con <code><span class="cmd">forja</span> <span class="sub">compilar</span>  app.fa</code>. Los logs del runtime están apagados por defecto: activalos con <code>FORJA_GUI_DEBUG=1</code>.
-  </div>
-
-  <h2>Diseños predeterminados</h2>
-
-  <p>Forja trae dos diseños listos para usar, cada uno en <strong>claro</strong> y <strong>oscuro</strong>. Se aplican envolviendo el layout raíz y afectan <strong>colores, radios de borde, superficies y el fondo de la ventana</strong> de todo el árbol.</p>
-
-  <table>
-    <tr><th>Función</th><th>Modo</th><th>Estilo</th></tr>
-    <tr><td><code>tema_fluent(hijo)</code></td><td>Claro</td><td>Fluent (Windows 11): fondo Mica <code>#F3F3F3</code>, acento <code>#005FB8</code>, esquinas 4px y hairline de 1px en tarjetas y campos. Pide el material Mica del sistema cuando el SO está en modo claro</td></tr>
-    <tr><td><code>tema_fluent_oscuro(hijo)</code></td><td>Oscuro</td><td>Fluent oscuro: fondo <code>#202020</code>, acento <code>#4CC2FF</code>; tarjetas al 5% de blanco sobre el fondo</td></tr>
-    <tr><td><code>tema_liquid_glass(hijo)</code></td><td>Claro</td><td>Liquid Glass: fondo vidrioso <code>#F2F6FC</code>, acento <code>#007AFF</code>, esquinas 20-32px y superficies translúcidas</td></tr>
-    <tr><td><code>tema_liquid_glass_oscuro(hijo)</code></td><td>Oscuro</td><td>Liquid Glass oscuro: fondo <code>#0A0C10</code>, acento <code>#0A84FF</code></td></tr>
-  </table>
-
-  <p>Alias: <code>tema_windows11</code>, <code>tema_vidrio</code> y sus variantes <code>_oscuro</code>. También podés generar un tema Material You desde un color semilla con <code>tema_material("#FF5722", hijo)</code>.</p>
-
-  <div class="info">
-    <strong>Qué define cada diseño:</strong> colores del esquema, radios de borde (botones 4/24/20px, tarjetas 4/20/12px según Fluent / Liquid Glass / Material), superficies (fondo de ventana, tarjetas y campos), la paleta de los gráficos y los colores de los <strong>widgets nativos</strong> (campos, switches, sliders, barras de progreso, botones). La <strong>tipografía</strong> todavía es la misma en los tres: Xilem no expone una fuente por ventana y habría que fijarla en cada widget.
-  </div>
-
-  <p>Cambiar de diseño es cambiar una línea. Las variables de color (<code>color_primario</code>, <code>color_superficie</code>, …) y la tipografía se recalculan solas a partir del tema activo:</p>
-
+  <h2>Estilo y temas</h2>
+  <p><code>ui.tema("oscuro" | "claro" | "violeta" | "verde" | "ambar")</code> aplica una paleta. Para personalizar, se apila un estilo con <code>ui.empujar_estilo()</code>, se cambian colores o medidas y se cierra con <code>ui.quitar_estilo()</code>:</p>
   <div class="code-block-wrapper">
-    <div class="code-header"><span>cambiar de diseño</span></div>
-    <pre><code><span class="co">// Fluent claro</span>
-<span class="fn">tema_fluent</span>(<span class="fn">columna</span>(...))
-
-<span class="co">// Liquid Glass oscuro</span>
-<span class="fn">tema_liquid_glass_oscuro</span>(<span class="fn">columna</span>(...))</code></pre>
+    <div class="code-header"><span>estilo.fa</span></div>
+    <pre><code>ui.empujar_estilo()
+ui.color_estilo(4, 40, 160, 90)   # ranura 4 = acento (0 fondo, 1 panel, 2 texto, 3 texto suave, 4 acento, 5 hover, 6 activo, 7 borde, 8 campo)
+ui.color_estilo(5, 60, 190, 110)
+ui.medida(0, 14)                  # ranura 0 = radio (1 padding, 2 espacio, 3 tamaño de texto)
+si (ui.boton_clic("Con estilo propio")) &#123; /* … */ &#125;
+ui.quitar_estilo()</code></pre>
   </div>
 
-  <h2>Grid responsivo</h2>
-
-  <p><code>grilla(hijos, columnas, gap)</code> usa el grid real de Masonry: las columnas se reparten el ancho disponible (se adaptan al redimensionar la ventana) y cada fila toma la altura de su contenido (autosize). En pantallas angostas baja automáticamente a 2 o 1 columna.</p>
-
+  <h2>Latencia y modo headless</h2>
+  <p>Cada <code>ui.fin_cuadro()</code> mide el cuadro completo en milisegundos: <code>ui.latencia_ms()</code> (último), <code>ui.latencia_promedio_ms()</code> y <code>ui.frames()</code>. La lista de operaciones se compara con la del cuadro anterior y sólo se repintan las zonas que cambiaron; un cuadro sin cambios no toca píxeles (≈0,002–0,03 ms). Con <code>FORJA_UI_HEADLESS=1</code> corre sin ventana y <code>FORJA_UI_FRAMES=N</code> corta tras N cuadros; <code>FORJA_UI_CAPTURA=salida.bmp</code> vuelca el cuadro a BMP; <code>FORJA_UI_SIN_CACHE=1</code> fuerza repintado completo. En Linux/macOS la TTF se elige con <code>FORJA_UI_FUENTE</code> y <code>FORJA_UI_FUENTE_NEGRITA</code>.</p>
   <div class="code-block-wrapper">
-    <div class="code-header"><span>grilla.fa</span></div>
-    <pre><code><span class="co">// 3 columnas que se estiran con la ventana, 16px de separación</span>
-<span class="fn">grilla</span>([
-    <span class="fn">tarjeta</span>(<span class="fn">columna</span>(<span class="fn">titulo</span>(<span class="st">"Ventas"</span>), <span class="fn">cuerpo_mediano</span>(<span class="st">"$1.200"</span>))),
-    <span class="fn">tarjeta</span>(<span class="fn">columna</span>(<span class="fn">titulo</span>(<span class="st">"Gastos"</span>), <span class="fn">cuerpo_mediano</span>(<span class="st">"$800"</span>))),
-    <span class="fn">tarjeta</span>(<span class="fn">columna</span>(<span class="fn">titulo</span>(<span class="st">"Balance"</span>), <span class="fn">cuerpo_mediano</span>(<span class="st">"$400"</span>)))
-], 3, 16)</code></pre>
+    <div class="code-header"><span>terminal</span></div>
+    <pre><code>FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=300 ./app.exe
+FORJA_UI_HEADLESS=1 FORJA_UI_CAPTURA=cuadro.bmp ./app.exe</code></pre>
   </div>
+  <p>La entrada se puede guionar con <code>ui.mover(x, y)</code>, <code>ui.pulsar()</code>, <code>ui.soltar()</code> y <code>ui.tecla(c)</code> (tests deterministas).</p>
 
-  <h2>Layouts</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>columna(hijos...)</code></td><td>Contenedor vertical</td></tr>
-    <tr><td><code>columna_con_gap(hijos, gap, alineacion)</code></td><td>Columna con separación y alineación</td></tr>
-    <tr><td><code>columna_centrada(hijos...)</code></td><td>Columna centrada horizontalmente</td></tr>
-    <tr><td><code>fila(hijos...)</code></td><td>Contenedor horizontal</td></tr>
-    <tr><td><code>fila_con_gap(hijos, gap, alineacion)</code></td><td>Fila con separación y alineación</td></tr>
-    <tr><td><code>pila(hijos...)</code></td><td>Superposición en Z</td></tr>
-    <tr><td><code>grilla(hijos, columnas, gap)</code></td><td>Grid responsivo (columnas elásticas, filas autosize)</td></tr>
-    <tr><td><code>flujo(hijos, gap)</code></td><td>Flow layout con salto de línea automático</td></tr>
-    <tr><td><code>flex_layout(hijos, eje, gap, wrap)</code></td><td>Flex configurable</td></tr>
-    <tr><td><code>panel_dividido(a, b, direccion)</code></td><td>Panel redimensionable</td></tr>
-    <tr><td><code>desplazable(hijo)</code></td><td>Contenedor con scroll</td></tr>
-    <tr><td><code>caja_fija(hijo, ancho, alto)</code></td><td>Tamaño fijo en px</td></tr>
-    <tr><td><code>caja_relativa(hijo, ratio)</code></td><td>Relación de aspecto fija</td></tr>
-    <tr><td><code>contenedor(hijo, ancho_maximo)</code></td><td>Ancho máximo</td></tr>
-    <tr><td><code>relleno(hijo, px)</code></td><td>Padding alrededor</td></tr>
-    <tr><td><code>expansor(hijo)</code></td><td>Ocupa el espacio disponible</td></tr>
-    <tr><td><code>centrado(hijo)</code></td><td>Centra en ambos ejes</td></tr>
-    <tr><td><code>adaptable(compacto, medio, expandido)</code></td><td>Tres variantes según el ancho</td></tr>
-    <tr><td><code>girar(hijo)</code> / <code>rotar(hijo)</code></td><td>Rota 90°</td></tr>
-    <tr><td><code>zoom_pellizco(hijo, min, max)</code></td><td>Zoom con gesto de pellizco</td></tr>
-    <tr><td><code>espacio(px)</code> / <code>separador()</code></td><td>Espaciador / línea divisoria</td></tr>
-  </table>
-
-  <h2>Texto</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>etiqueta(texto)</code></td><td>Texto estático</td></tr>
-    <tr><td><code>etiqueta_dinamica(variable)</code></td><td>Texto que se actualiza solo</td></tr>
-    <tr><td><code>titulo(texto)</code></td><td>Título con la escala del tema</td></tr>
-    <tr><td><code>texto_color(texto, color)</code></td><td>Texto con color explícito o role</td></tr>
-    <tr><td><code>texto_grande</code>, <code>texto_mediano</code>, <code>texto_pequeño</code></td><td>Escala display</td></tr>
-    <tr><td><code>titular_grande</code>, <code>titular_mediano</code>, <code>titular_pequeño</code></td><td>Escala headline</td></tr>
-    <tr><td><code>encabezado_grande</code>, <code>encabezado_mediano</code>, <code>encabezado_pequeño</code></td><td>Escala title</td></tr>
-    <tr><td><code>cuerpo_grande</code>, <code>cuerpo_mediano</code>, <code>cuerpo_pequeño</code></td><td>Escala body</td></tr>
-    <tr><td><code>etiqueta_grande</code>, <code>etiqueta_mediana</code>, <code>etiqueta_pequeña</code></td><td>Escala label</td></tr>
-    <tr><td><code>texto_enriquecido(markdown)</code></td><td>Markdown renderizado</td></tr>
-  </table>
-
-  <h2>Iconos</h2>
-
-  <p>Los iconos son <strong>paths SVG reales</strong> dibujados con Vello, no emojis: mantienen el color del tema y se ven nítidos en cualquier tamaño y DPI. Hay más de 100 iconos en el catálogo.</p>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>icono_material(nombre, tamaño, color)</code></td><td>Icono por nombre (<code>"home"</code>, <code>"settings"</code>, <code>"search"</code>, <code>"delete"</code>…)</td></tr>
-    <tr><td><code>icono_material(nombre, tamaño, color, estilo)</code></td><td>Con estilo: <code>filled</code>, <code>outlined</code>, <code>rounded</code>, <code>sharp</code>, <code>twotone</code></td></tr>
-    <tr><td><code>icono_relleno</code>, <code>icono_perfilado</code>, <code>icono_redondo</code>, <code>icono_agudo</code>, <code>icono_dos_tonos</code></td><td>Atajos por estilo</td></tr>
-    <tr><td><code>circulo_color(color)</code></td><td>Muestra de color sólido</td></tr>
-  </table>
-
-  <h2>Botones</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>boton(texto, &amp;callback)</code></td><td>Botón básico</td></tr>
-    <tr><td><code>boton_relleno</code>, <code>boton_tonal</code>, <code>boton_perfilado</code>, <code>boton_texto</code>, <code>boton_elevado</code></td><td>Cinco variantes Material</td></tr>
-    <tr><td><code>boton_icono(icono, &amp;cb)</code></td><td>Botón de icono</td></tr>
-    <tr><td><code>boton_icono_relleno</code>, <code>boton_icono_tonal</code>, <code>boton_icono_perfilado</code></td><td>Variantes de icon button</td></tr>
-    <tr><td><code>fab(icono, &amp;cb)</code></td><td>Floating action button</td></tr>
-    <tr><td><code>fab_pequeño</code>, <code>fab_grande</code>, <code>fab_extendido(icono, texto, &amp;cb)</code></td><td>Tamaños de FAB</td></tr>
-    <tr><td><code>segmentado(opciones, seleccion, &amp;cb)</code></td><td>Segmented button</td></tr>
-    <tr><td><code>segmentado_multiple</code></td><td>Selección múltiple</td></tr>
-    <tr><td><code>boton_morphing(icono, texto, &amp;cb)</code></td><td>Botón que se expande a texto</td></tr>
-    <tr><td><code>subconjunto_asistente</code>, <code>subconjunto_filtro</code>, <code>subconjunto_entrada</code>, <code>subconjunto_sugerencia</code></td><td>Chips (assist / filter / input / suggestion)</td></tr>
-  </table>
-
-  <h2>Entradas de datos</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>entrada_texto(variable)</code></td><td>Campo de texto simple</td></tr>
-    <tr><td><code>area_texto(variable)</code></td><td>Multilínea</td></tr>
-    <tr><td><code>campo_texto(variable, label)</code></td><td>TextField relleno</td></tr>
-    <tr><td><code>campo_perfilado(variable, label)</code></td><td>TextField con contorno</td></tr>
-    <tr><td><code>campo_texto_error(variable, label, error)</code></td><td>Con mensaje de error</td></tr>
-    <tr><td><code>campo_contrasena(variable, label)</code></td><td>Contraseña con visor</td></tr>
-    <tr><td><code>campo_numero(variable, label, min, max)</code></td><td>Numérico con límites</td></tr>
-    <tr><td><code>campo_busqueda(variable, placeholder)</code></td><td>Búsqueda con icono</td></tr>
-    <tr><td><code>campo_email</code>, <code>campo_telefono</code>, <code>campo_url</code></td><td>Validación por tipo</td></tr>
-    <tr><td><code>dropdown(opciones, seleccionada)</code></td><td>Menú desplegable</td></tr>
-    <tr><td><code>contraer_desplegable(opciones, seleccionada, placeholder)</code></td><td>Dropdown con placeholder</td></tr>
-    <tr><td><code>menu_seleccion(opciones, seleccionada, label)</code></td><td>Select con label</td></tr>
-    <tr><td><code>autocompletar(opciones, variable)</code></td><td>Autocompletado</td></tr>
-    <tr><td><code>grupo_radio(nombre, opciones, seleccion, &amp;cb)</code></td><td>Radio group</td></tr>
-    <tr><td><code>interruptor(label, variable)</code></td><td>Switch</td></tr>
-    <tr><td><code>casilla(label, variable)</code></td><td>Checkbox</td></tr>
-    <tr><td><code>deslizante(variable, min, max)</code></td><td>Slider continuo</td></tr>
-    <tr><td><code>deslizante_discreto(variable, min, max, pasos)</code></td><td>Slider con pasos</td></tr>
-    <tr><td><code>deslizante_rango(var_ini, var_fin, min, max)</code></td><td>Rango doble</td></tr>
-    <tr><td><code>grupo_subconjuntos(chips, seleccion, &amp;cb)</code></td><td>Grupo de chips</td></tr>
-    <tr><td><code>selector_fecha(variable)</code></td><td>Date picker</td></tr>
-    <tr><td><code>selector_hora(variable)</code></td><td>Time picker</td></tr>
-    <tr><td><code>selector_color(variable)</code></td><td>Color picker</td></tr>
-    <tr><td><code>selector_archivo(tipos, multiple, &amp;cb)</code></td><td>Diálogo nativo de archivos</td></tr>
-  </table>
-
-  <h2>Contenedores y listas</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>tarjeta(hijo)</code>, <code>tarjeta_elevada</code>, <code>tarjeta_perfilada</code>, <code>tarjeta_seleccionable</code></td><td>Cards Material</td></tr>
-    <tr><td><code>tarjeta_vidrio(hijo)</code></td><td>Tarjeta con efecto vidrio</td></tr>
-    <tr><td><code>superficie(hijo)</code>, <code>superficie_tonal(hijo)</code></td><td>Superficies del tema</td></tr>
-    <tr><td><code>elemento_lista(titulo, &amp;cb)</code></td><td>Ítem de lista</td></tr>
-    <tr><td><code>elemento_lista_doble(titulo, subtitulo, icono)</code></td><td>Ítem con dos líneas</td></tr>
-    <tr><td><code>lista(items)</code>, <code>lista_con_dividores(items)</code></td><td>Listas</td></tr>
-    <tr><td><code>lista_seleccion(items, seleccion, &amp;cb)</code></td><td>Lista con selección</td></tr>
-    <tr><td><code>lista_dinamica(variable, funcion_item)</code></td><td>Lista generada desde un arreglo</td></tr>
-    <tr><td><code>tabla_datos(columnas, filas)</code></td><td>Tabla de datos</td></tr>
-    <tr><td><code>tabla_ordenable</code>, <code>tabla_seleccion</code></td><td>Tabla con orden / selección</td></tr>
-    <tr><td><code>andamio(barra_superior, contenido, fab)</code></td><td>Scaffold</td></tr>
-  </table>
-
-  <h2>Navegación</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>navegador(pantallas, var_actual, tipo, &amp;cb)</code></td><td>Navegación entre pantallas; tipo: <code>barra()</code>, <code>riel()</code>, <code>cajon()</code>, <code>"pestañas"</code></td></tr>
-    <tr><td><code>pantalla(id, titulo, contenido, icono)</code></td><td>Una pantalla dentro de <code>navegador</code></td></tr>
-    <tr><td><code>barra_superior(titulo, acciones)</code></td><td>Top app bar</td></tr>
-    <tr><td><code>barra_superior_media</code>, <code>barra_superior_grande</code></td><td>Variantes de altura</td></tr>
-    <tr><td><code>barra_inferior(acciones)</code></td><td>Bottom app bar</td></tr>
-    <tr><td><code>barra_navegacion(items, seleccion, &amp;cb)</code></td><td>Navigation bar</td></tr>
-    <tr><td><code>riel_navegacion(items, seleccion, &amp;cb)</code></td><td>Navigation rail</td></tr>
-    <tr><td><code>cajon_navegacion</code>, <code>cajon_modal</code></td><td>Navigation drawer</td></tr>
-    <tr><td><code>item_navegacion(icono, label)</code></td><td>Ítem de navegación</td></tr>
-    <tr><td><code>pestañas(tabs, seleccion, &amp;cb)</code></td><td>Tabs</td></tr>
-    <tr><td><code>pestañas_desplazables</code></td><td>Tabs con scroll</td></tr>
-    <tr><td><code>migaja_de_pan(items)</code></td><td>Breadcrumbs</td></tr>
-    <tr><td><code>asistente_pasos(pasos, actual, &amp;cb)</code></td><td>Stepper / wizard</td></tr>
-    <tr><td><code>barra_busqueda(placeholder, variable)</code></td><td>Search bar</td></tr>
-  </table>
-
-  <h2>Feedback e indicadores</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>barra_progreso(variable)</code></td><td>Progreso determinado</td></tr>
-    <tr><td><code>barra_progreso_indeterminada()</code></td><td>Progreso indeterminado</td></tr>
-    <tr><td><code>circulo_progreso(variable)</code></td><td>Progreso circular</td></tr>
-    <tr><td><code>circulo_progreso_indeterminado()</code> / <code>cargando()</code></td><td>Spinner</td></tr>
-    <tr><td><code>distintivo(hijo, numero)</code>, <code>distintivo_punto(hijo)</code></td><td>Badge</td></tr>
-    <tr><td><code>esqueleto(ancho, alto)</code>, <code>esqueleto_tarjeta</code>, <code>esqueleto_linea</code></td><td>Skeletons de carga</td></tr>
-    <tr><td><code>estado_vacio(icono, mensaje, accion)</code></td><td>Empty state</td></tr>
-    <tr><td><code>estado_error(mensaje, &amp;reintentar)</code></td><td>Error state</td></tr>
-    <tr><td><code>avatar(nombre)</code>, <code>avatar_icono(icono)</code>, <code>avatar_imagen(ruta)</code>, <code>grupo_avatar(avatares)</code></td><td>Avatares</td></tr>
-    <tr><td><code>notificación(texto)</code>, <code>notificación_accion(texto, accion, &amp;cb)</code></td><td>Snackbar</td></tr>
-    <tr><td><code>dialogo_alerta(titulo, texto)</code>, <code>dialogo_confirmacion(...)</code>, <code>dialogo_personalizado(...)</code>, <code>dialogo_completo(...)</code></td><td>Diálogos</td></tr>
-    <tr><td><code>hoja_inferior(...)</code>, <code>hoja_inferior_modal(...)</code>, <code>hoja_inferior_grande(...)</code></td><td>Bottom sheets</td></tr>
-    <tr><td><code>información(texto, hijo)</code></td><td>Tooltip</td></tr>
-    <tr><td><code>menú_desplegable(...)</code>, <code>menu_contexto(...)</code></td><td>Menús</td></tr>
-    <tr><td><code>transición(hijo, visible)</code></td><td>Fade in/out</td></tr>
-    <tr><td><code>efecto_onda(hijo)</code></td><td>Ripple al hacer clic</td></tr>
-    <tr><td><code>tirar_recargar(hijo, &amp;cb, variable)</code></td><td>Pull to refresh</td></tr>
-    <tr><td><code>deslizar_descartar(hijo, &amp;cb, variable)</code></td><td>Swipe to dismiss</td></tr>
-  </table>
-
-  <h2>Gráficos y datos</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>gráfico_linea(datos, etiquetas)</code></td><td>Líneas</td></tr>
-    <tr><td><code>gráfico_barras(datos, etiquetas, colores)</code></td><td>Barras</td></tr>
-    <tr><td><code>gráfico_pastel(datos, etiquetas)</code></td><td>Pastel</td></tr>
-    <tr><td><code>gráfico_donut(datos, etiquetas)</code></td><td>Donut</td></tr>
-    <tr><td><code>gráfico_indicador(valor, min, max)</code></td><td>Gauge</td></tr>
-    <tr><td><code>minigráfico(datos)</code></td><td>Sparkline</td></tr>
-    <tr><td><code>calificación(valor, maximo, &amp;cb)</code></td><td>Estrellas</td></tr>
-    <tr><td><code>calendario(mes, año, &amp;cb)</code></td><td>Calendario mensual</td></tr>
-    <tr><td><code>visor_qr(texto, tamaño)</code></td><td>Código QR</td></tr>
-    <tr><td><code>lienzo(variable_comandos, ancho, alto)</code></td><td>Dibujo libre</td></tr>
-  </table>
-
-  <h2>Estilo y efectos</h2>
-
-  <table>
-    <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>color_primario(hijo)</code></td><td>Aplica un role de color del tema (<code>color_secundario</code>, <code>color_superficie</code>, <code>color_error</code>, <code>color_perfil</code>…)</td></tr>
-    <tr><td><code>esquinas_pequeñas</code>, <code>esquinas_medianas</code>, <code>esquinas_grandes</code>, <code>esquinas_completas</code></td><td>Radios de borde</td></tr>
-    <tr><td><code>sombra(hijo, nivel)</code></td><td>Elevación</td></tr>
-    <tr><td><code>gradiente_lineal(hijo, colores...)</code></td><td>Fondo con gradiente</td></tr>
-    <tr><td><code>gradiente_radial(hijo, colores...)</code></td><td>Gradiente radial</td></tr>
-    <tr><td><code>fondo_expresivo(hijo)</code></td><td>Fondo animado</td></tr>
-    <tr><td><code>efecto_brillo(hijo)</code></td><td>Borde con glow</td></tr>
-    <tr><td><code>visor_markdown(texto)</code></td><td>Markdown renderizado</td></tr>
-  </table>
-
-  <h2>Constantes de estilo</h2>
-
-  <p>Valores que esperan las funciones de navegación, gradientes y estados. Escriben texto, así que también podés pasar el literal directamente.</p>
-
-  <table>
-    <tr><th>Función</th><th>Valor</th></tr>
-    <tr><td><code>barra()</code>, <code>inferior()</code></td><td><code>"barra"</code> — navegación inferior</td></tr>
-    <tr><td><code>riel()</code>, <code>lateral()</code></td><td><code>"riel"</code> — navegación lateral</td></tr>
-    <tr><td><code>cajon()</code></td><td><code>"cajon"</code> — drawer</td></tr>
-    <tr><td><code>fade()</code>, <code>slide()</code></td><td>Animación de transición</td></tr>
-    <tr><td><code>radial()</code>, <code>sweep()</code></td><td>Dirección de gradiente</td></tr>
-    <tr><td><code>hover()</code>, <code>pressed()</code>, <code>focused()</code>, <code>disabled()</code></td><td>Estados visuales</td></tr>
-  </table>
-
-  <h2>Ejecutar</h2>
-
-  <div class="code-block-wrapper">
-    <div class="code-header"><span>Comandos</span></div>
-    <pre><code><span class="co"># Native runner (AST directo a Xilem, sin compilar Rust)</span>
-# forja.yaml: destino: nativo
-cargo run --features gui --bin forja -- run ejemplos/gui/208_gui_galeria.fa
-
-<span class="co"># Transpilado a Rust (genera .exe autónomo)</span>
-cargo run --features gui --bin forja -- transpile ejemplos/gui/208_gui_galeria.fa
-cd .forja_gui_cache &amp;&amp; cargo run --release</code></pre>
-  </div>
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg>
+    Catálogo completo con capturas y mediciones: <code>demos/ui/widgets.fa</code> y <code>demos/ui/README.md</code>. La arquitectura y el peso están en <a href="/arquitectura/gui/">UI nativa</a>.</div>
 </Layout>

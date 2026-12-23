@@ -16,6 +16,11 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>a_hex(datos: Texto)</code></td><td>Convierte bytes a texto hexadecimal</td></tr>
     <tr><td><code>desde_hex(hex: Texto)</code></td><td>Convierte texto hexadecimal a bytes</td></tr>
     <tr><td><code>tamano(formato: Texto)</code></td><td>Devuelve el tamaño en bytes de un dato</td></tr>
+    <tr><td><code>escribir_entero(valor: Entero, tamano: Entero, big_endian: Booleano)</code></td><td>Serializa un entero en `tamano` bytes (1, 2, 4 u 8).</td></tr>
+    <tr><td><code>leer_entero(datos: Texto, offset: Entero, tamano: Entero, big_endian: Booleano)</code></td><td>Lee un entero de `tamano` bytes desde `offset` (offset en bytes). Los datos binarios viajan como hex: cada byte son dos caracteres.</td></tr>
+    <tr><td><code>longitud_bytes(datos: Texto)</code></td><td>Cantidad de bytes (los datos binarios son hex: 2 caracteres por byte).</td></tr>
+    <tr><td><code>concatenar(partes: Arreglo&lt;Texto&gt;)</code></td><td>concatenar</td></tr>
+    <tr><td><code>tomar_bytes(datos: Texto, offset: Entero, cantidad: Entero)</code></td><td>Bytes de `datos` entre `offset` y `offset + cantidad` (en bytes).</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

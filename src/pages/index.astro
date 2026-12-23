@@ -5,16 +5,16 @@ import Playground from '../components/Playground.astro';
 
 <Layout
   title="Forja — Programá en español"
-  description="Forja (fa) es un lenguaje de programación educativo, en español, con contratos y tipado. Compila a nativo, GUI, WASM y más. Probalo en el navegador."
+  description="Forja (fa) es un lenguaje de programación educativo, en español, con contratos y tipado. Compila a nativo, AOT con UI inmediata, WASM y más. Probalo en el navegador."
 >
   <section class="hero landing-hero">
-    <div class="hero-eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg> Lenguaje de programación · v0.10.2</div>
+    <div class="hero-eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg> Lenguaje de programación · v0.13.1</div>
     <h1>Programá en español.<br />Compilá a todas partes.</h1>
     <p class="hero-pitch">
       <strong>Forja</strong> es un lenguaje educativo con <strong>contratos</strong> y
       <strong>tipado</strong>, hecho para aprender de verdad cómo funciona una
       computadora. Escribís en tu idioma y compilás a <strong>nativo</strong>,
-      <strong>GUI</strong>, <strong>WASM</strong> y <strong>Android</strong>.
+      <strong>UI inmediata</strong> y <strong>WASM</strong>.
     </p>
     <div class="hero-cta">
       <a class="cta cta-primary" href="#demo"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Probar en el navegador</a>
@@ -26,7 +26,7 @@ import Playground from '../components/Playground.astro';
       <span class="tagpill"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg> VM propia + JIT</span>
       <span class="tagpill"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> Compilador ASM</span>
       <span class="tagpill"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> WASM</span>
-      <span class="tagpill"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg> GUI nativa</span>
+      <span class="tagpill"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg> UI inmediata nativa</span>
       <span class="tagpill"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> Escrito en Rust</span>
     </div>
   </section>
@@ -66,12 +66,12 @@ import Playground from '../components/Playground.astro';
     <div class="feature-card">
       <span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span>
       <h4>Pensado para enseñar</h4>
-      <p>Errores con línea, código y sugerencia en español. Un curso de 30 días, 260+ ejemplos y un playground para practicar.</p>
+      <p>Errores con línea, código y sugerencia en español. Un curso de 30 días, 293 ejemplos y un playground para practicar.</p>
     </div>
     <div class="feature-card">
       <span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg></span>
       <h4>Ecosistema propio</h4>
-      <p>Biblioteca estándar, gestor de paquetes, GUI nativa, LSP para tu editor y un depurador integrado.</p>
+      <p>Biblioteca estándar, gestor de paquetes, UI inmediata nativa (<code>std/ui</code>), LSP para tu editor y un depurador integrado.</p>
     </div>
   </div>
 
@@ -86,7 +86,7 @@ import Playground from '../components/Playground.astro';
     <div class="pipeline-card">
       <span class="pipeline-icon"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span>
       <h4>VM ForjaFast</h4>
-      <p>Intérprete de bytecode con NaN-tagging, stack caching y GC generacional. El destino por defecto al ejecutar.</p>
+      <p>Intérprete de bytecode con NaN-tagging, stack caching y GC conservador. El destino por defecto al ejecutar.</p>
     </div>
     <div class="pipeline-card">
       <span class="pipeline-icon"><svg class="ico" aria-hidden="true"><use href="#i-signal"/></svg></span>
@@ -109,27 +109,27 @@ import Playground from '../components/Playground.astro';
       <p>El compilador y la VM se empaquetan a WebAssembly: el playground que ves arriba.</p>
     </div>
     <div class="pipeline-card">
-      <span class="pipeline-icon"><svg class="ico" aria-hidden="true"><use href="#i-smartphone"/></svg></span>
-      <h4>Android</h4>
-      <p>Runtime nativo vía JNI para llevar tus apps a dispositivos Android.</p>
+      <span class="pipeline-icon"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg></span>
+      <h4>UI inmediata nativa</h4>
+      <p><code>std/ui</code> en AOT sobre rasterizador software (Win32/X11/Cocoa): widgets, estilos, imágenes y latencia medida en ms, sin GPU ni Cargo.</p>
     </div>
   </div>
 
   <h2>Forja en acción</h2>
 
-  <p>Una función con contrato y tipo: se verifica antes de ejecutar y falla con un mensaje claro.</p>
+  <p>Una función con contrato y tipo: el contrato se comprueba al ejecutar (y `forja contratos` busca contraejemplos sin ejecutar).</p>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> contratos.fa</span></div>
     <pre><code><span class="co">// El contrato es parte de la firma</span>
 <span class="kw">funcion</span> <span class="fn">dividir</span>(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -&gt; <span class="ty">Entero</span>
     <span class="kw">requiere</span> b != 0, <span class="st">"No se puede dividir por cero"</span>
-&lbrace;
+&#123;
     <span class="kw">retornar</span> a / b
-&rbrace;
+&#125;
 
 <span class="fn">escribir</span>(<span class="fn">dividir</span>(10, 2))   <span class="co">// → 5</span>
-<span class="fn">dividir</span>(10, 0)            <span class="co">// → error: se incumplió "requiere b != 0"</span></code></pre>
+<span class="co">// dividir(10, 0)         → error: se incumplió "requiere b != 0"</span></code></pre>
   </div>
 
   <h2>Empezá en 5 minutos</h2>
@@ -137,8 +137,8 @@ import Playground from '../components/Playground.astro';
   <ol class="step-list">
     <li><strong>Instalá el compilador</strong> — cloná el repo y compilá con <code>cargo build --release</code> (solo necesitás Rust).</li>
     <li><strong>Escribí tu primer programa</strong> — guardá <code>hola.fa</code> con <code>escribir("¡Hola!")</code>.</li>
-    <li><strong>Ejecutalo</strong> — <code><span class="cmd">forja</span> <span class="sub">run</span>  hola.fa</code> en la VM, o <code><span class="cmd">forja</span> <span class="sub">build-asm</span>  hola.fa</code> para un binario nativo.</li>
-    <li><strong>Seguí con el curso</strong> — 30 lecciones progresivas, de variables a GUI, red y SQLite.</li>
+    <li><strong>Ejecutalo</strong> — <code><span class="cmd">forja</span> <span class="sub">run</span>  hola.fa</code> en la VM, o <code><span class="cmd">forja</span> <span class="sub">aot</span>  hola.fa</code> o <code>forja asm hola.fa</code> para un binario nativo.</li>
+    <li><strong>Seguí con el curso</strong> — 30 lecciones progresivas, de variables a UI nativa, red y SQLite.</li>
   </ol>
 
   <div class="code-block-wrapper">
@@ -151,7 +151,7 @@ cd forja &amp;&amp; cargo build --release
 <span class="cmd">forja</span> <span class="sub">run</span> ejemplos/fundamentos/01_hola.fa
 
 <span class="co"># Compilar a un binario nativo</span>
-<span class="cmd">forja</span> <span class="sub">build-asm</span> ejemplos/fundamentos/01_hola.fa -o programa
+<span class="cmd">forja</span> <span class="sub">asm</span> ejemplos/fundamentos/01_hola.fa programa
 
 <span class="co"># Modo interactivo</span>
 <span class="cmd">forja</span> <span class="sub">repl</span></code></pre>
@@ -173,7 +173,7 @@ cd forja &amp;&amp; cargo build --release
     <div class="feature-card">
       <span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></span>
       <h4><a href="/ejemplos/">Ejemplos</a></h4>
-      <p>260+ programas comentados: algoritmos, juegos, red, GUI y más.</p>
+      <p>293 programas comentados: algoritmos, juegos, red, UI y más.</p>
     </div>
     <div class="feature-card">
       <span class="icon"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span>
@@ -216,9 +216,9 @@ cd forja &amp;&amp; cargo build --release
         <tr><td><strong>Compilador ASM</strong></td><td><code>src/compiler_asm.rs</code> (x86-64 / ARM64)</td></tr>
         <tr><td><strong>Transpilador Rust</strong></td><td><code>src/transpiler.rs</code></td></tr>
         <tr><td><strong>Backend LLVM</strong></td><td><code>src/backend_llvm.rs</code></td></tr>
-        <tr><td><strong>Biblioteca estándar</strong></td><td><code>library/std/</code> (47 módulos)</td></tr>
-        <tr><td><strong>GUI nativa</strong></td><td><code>library/gui-core/</code>, <code>library/gui-theme/</code>, <code>library/gui-rt/</code></td></tr>
-        <tr><td><strong>WASM</strong></td><td><code>library/wasm/</code>, <code>library/wasm-gui/</code></td></tr>
+        <tr><td><strong>Biblioteca estándar</strong></td><td><code>library/std/</code> (módulos .fa, incluye <code>std/ui</code>)</td></tr>
+        <tr><td><strong>UI inmediata nativa</strong></td><td><code>library/std/ui.fa</code> + <code>src/backend_llvm/ui.c</code> (AOT, rasterizador software; Win32/X11/Cocoa)</td></tr>
+        <tr><td><strong>WASM</strong></td><td><code>library/wasm/</code></td></tr>
         <tr><td><strong>Herramientas</strong></td><td><code>src/tools/forja-cli</code>, <code>src/tools/forja-lsp</code>, <code>src/tools/forja-dap</code>, <code>src/tools/forja-repl</code></td></tr>
       </tbody>
     </table>

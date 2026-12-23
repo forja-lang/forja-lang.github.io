@@ -17,10 +17,10 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-spline"/></svg> Sintaxis</span></div>
-    <pre><code><span class="kw">variable</span> h = <span class="kw">hilo</span> &lbrace;
+    <pre><code><span class="kw">variable</span> h = <span class="kw">hilo</span> &#123;
     <span class="co">// se ejecuta en std::thread (Thread Pool)</span>
     <span class="kw">retornar</span> resultado
-&rbrace;
+&#125;
 
 <span class="co">// Esperar a que termine y obtener el resultado</span>
 <span class="kw">variable</span> r = h.<span class="fn">unir</span>()</code></pre>
@@ -34,9 +34,9 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-radio-tower"/></svg> canales</span></div>
     <pre><code><span class="kw">variable</span> e, r = <span class="fn">canal</span>()
 
-<span class="kw">hilo</span> &lbrace;
+<span class="kw">hilo</span> &#123;
     e.<span class="fn">enviar</span>(<span class="st">"hola"</span>)
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> msg = r.<span class="fn">recibir</span>()   <span class="co">// bloquea hasta recibir</span>
 <span class="kw">variable</span> msg2 = r.<span class="fn">try_recibir</span>() <span class="co">// no bloqueante, retorna nulo si vacío</span></code></pre>
@@ -53,19 +53,19 @@ import Layout from '../../layouts/Layout.astro';
     <pre><code><span class="kw">variable</span> tx1, rx1 = <span class="kw">canal</span>()
 <span class="kw">variable</span> tx2, rx2 = <span class="kw">canal</span>()
 
-<span class="kw">variable</span> h = <span class="kw">hilo</span> &lbrace;
+<span class="kw">variable</span> h = <span class="kw">hilo</span> &#123;
     tx1.<span class="kw">enviar</span>(<span class="st">&quot;Mensaje 1&quot;</span>)
     <span class="kw">retornar</span> <span class="nu">0</span>
-&rbrace;
+&#125;
 
-<span class="kw">seleccionar</span> &lbrace;
-    <span class="kw">caso</span> dato = rx1 &lbrace;
+<span class="kw">seleccionar</span> &#123;
+    <span class="kw">caso</span> dato = rx1 &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Canal 1: &quot;</span> + dato)
-    &rbrace;
-    <span class="kw">caso</span> dato = rx2 &lbrace;
+    &#125;
+    <span class="kw">caso</span> dato = rx2 &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Canal 2: &quot;</span> + dato)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 h.<span class="kw">unir</span>()</code></pre>
   </div>
@@ -92,26 +92,26 @@ h.<span class="kw">unir</span>()</code></pre>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg> función asincrónica</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">tarea_lenta</span>() -&gt; <span class="ty">Texto</span> &lbrace;
+    <pre><code><span class="kw">funcion</span> <span class="fn">tarea_lenta</span>() -&gt; <span class="ty">Texto</span> &#123;
     <span class="kw">esperar</span>(<span class="nu">1</span>)
     <span class="kw">retornar</span> <span class="st">&quot;¡Listo!&quot;</span>
-&rbrace;
+&#125;
 
-<span class="kw">funcion</span> <span class="fn">suma</span>(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -&gt; <span class="ty">Entero</span> &lbrace;
+<span class="kw">funcion</span> <span class="fn">suma</span>(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -&gt; <span class="ty">Entero</span> &#123;
     <span class="kw">retornar</span> a + b
-&rbrace;
+&#125;
 
-<span class="kw">variable</span> h = <span class="kw">hilo</span> &lbrace;
+<span class="kw">variable</span> h = <span class="kw">hilo</span> &#123;
     <span class="kw">retornar</span> <span class="fn">tarea_lenta</span>()
-&rbrace;
+&#125;
 
 <span class="co">// unir() espera el resultado del hilo</span>
 <span class="kw">variable</span> <span class="kw">resultado</span> = h.<span class="kw">unir</span>()
 <span class="fn">escribir</span>(<span class="kw">resultado</span>)
 
-<span class="kw">variable</span> h2 = <span class="kw">hilo</span> &lbrace;
+<span class="kw">variable</span> h2 = <span class="kw">hilo</span> &#123;
     <span class="kw">retornar</span> <span class="fn">suma</span>(<span class="nu">3</span>, <span class="nu">4</span>)
-&rbrace;
+&#125;
 <span class="fn">escribir</span>(h2.<span class="kw">unir</span>())</code></pre>
   </div>
 
@@ -121,11 +121,11 @@ h.<span class="kw">unir</span>()</code></pre>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg> múltiples async</span></div>
-    <pre><code><span class="kw">funcion asincrona</span> tarea(id: Entero) -> Texto &lbrace;
+    <pre><code><span class="kw">funcion asincrona</span> tarea(id: Entero) -> Texto &#123;
     <span class="kw">retornar</span> <span class="st">"Tarea "</span> + id + <span class="st">" completada"</span>
-&rbrace;
+&#125;
 
-<span class="kw">funcion</span> main() &lbrace;
+<span class="kw">funcion</span> main() &#123;
     <span class="co">// Lanzar todas las tareas (se ejecutan en paralelo)</span>
     <span class="kw">variable</span> t1 = <span class="fn">tarea</span>(1)
     <span class="kw">variable</span> t2 = <span class="fn">tarea</span>(2)
@@ -135,7 +135,7 @@ h.<span class="kw">unir</span>()</code></pre>
     <span class="fn">escribir</span>(t1.<span class="fn">unir</span>())
     <span class="fn">escribir</span>(t2.<span class="fn">unir</span>())
     <span class="fn">escribir</span>(t3.<span class="fn">unir</span>())
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <p><strong>Nota:</strong> En el MVP actual, <code>await</code> es bloqueante (como <code>unir()</code>). El thread pool evita crear un hilo nuevo por cada llamada, reutilizando hilos del pool.</p>
@@ -174,14 +174,14 @@ h.<span class="kw">unir</span>()</code></pre>
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> Observador</span></div>
     <pre><code><span class="co">// Watch reactivo (variable simple)</span>
 <span class="kw">variable</span> contador = 0
-<span class="kw">cuando</span> (contador) &lbrace;
+<span class="kw">cuando</span> (contador) &#123;
     <span class="fn">escribir</span>(<span class="st">"Contador cambió"</span>)
-&rbrace;
+&#125;
 
 <span class="co">// If simple (expresión compleja)</span>
-<span class="kw">cuando</span> (contador > 10) &lbrace;
+<span class="kw">cuando</span> (contador > 10) &#123;
     <span class="fn">escribir</span>(<span class="st">"Mayor a 10"</span>)
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <h2>4. stdlib de concurrencia</h2>
@@ -195,9 +195,9 @@ h.<span class="kw">unir</span>()</code></pre>
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-factory"/></svg> Pool de Workers</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">&quot;std/concurrencia&quot;</span>
 
-<span class="kw">funcion</span> <span class="fn">duplicar</span>(n: <span class="ty">Entero</span>) -&gt; <span class="ty">Entero</span> &lbrace;
+<span class="kw">funcion</span> <span class="fn">duplicar</span>(n: <span class="ty">Entero</span>) -&gt; <span class="ty">Entero</span> &#123;
     <span class="kw">retornar</span> n * <span class="nu">2</span>
-&rbrace;
+&#125;
 
 <span class="co">// 3 trabajadores que aplican `duplicar` a cada tarea</span>
 <span class="kw">variable</span> pool = <span class="fn">pool_trabajadores</span>(<span class="nu">3</span>, duplicar)
@@ -257,25 +257,25 @@ h.<span class="kw">unir</span>()</code></pre>
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> Ejemplo integrado</span></div>
     <pre><code><span class="co">// Combinación de hilos, canales y async/await</span>
-<span class="kw">funcion asincrona</span> productor(canal_emisor) -> Texto &lbrace;
+<span class="kw">funcion asincrona</span> productor(canal_emisor) -> Texto &#123;
     canal_emisor.<span class="fn">enviar</span>(<span class="st">"dato 1"</span>)
     canal_emisor.<span class="fn">enviar</span>(<span class="st">"dato 2"</span>)
     <span class="kw">retornar</span> <span class="st">"productor terminó"</span>
-&rbrace;
+&#125;
 
-<span class="kw">funcion</span> main() &lbrace;
+<span class="kw">funcion</span> main() &#123;
     <span class="kw">variable</span> e, r = <span class="fn">canal</span>()
 
     <span class="co">// Lanzar productor en un hilo</span>
-    <span class="kw">hilo</span> &lbrace;
+    <span class="kw">hilo</span> &#123;
         <span class="kw">variable</span> res = <span class="fn">productor</span>(e)
         <span class="fn">escribir</span>(res)
-    &rbrace;
+    &#125;
 
     <span class="co">// Consumir datos del canal</span>
     <span class="fn">escribir</span>(r.<span class="fn">recibir</span>())
     <span class="fn">escribir</span>(r.<span class="fn">recibir</span>())
-&rbrace;
+&#125;
 
 <span class="fn">main</span>()</code></pre>
   </div>

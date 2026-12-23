@@ -23,6 +23,14 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>listar_directorio(ruta: Texto)</code></td><td>Lista las entradas de un directorio</td></tr>
     <tr><td><code>info_archivo(ruta: Texto)</code></td><td>Devuelve metadatos de un archivo (tamaño, fechas, tipo)</td></tr>
     <tr><td><code>es_directorio(ruta: Texto)</code></td><td>Verifica si una ruta es un directorio</td></tr>
+    <tr><td><code>leer_lineas(ruta: Texto)</code></td><td>Líneas del archivo (sin el salto final; tolera CRLF).</td></tr>
+    <tr><td><code>escribir_lineas(ruta: Texto, lineas: Arreglo&lt;Texto&gt;)</code></td><td>Escribe cada elemento como una línea (agrega el salto final).</td></tr>
+    <tr><td><code>agregar_texto(ruta: Texto, contenido: Texto)</code></td><td>Agrega texto al final del archivo (lo crea si no existe).</td></tr>
+    <tr><td><code>agregar_linea(ruta: Texto, linea: Texto)</code></td><td>Agrega una línea al final del archivo.</td></tr>
+    <tr><td><code>contar_lineas(ruta: Texto)</code></td><td>Cuenta lineas</td></tr>
+    <tr><td><code>listar_rutas(directorio: Texto)</code></td><td>Rutas completas de las entradas de un directorio.</td></tr>
+    <tr><td><code>ruta_temporal(nombre: Texto)</code></td><td>Ruta en el directorio temporal del sistema.</td></tr>
+    <tr><td><code>tamano_legible(bytes: Entero)</code></td><td>Tamaño en bytes legible: "512 B", "1.5 KB", "3.2 MB".</td></tr>
   </table>
 
   <h2>Módulo <code>sistema</code> — Información del Sistema</h2>

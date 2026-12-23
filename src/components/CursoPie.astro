@@ -1,0 +1,20 @@
+---
+import { capitulos } from '../data/curso';
+interface Props { dia: number }
+const { dia } = Astro.props;
+const idx = capitulos.findIndex((c) => c.n === dia);
+const anterior = idx > 0 ? capitulos[idx - 1] : null;
+const siguiente = idx >= 0 && idx < capitulos.length - 1 ? capitulos[idx + 1] : null;
+---
+<nav class="curso-pie" aria-label="Lección anterior y siguiente">
+  {anterior ? (
+    <a class="curso-prev" href={`/curso/${anterior.slug}/`}>← Día {anterior.n} · {anterior.titulo}</a>
+  ) : (
+    <span></span>
+  )}
+  {siguiente ? (
+    <a class="curso-next" href={`/curso/${siguiente.slug}/`}>Día {siguiente.n} · {siguiente.titulo} →</a>
+  ) : (
+    <a class="curso-next" href="/curso/">Volver al índice del curso →</a>
+  )}
+</nav>

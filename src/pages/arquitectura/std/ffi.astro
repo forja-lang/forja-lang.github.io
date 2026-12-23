@@ -21,6 +21,9 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>obtener_funcion(ruta: Texto, nombre: Texto)</code></td><td>Obtiene un puntero a función desde una librería ya cargada con importar externa</td></tr>
     <tr><td><code>llamar_entero(fn_ptr: Entero, args: Arreglo&lt;Entero&gt;)</code></td><td>Llama una función FFI que retorna Entero</td></tr>
     <tr><td><code>llamar_texto(fn_ptr: Entero, args: Arreglo&lt;Texto&gt;)</code></td><td>Llama una función FFI que retorna Texto</td></tr>
+    <tr><td><code>cargar_libreria(ruta: Texto)</code></td><td>Carga una librería compartida en runtime (equivalente a `importar externa`).</td></tr>
+    <tr><td><code>liberar(ruta: Texto)</code></td><td>Descarga una librería cargada.</td></tr>
+    <tr><td><code>esta_cargada(ruta: Texto)</code></td><td>Verdadero si la librería ya está cargada.</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

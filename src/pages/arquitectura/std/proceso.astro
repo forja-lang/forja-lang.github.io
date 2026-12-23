@@ -14,6 +14,12 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>ejecutar(comando: Texto)</code></td><td>Ejecuta un comando del sistema</td></tr>
     <tr><td><code>ejecutar_con_stdin(comando: Texto, entrada: Texto)</code></td><td>Ejecuta un comando pasándole stdin</td></tr>
     <tr><td><code>ejecutar_en_dir(comando: Texto, dir: Texto)</code></td><td>Ejecuta un comando en un directorio específico</td></tr>
+    <tr><td><code>pid_actual()</code></td><td>PID de este proceso.</td></tr>
+    <tr><td><code>esta_ejecutando(pid: Entero)</code></td><td>Verdadero si el proceso sigue vivo (señal 0 / OpenProcess).</td></tr>
+    <tr><td><code>codigo_salida(comando: Texto)</code></td><td>Código de salida de un comando, sin exponer stdout/stderr.</td></tr>
+    <tr><td><code>stdout(comando: Texto)</code></td><td>Sólo el stdout de un comando.</td></tr>
+    <tr><td><code>stderr(comando: Texto)</code></td><td>Sólo el stderr de un comando.</td></tr>
+    <tr><td><code>tuvo_exito(comando: Texto)</code></td><td>Verdadero si el comando termina con código 0.</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

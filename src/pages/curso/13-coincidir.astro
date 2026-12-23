@@ -1,55 +1,72 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 13 · Pattern matching — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={13} />
   <h1>Día 13 · Pattern matching con <code>coincidir</code></h1>
-  <p class="lead">La construcción <code>coincidir</code> permite ejecutar código distinto según el valor de una expresión. Es la herramienta ideal para trabajar con tipos enumerados.</p>
+  <p class="lead">La construcción <code>coincidir</code> permite ejecutar código distinto según el valor de una expresión y extraer los datos de sus variantes. Es la pareja natural de los tipos algebraicos.</p>
 
   <h2>Sintaxis básica</h2>
-  <p>Se escribe <code>coincidir (expresión)</code> y dentro una lista de <code>caso Patrón -> &#123; ... &#125;</code>.</p>
+  <p>Se escribe <code>coincidir (expresión) &#123; caso Patrón -&gt; &#123; ... &#125; &#125;</code>. El compilador verifica que todos los casos estén cubiertos.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>coincidir.fa</span></div>
-    <pre><code><span class="kw">constante</span> NORTE = <span class="st">0</span>
-<span class="kw">constante</span> SUR = <span class="st">1</span>
-<span class="kw">constante</span> ESTE = <span class="st">2</span>
-<span class="kw">constante</span> OESTE = <span class="st">3</span>
+    <pre><code><span class="kw">tipo</span> <span class="ty">Direccion</span> = Norte | Sur | Este | Oeste
 
 <span class="kw">funcion</span> <span class="fn">describir</span>(d) -> <span class="ty">Texto</span> &#123;
     <span class="kw">coincidir</span> (d) &#123;
-        <span class="kw">caso</span> NORTE -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el norte"</span> &#125;
-        <span class="kw">caso</span> SUR -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el sur"</span> &#125;
-        <span class="kw">caso</span> ESTE -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el este"</span> &#125;
-        <span class="kw">caso</span> OESTE -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el oeste"</span> &#125;
+        <span class="kw">caso</span> Norte -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el norte"</span> &#125;
+        <span class="kw">caso</span> Sur -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el sur"</span> &#125;
+        <span class="kw">caso</span> Este -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el este"</span> &#125;
+        <span class="kw">caso</span> Oeste -> &#123; <span class="kw">retornar</span> <span class="st">"Hacia el oeste"</span> &#125;
     &#125;
-&#125;</code></pre>
+&#125;
+
+<span class="fn">escribir</span>(<span class="fn">describir</span>(Norte))
+<span class="fn">escribir</span>(<span class="fn">describir</span>(Oeste))</code></pre>
   </div>
 
-  <h2>Extraer datos de un mapa</h2>
-  <p>Cuando el valor es un mapa con clave <code>"tipo"</code>, se discrimina comparando esa clave con <code>si</code> / <code>sino si</code> y se accede a los datos.</p>
+  <h2>Extraer datos de una variante</h2>
+  <p>Los patrones con paréntesis extraen los valores que transporta la variante:</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>extraer.fa</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">area</span>(f) -> <span class="ty">Decimal</span> &#123;
-    <span class="kw">variable</span> tipo = f[<span class="st">"tipo"</span>]
-    <span class="kw">si</span> (tipo == <span class="st">"circulo"</span>) &#123;
-        <span class="kw">retornar</span> <span class="st">3.1416</span> * f[<span class="st">"radio"</span>] * f[<span class="st">"radio"</span>]
-    &#125; <span class="kw">sino</span> <span class="kw">si</span> (tipo == <span class="st">"rectangulo"</span>) &#123;
-        <span class="kw">retornar</span> f[<span class="st">"ancho"</span>] * f[<span class="st">"alto"</span>]
-    &#125; <span class="kw">sino</span> &#123;
-        <span class="kw">retornar</span> <span class="st">0.0</span>
+    <pre><code><span class="kw">tipo</span> <span class="ty">Figura</span> = Circulo(<span class="ty">Decimal</span>) | Rectangulo(<span class="ty">Decimal</span>, <span class="ty">Decimal</span>)
+
+<span class="kw">funcion</span> <span class="fn">area</span>(f) -> <span class="ty">Decimal</span> &#123;
+    <span class="kw">coincidir</span> (f) &#123;
+        <span class="kw">caso</span> Circulo(radio) -> &#123; <span class="kw">retornar</span> <span class="st">3.1416</span> * radio * radio &#125;
+        <span class="kw">caso</span> Rectangulo(ancho, alto) -> &#123; <span class="kw">retornar</span> ancho * alto &#125;
     &#125;
-&#125;</code></pre>
+&#125;
+
+<span class="fn">escribir</span>(<span class="fn">area</span>(Rectangulo(<span class="st">3.0</span>, <span class="st">4.0</span>)))   <span class="co">// 12.0</span></code></pre>
+  </div>
+
+  <h2>Patrones con literales y comodín</h2>
+  <div class="code-block-wrapper">
+    <div class="code-header"><span>comodin.fa</span></div>
+    <pre><code><span class="kw">funcion</span> <span class="fn">clasificar</span>(n: <span class="ty">Entero</span>) -> <span class="ty">Texto</span> &#123;
+    <span class="kw">coincidir</span> (n) &#123;
+        <span class="kw">caso</span> 0 -> &#123; <span class="kw">retornar</span> <span class="st">"cero"</span> &#125;
+        <span class="kw">caso</span> 1 -> &#123; <span class="kw">retornar</span> <span class="st">"uno"</span> &#125;
+        <span class="kw">caso</span> _ -> &#123; <span class="kw">retornar</span> <span class="st">"otro"</span> &#125;
+    &#125;
+&#125;
+
+<span class="fn">escribir</span>(<span class="fn">clasificar</span>(0))
+<span class="fn">escribir</span>(<span class="fn">clasificar</span>(7))</code></pre>
   </div>
 
   <div class="info">
-    <strong>Tip:</strong> si querés ignorar un valor, usá <code>_</code> como patrón comodín.
+    <strong>Tip:</strong> usá <code>_</code> como patrón comodín para cubrir el resto de los valores. Para procesar un <code>Resultado</code> o una <code>Opcion</code>, también se usa <code>coincidir</code> (día 16).
   </div>
 
   <div class="warning">
-    <strong>Ejercicio del día:</strong> usando un mapa con clave <code>"tipo"</code>, calculá el área de <code>&#123;"tipo": "rectangulo", "ancho": 3.0, "alto": 4.0&#125;</code> y mostrala.
+    <strong>Ejercicio del día:</strong> definí <code>tipo Figura = Circulo(Decimal) | Rectangulo(Decimal, Decimal)</code> y una función <code>area(f)</code>; mostrá el área de un rectángulo de 3×4.
     <br /><a href="/curso/solucionario/#dia-13">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/14-genericos/">Día 14 · Genéricos →</a></p>
+  <CursoPie dia={13} />
 </Layout>

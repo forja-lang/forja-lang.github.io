@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 3 · Tipos de datos — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={3} />
   <h1>Día 3 · Tipos de datos</h1>
 
   <p>Forja tiene un conjunto pequeño y claro de tipos primitivos. Hoy los conocerás todos.</p>
@@ -38,9 +40,10 @@ import Layout from '../../layouts/Layout.astro';
   <p>Podés convertir entre tipos con funciones de la biblioteca estándar:</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> Conversión</span></div>
-    <pre><code><span class="kw">variable</span> n = <span class="fn">entero</span>(<span class="st">"42"</span>)     <span class="co">// Texto → Entero</span>
-<span class="kw">variable</span> s = <span class="fn">texto</span>(3.14)      <span class="co">// Decimal → Texto</span>
-<span class="fn">escribir</span>(n)</code></pre>
+    <pre><code><span class="kw">variable</span> n = <span class="fn">a_entero</span>(<span class="st">"42"</span>)   <span class="co">// Texto → Entero</span>
+<span class="kw">variable</span> s = <span class="fn">a_texto</span>(3.14)    <span class="co">// Decimal → Texto</span>
+<span class="fn">escribir</span>(n)
+<span class="fn">escribir</span>(s)</code></pre>
   </div>
 
   <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> El tipo de una variable no cambia una vez inferido. Si necesitás otro tipo, convertí el valor explícitamente.</div>
@@ -50,10 +53,5 @@ import Layout from '../../layouts/Layout.astro';
 
   <p>Comparalo con el <a href="/curso/solucionario/#dia-3">solucionario</a>.</p>
 
-  <p class="nav-siguiente"><a href="/curso/04-operadores/">Día 4 · Operadores →</a></p>
-
-  <style>
-    .breadcrumb { font-size: 0.85rem; color: var(--text-dim); }
-    .nav-siguiente { margin-top: 2rem; font-weight: 600; }
-  </style>
+  <CursoPie dia={3} />
 </Layout>

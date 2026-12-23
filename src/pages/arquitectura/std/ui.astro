@@ -1,0 +1,73 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo ui (stdlib) — Forja">
+  <h1>Módulo <code>ui</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/ui.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>UI inmediata nativa (widgets, layout, estilos y temas) compilada con `forja aot`.</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>iniciar(titulo: Texto, ancho: Entero, alto: Entero)</code></td><td>Arranca la ventana (o el modo headless). Devuelve falso si no se pudo.</td></tr>
+    <tr><td><code>abierta()</code></td><td>Verdadero mientras la ventana siga abierta (o no se llegue a FORJA_UI_FRAMES).</td></tr>
+    <tr><td><code>cerrar()</code></td><td>Cierra la ventana y libera los recursos de la UI</td></tr>
+    <tr><td><code>cuadro()</code></td><td>Empieza un cuadro: limpia el cursor de layout y bombea eventos.</td></tr>
+    <tr><td><code>fin_cuadro()</code></td><td>Termina el cuadro: presenta y mide la latencia en ms.</td></tr>
+    <tr><td><code>titulo_ventana(texto: Texto)</code></td><td>titulo ventana</td></tr>
+    <tr><td><code>etiqueta(texto: Texto)</code></td><td>etiqueta</td></tr>
+    <tr><td><code>boton_clic(texto: Texto)</code></td><td>Verdadero el cuadro en que se suelta el clic adentro del botón.</td></tr>
+    <tr><td><code>casilla(texto: Texto, valor: Booleano)</code></td><td>casilla</td></tr>
+    <tr><td><code>deslizador(etiqueta: Texto, valor: Decimal, minimo: Decimal, maximo: Decimal)</code></td><td>deslizador</td></tr>
+    <tr><td><code>campo_texto(etiqueta: Texto, valor: Texto)</code></td><td>campo texto</td></tr>
+    <tr><td><code>progreso(valor: Decimal)</code></td><td>progreso</td></tr>
+    <tr><td><code>separador()</code></td><td>separador</td></tr>
+    <tr><td><code>panel()</code></td><td>panel</td></tr>
+    <tr><td><code>fin_panel()</code></td><td>fin panel</td></tr>
+    <tr><td><code>fila()</code></td><td>fila</td></tr>
+    <tr><td><code>fin_fila()</code></td><td>fin fila</td></tr>
+    <tr><td><code>color_estilo(ranura: Entero, r: Entero, g: Entero, b: Entero)</code></td><td>color estilo</td></tr>
+    <tr><td><code>medida(ranura: Entero, valor: Entero)</code></td><td>medida</td></tr>
+    <tr><td><code>empujar_estilo()</code></td><td>empujar estilo</td></tr>
+    <tr><td><code>quitar_estilo()</code></td><td>quitar estilo</td></tr>
+    <tr><td><code>latencia_ms()</code></td><td>Latencia del último cuadro, en milisegundos.</td></tr>
+    <tr><td><code>latencia_promedio_ms()</code></td><td>latencia promedio ms</td></tr>
+    <tr><td><code>frames()</code></td><td>frames</td></tr>
+    <tr><td><code>ancho()</code></td><td>ancho</td></tr>
+    <tr><td><code>alto()</code></td><td>alto</td></tr>
+    <tr><td><code>raton_x()</code></td><td>raton x</td></tr>
+    <tr><td><code>raton_y()</code></td><td>raton y</td></tr>
+    <tr><td><code>pulsado()</code></td><td>pulsado</td></tr>
+    <tr><td><code>mover(x: Decimal, y: Decimal)</code></td><td>Mueve </td></tr>
+    <tr><td><code>pulsar()</code></td><td>pulsar</td></tr>
+    <tr><td><code>soltar()</code></td><td>soltar</td></tr>
+    <tr><td><code>tecla(codigo: Entero)</code></td><td>tecla</td></tr>
+    <tr><td><code>sub_titulo(texto: Texto)</code></td><td>Subtítulo (texto suave, mismo tamaño).</td></tr>
+    <tr><td><code>espacio(px: Decimal)</code></td><td>Espacio en blanco: vertical en columna, horizontal dentro de una fila.</td></tr>
+    <tr><td><code>interruptor(texto: Texto, valor: Booleano)</code></td><td>interruptor</td></tr>
+    <tr><td><code>radio(texto: Texto, seleccionado: Booleano)</code></td><td>radio</td></tr>
+    <tr><td><code>grupo_radio(opciones, seleccionada: Entero)</code></td><td>Grupo de opciones (radio): dibuja una por elemento y devuelve el índice elegido. `seleccionada` es el índice actual.</td></tr>
+    <tr><td><code>selector(etiqueta: Texto, opciones, indice: Entero)</code></td><td>Desplegable: `opciones` es un arreglo de textos; devuelve el índice elegido.</td></tr>
+    <tr><td><code>numero(etiqueta: Texto, valor: Decimal, paso: Decimal, minimo: Decimal, maximo: Decimal)</code></td><td>Entrada numérica con botones - y +.</td></tr>
+    <tr><td><code>contrasena(etiqueta: Texto, valor: Texto)</code></td><td>Campo de contraseña (se ve como `****`).</td></tr>
+    <tr><td><code>texto_largo(etiqueta: Texto, valor: Texto)</code></td><td>Área de texto de varias líneas (Enter agrega un salto).</td></tr>
+    <tr><td><code>insignia(texto: Texto, tipo: Entero)</code></td><td>Insignia (píldora): tipo 0 acento, 1 éxito, 2 aviso, 3 error, 4 neutro.</td></tr>
+    <tr><td><code>alerta(texto: Texto, tipo: Entero)</code></td><td>Alerta (banner): mismos tipos que la insignia.</td></tr>
+    <tr><td><code>tarjeta(titulo: Texto, alto: Entero)</code></td><td>Tarjeta: contenedor con título y borde. `alto` 0 = 200 px.</td></tr>
+    <tr><td><code>fin_tarjeta()</code></td><td>fin tarjeta</td></tr>
+    <tr><td><code>progreso_circular(valor: Decimal, tam: Entero)</code></td><td>Progreso circular (anillo) con el porcentaje adentro.</td></tr>
+    <tr><td><code>grafico_barras(valores, maximo: Decimal)</code></td><td>Gráfico de barras: `valores` es un arreglo de números (maximo 0 = el mayor).</td></tr>
+    <tr><td><code>pestanas(etiquetas, seleccionada: Entero)</code></td><td>Pestañas: `etiquetas` es un arreglo de textos; devuelve el índice elegido.</td></tr>
+    <tr><td><code>desplegable_abierto()</code></td><td>Verdadero si hay un desplegable abierto (útil en tests headless).</td></tr>
+    <tr><td><code>tema(nombre: Texto)</code></td><td>"oscuro" (por defecto), "claro", "violeta", "verde", "ambar".</td></tr>
+    <tr><td><code>limitar_ancho(px: Decimal)</code></td><td>Acota el ancho de los widgets de este cuadro (p. ej. un formulario de 560 px dentro de una ventana más ancha). 0 = sin tope; se reinicia cada cuadro.</td></tr>
+    <tr><td><code>centrar_columna(ancho: Decimal)</code></td><td>Centra una columna de `ancho` px en la ventana (se reinicia cada cuadro). Se llama `centrar_columna` porque `std/texto` ya exporta `centrar`.</td></tr>
+    <tr><td><code>fila_celdas(n: Entero)</code></td><td>Fila de `n` celdas iguales (columnas de grilla).</td></tr>
+    <tr><td><code>fila_responsiva(minimo: Decimal)</code></td><td>Fila responsiva: las celdas miden al menos `minimo` px y la fila envuelve sola (2, 3… columnas según el ancho de la ventana; 1 si no entran dos).</td></tr>
+    <tr><td><code>imagen(ruta: Texto, ancho: Decimal, alto: Decimal)</code></td><td>Dibuja una imagen (jpg/png/bmp) escalada al rect del widget. `ancho` 0 usa el ancho de la celda (dentro de una fila) o de la columna; `alto` 0 conserva la proporcion original. Devuelve falso (sin ocupar espacio) si no se pudo leer.</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/ui.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

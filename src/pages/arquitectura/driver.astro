@@ -18,5 +18,5 @@ import Layout from '../../layouts/Layout.astro';
   </table>
 
   <h2>AOT y modo autónomo</h2>
-  <p><code>forja compilar</code> produce un binario con el bytecode y los contratos adentro. Al arrancar, el stub detecta el bytecode incrustado (<code>selfrun</code>, en <code>src/selfrun.rs</code>) y ejecuta sin archivos externos. Si el programa usa GUI, el stub enlaza el runtime gráfico. Ver <a href="/arquitectura/aot/">AOT</a>.</p>
+  <p><code>forja compilar</code> produce un binario con el bytecode y los contratos adentro. Además, <code>ModuloResolver</code> (<code>forja-vm/src/modulo.rs</code>) mantiene una caché persistente de AST por módulo con invalidación por hashes de dependencias transitivas (<code>FORJA_MODULO_CACHE</code> / <code>FORJA_SIN_CACHE_MODULOS</code>), y <code>forja aot</code> cachea ejecutables y runtime por hash (<code>FORJA_SIN_CACHE_EXE</code>, <code>FORJA_RUNTIME_CACHE</code>). Al arrancar, el stub detecta el bytecode incrustado (<code>selfrun</code>, en <code>src/selfrun.rs</code>) y ejecuta sin archivos externos. Las apps con UI nativa (<code>std/ui</code>) se compilan aparte con <code>forja aot</code>. Ver <a href="/arquitectura/aot/">AOT</a>.</p>
 </Layout>

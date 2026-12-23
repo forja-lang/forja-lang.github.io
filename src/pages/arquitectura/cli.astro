@@ -10,23 +10,26 @@ import Layout from '../../layouts/Layout.astro';
   <p>La CLI es un crate propio que sólo despacha comandos: no contiene lógica del compilador, la pide a <code>forja</code> y <code>forja-driver</code>. Cada comando vive en su archivo dentro de <code>commands/</code> (<code>run</code>, <code>aot</code>, <code>asm</code>, <code>bench</code>, <code>formato</code>, <code>pruebas</code>, <code>paquetes</code>, <code>highlight</code>, <code>learn</code>, <code>ayuda</code>, <code>consola</code>).</p>
 
   <h2>Sin flags: <code>forja.yaml</code></h2>
-  <p>Los comandos aceptan términos en español y el comportamiento se configura en <code>forja.yaml</code>. Si el archivo no existe, se crea con todas las claves y sus valores por defecto; si aparece un flag, la CLI avisa y sale con error. Claves relevantes: <code>motor</code>, <code>destino</code>, <code>estricto</code>, <code>contratos</code>, <code>arquitectura</code>, <code>permitir_red</code>, <code>nivel</code>, <code>json</code>.</p>
+  <p>Los comandos aceptan términos en español y el comportamiento se configura en <code>forja.yaml</code>. Si el archivo no existe, se crea con todas las claves y sus valores por defecto; si aparece un flag, la CLI avisa y sale con error. Claves relevantes: <code>motor</code>, <code>destino</code>, <code>estricto</code>, <code>contratos</code>, <code>memoizacion</code>, <code>memoria</code>, <code>perfil</code>, <code>verificar_rangos</code>, <code>arquitectura</code>, <code>permitir_red</code>, <code>nivel</code>, <code>json</code> (ver <a href="/uso/">Uso del CLI</a>).</p>
 
   <h2>Comandos</h2>
   <table>
     <tr><th>Comando</th><th>Qué hace</th></tr>
-    <tr><td><code>ejecutar</code> / <code>correr</code></td><td>Compila y corre en la VM o el JIT según <code>motor</code>.</td></tr>
-    <tr><td><code>compilar</code> / <code>construir</code></td><td>Ejecutable autónomo (<a href="/arquitectura/aot/">AOT</a>).</td></tr>
-    <tr><td><code>compilar-asm</code> / <code>asm</code></td><td>Ensamblador nativo (<a href="/arquitectura/asm/">ASM</a>).</td></tr>
-    <tr><td><code>transpilar</code></td><td>Proyecto Rust (<a href="/arquitectura/transpiler/">transpilador</a>).</td></tr>
+    <tr><td><code>ejecutar</code> / <code>correr</code> / <code>run</code></td><td>Compila y corre en la VM o el JIT según <code>motor</code> (resuelve <code>importar</code>).</td></tr>
+    <tr><td><code>aot</code> / <code>llvm</code></td><td>Binario nativo LLVM/clang estricto (<a href="/arquitectura/aot/">AOT</a>); incluye <code>std/ui</code>.</td></tr>
+    <tr><td><code>compilar</code> / <code>construir</code> / <code>build</code></td><td>Ejecutable autónomo con bytecode incrustado (<code>selfrun</code>).</td></tr>
+    <tr><td><code>asm</code> / <code>compilar-asm</code></td><td>Ensamblador nativo (<a href="/arquitectura/asm/">ASM</a>).</td></tr>
+    <tr><td><code>transpilar</code> / <code>transpile</code></td><td>Proyecto Rust (<a href="/arquitectura/transpiler/">transpilador</a>).</td></tr>
     <tr><td><code>interactivo</code> / <code>repl</code></td><td>Consola interactiva (<a href="/arquitectura/repl/">REPL</a>).</td></tr>
     <tr><td><code>probar</code> / <code>test</code></td><td>Corre los módulos marcados con <code>@test</code>.</td></tr>
-    <tr><td><code>medir</code> / <code>benchmark</code></td><td>Compara motores y reporta tiempos.</td></tr>
+    <tr><td><code>contratos</code></td><td>Busca contraejemplos de <code>asegura</code> con verificador simbólico acotado y entradas aleatorias (con reducción).</td></tr>
+    <tr><td><code>medir</code> / <code>bench</code> / <code>benchmark</code></td><td>Mide tiempos de los motores.</td></tr>
     <tr><td><code>formatear</code> / <code>fmt</code></td><td>Formatea (<a href="/arquitectura/fmt/">forja-fmt</a>).</td></tr>
     <tr><td><code>lint</code></td><td>Advertencias del linter (<a href="/arquitectura/lint/">forja-lint</a>).</td></tr>
     <tr><td><code>diagrama</code> / <code>grafico</code></td><td>Diagrama Mermaid del AST (<code>src/diagrama.rs</code>).</td></tr>
     <tr><td><code>documentar</code> / <code>doc</code></td><td>Exporta los comentarios <code>///</code> a HTML.</td></tr>
-    <tr><td><code>colorear</code>, <code>nuevo</code>, <code>iniciar</code>, <code>aprender</code>, <code>explicar</code>, <code>palabras</code>, <code>ayuda</code></td><td>Utilidades de terminal, proyectos y aprendizaje.</td></tr>
+    <tr><td><code>nuevo</code>, <code>iniciar</code>, <code>add</code>, <code>remove</code>, <code>install</code>, <code>publish</code>, <code>yank</code>, <code>registry-serve</code></td><td>Proyectos, dependencias y registry.</td></tr>
+    <tr><td><code>colorear</code>, <code>aprender</code>, <code>explicar</code>, <code>palabras</code>, <code>ayuda</code></td><td>Utilidades de terminal y aprendizaje.</td></tr>
   </table>
 
   <h2>Proyectos</h2>

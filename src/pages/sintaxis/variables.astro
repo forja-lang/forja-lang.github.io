@@ -78,18 +78,17 @@ contador = contador + 1  <span class="co">// OK Se puede reasignar con expresion
   <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> Solo las variables declaradas con <code>variable</code> pueden reasignarse. Las declaradas con <code>constante</code> son inmutables.</div>
 
 
-  <h2>Asignación múltiple</h2>
+  <h2>Asignación múltiple por desestructuración</h2>
 
-  <p>Podés declarar varias variables de una sola vez separándolas con comas. Todas comparten la misma mutabilidad y el mismo valor inicial:</p>
+  <p>Podés declarar varias variables de una sola vez separándolas con comas; el valor debe ser un arreglo (o una tupla) con un elemento por variable:</p>
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> Múltiples variables</span></div>
-    <pre><code><span class="kw">variable</span> a, b = 0          <span class="co">// a = 0, b = 0 (ambas mutables)</span>
-<span class="kw">constante</span> x, y = 10        <span class="co">// x = 10, y = 10 (ambas inmutables)</span>
-<span class="kw">variable</span> m, n = <span class="fn">leer</span>()    <span class="co">// ambas reciben el mismo valor de entrada</span></code></pre>
+    <pre><code><span class="kw">variable</span> a, b = [0, 0]        <span class="co">// a = 0, b = 0 (ambas mutables)</span>
+<span class="kw">variable</span> m, n = [7, 8]       <span class="co">// m = 7, n = 8</span></code></pre>
   </div>
 
-  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Es útil para inicializar varias variables al mismo valor, o para recibir el mismo resultado en múltiples variables.</div>
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Es útil para recibir múltiples valores de una función (por ejemplo <code>variable tx, rx = canal()</code> o un arreglo de resultados). Para inicializar varias variables con el mismo valor, usá una línea por variable.</div>
 
 
   <h2>Destructuring (asignación por patrón)</h2>
@@ -111,9 +110,9 @@ contador = contador + 1  <span class="co">// OK Se puede reasignar con expresion
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg> Destructuring de arreglo</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">par</span>() -&gt; <span class="ty">Arreglo</span> &lbrace;
+    <pre><code><span class="kw">funcion</span> <span class="fn">par</span>() -&gt; <span class="ty">Arreglo</span> &#123;
     <span class="kw">retornar</span> [<span class="nu">1</span>, <span class="nu">2</span>]
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> primero, segundo = <span class="fn">par</span>()
 
@@ -146,7 +145,7 @@ ref = 100                 <span class="co">// OK se puede modificar a través de
 
   <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>Reglas de préstamos:</strong> Podés tener múltiples referencias inmutables (<code>&</code>) O una única referencia mutable (<code>&mut</code>), pero no ambas a la vez. El Borrow Checker verifica estas reglas en tiempo de compilación.</div>
 
-  <p><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg> <strong>Más información:</strong> Consultá la página de <a href="/sintaxis/ownership">Ownership y préstamos</a> para entender el sistema completo de ownership, el keyword <code>prestado</code> en parámetros, y las reglas del Borrow Checker.</p>
+  <p><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg> <strong>Más información:</strong> Consultá la página de <a href="/sintaxis/ownership/">Ownership y préstamos</a> para entender el sistema completo de ownership, el keyword <code>prestado</code> en parámetros, y las reglas del Borrow Checker.</p>
 
 
   <h2>El keyword <code>mut</code> en parámetros</h2>
@@ -155,10 +154,10 @@ ref = 100                 <span class="co">// OK se puede modificar a través de
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> Parámetro prestado mutable</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">incrementar</span>(<span class="kw">prestado</span> <span class="kw">mut</span> valor) -&gt; <span class="ty">Entero</span> &lbrace;
+    <pre><code><span class="kw">funcion</span> <span class="fn">incrementar</span>(<span class="kw">prestado</span> <span class="kw">mut</span> valor) -&gt; <span class="ty">Entero</span> &#123;
     valor = valor + <span class="nu">1</span>
     <span class="kw">retornar</span> valor
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> x = <span class="nu">5</span>
 <span class="fn">escribir</span>(<span class="fn">incrementar</span>(&amp;<span class="kw">mut</span> x))   <span class="co">// → 6</span>

@@ -7,7 +7,7 @@ import Layout from '../../layouts/Layout.astro';
   <p><strong>Crate:</strong> <code>compiler/forja-syntax</code> (submódulo) · <strong>Depende de:</strong> <code>forja-errors</code>, <code>forja-span</code></p>
 
   <h2>¿Por qué existe?</h2>
-  <p>Es el frontend reutilizable del lenguaje: no conoce bytecode, VM, JIT ni GUI. Por eso linters, formateadores, editores y servidores LSP pueden consumirlo sin arrastrar el compilador completo. El crate <code>forja</code> reexporta estos módulos (<code>forja::lexer</code>, <code>forja::parser</code>, …) para conservar la API pública histórica.</p>
+  <p>Es el frontend reutilizable del lenguaje: no conoce bytecode, VM, JIT ni backends. Por eso linters, formateadores, editores y servidores LSP pueden consumirlo sin arrastrar el compilador completo. El crate <code>forja</code> reexporta estos módulos (<code>forja::lexer</code>, <code>forja::parser</code>, …) para conservar la API pública histórica.</p>
 
   <h2>Mapa de módulos</h2>
   <table>
@@ -28,5 +28,5 @@ import Layout from '../../layouts/Layout.astro';
   </ul>
 
   <h2>Quién lo consume</h2>
-  <p><a href="/arquitectura/types/">forja-types</a>, <a href="/arquitectura/hir/">forja-hir</a>, <a href="/arquitectura/ir/">forja-ir</a>, <a href="/arquitectura/bytecode/">forja-bytecode</a>, <a href="/arquitectura/fmt/">forja-fmt</a>, <a href="/arquitectura/lint/">forja-lint</a>, <a href="/arquitectura/vm/">forja-vm</a> y <code>forja-gui-rt</code>.</p>
+  <p><a href="/arquitectura/types/">forja-types</a>, <a href="/arquitectura/hir/">forja-hir</a>, <a href="/arquitectura/ir/">forja-ir</a>, <a href="/arquitectura/bytecode/">forja-bytecode</a>, <a href="/arquitectura/fmt/">forja-fmt</a>, <a href="/arquitectura/lint/">forja-lint</a> y <a href="/arquitectura/vm/">forja-vm</a>.</p>
 </Layout>

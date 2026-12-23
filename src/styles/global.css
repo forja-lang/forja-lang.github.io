@@ -1989,3 +1989,31 @@ details .code-block-wrapper {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ── Curso ─────────────────────────────────────────────────── */
+.lead { font-size: 1.05rem; color: var(--text-dim); margin-bottom: 1.25rem; }
+.curso-barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; font-size: 0.85rem; color: var(--text-dim); }
+.curso-barra a { color: var(--text-dim); text-decoration: none; }
+.curso-barra a:hover { color: var(--accent); }
+.curso-progreso { font-family: var(--font-mono); background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.6rem; white-space: nowrap; }
+.curso-pie { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 600; }
+.curso-pie a { text-decoration: none; }
+.curso-pie .curso-next { margin-left: auto; text-align: right; }
+@media (max-width: 640px) {
+  .curso-pie { flex-direction: column; gap: 0.5rem; }
+  .curso-pie .curso-next { margin-left: 0; text-align: left; }
+}
+
+/* índice del curso */
+.capitulos { display: grid; gap: 0.5rem; }
+.capitulo { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); transition: border-color 0.15s, background 0.15s; }
+.capitulo:hover { border-color: var(--accent); background: var(--bg-hover); }
+.cap-num { font-family: var(--font-mono); font-weight: 700; color: var(--accent); min-width: 2rem; }
+.cap-body { display: flex; flex-direction: column; }
+.cap-titulo { font-weight: 600; }
+.cap-resumen { font-size: 0.85rem; color: var(--text-dim); }
+
+
+.breadcrumb { font-size: 0.85rem; color: var(--text-dim); }
+.nav-siguiente { margin-top: 2rem; font-weight: 600; }

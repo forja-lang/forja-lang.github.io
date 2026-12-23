@@ -1,27 +1,34 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 18 · Archivos — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={18} />
   <h1>Día 18 · Lectura y escritura de archivos</h1>
   <p class="lead">Forja puede leer y escribir archivos de texto a través del módulo <code>std/archivo</code>.</p>
 
   <h2>Escribir un archivo</h2>
-  <div class="code-block-wrapper">
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span>escribir.fa</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"std/archivo"</span>
 
-<span class="fn">escribir_archivo</span>(<span class="st">"datos.txt"</span>, <span class="st">"Hola desde Forja"</span>)</code></pre>
+<span class="kw">coincidir</span> (archivo.<span class="fn">escribir_archivo</span>(<span class="st">"datos.txt"</span>, <span class="st">"Hola desde Forja"</span>)) &#123;
+    <span class="kw">caso</span> Ok(_) -> &#123; <span class="fn">escribir</span>(<span class="st">"Archivo escrito"</span>) &#125;
+    <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
+&#125;</code></pre>
   </div>
 
   <h2>Leer un archivo</h2>
-  <div class="code-block-wrapper">
+  <div class="code-block-wrapper" data-sin-ejecutar>
     <div class="code-header"><span>leer.fa</span></div>
     <pre><code><span class="kw">importar</span> <span class="st">"std/archivo"</span>
 
-<span class="kw">variable</span> contenido = <span class="fn">leer_archivo</span>(<span class="st">"datos.txt"</span>)
-<span class="fn">escribir</span>(contenido)</code></pre>
+<span class="kw">coincidir</span> (archivo.<span class="fn">leer_archivo</span>(<span class="st">"datos.txt"</span>)) &#123;
+    <span class="kw">caso</span> Ok(contenido) -> &#123; <span class="fn">escribir</span>(contenido) &#125;
+    <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e.mensaje&#125;"</span>) &#125;
+&#125;</code></pre>
   </div>
 
   <div class="info">
@@ -33,5 +40,5 @@ import Layout from '../../layouts/Layout.astro';
     <br /><a href="/curso/solucionario/#dia-18">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/19-json/">Día 19 · JSON →</a></p>
+  <CursoPie dia={18} />
 </Layout>

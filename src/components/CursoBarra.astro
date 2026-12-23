@@ -1,0 +1,8 @@
+---
+interface Props { dia: number }
+const { dia } = Astro.props;
+---
+<nav class="curso-barra" aria-label="Navegación del curso">
+  <a class="curso-volver" href="/curso/">← Curso: Forja en 30 días</a>
+  <span class="curso-progreso" aria-label={`Día ${dia} de 30`}>Día {dia} / 30</span>
+</nav>

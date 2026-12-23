@@ -11,10 +11,14 @@ import Layout from '../../../layouts/Layout.astro';
   <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>parsear(texto: Texto)</code></td><td>Parsea una URL en sus componentes</td></tr>
-    <tr><td><code>parsear_con_cabeceras(texto: Texto)</code></td><td>Parsea CSV usando la primera fila como cabeceras</td></tr>
+    <tr><td><code>parsear(texto: Texto)</code></td><td>Nota: los nativos devuelven la estructura cruda (arreglos), no un Resultado. El envoltorio en `Ok` mantiene el contrato declarado.</td></tr>
+    <tr><td><code>parsear_con_cabeceras(texto: Texto)</code></td><td>El nativo devuelve, por fila, un arreglo de pares [cabecera, valor]; acá se convierte a un mapa, que es lo que promete la firma.</td></tr>
     <tr><td><code>generar(filas: Arreglo&lt;Arreglo&lt;Texto&gt;&gt;)</code></td><td>Genera texto TOML desde un valor</td></tr>
     <tr><td><code>generar_con_cabeceras(cabeceras: Arreglo&lt;Texto&gt;, filas: Arreglo&lt;Arreglo&lt;Texto&gt;&gt;)</code></td><td>Genera CSV incluyendo cabeceras</td></tr>
+    <tr><td><code>leer_csv(ruta: Texto)</code></td><td>Lee y parsea un archivo CSV.</td></tr>
+    <tr><td><code>escribir_csv(ruta: Texto, filas: Arreglo&lt;Arreglo&lt;Texto&gt;&gt;)</code></td><td>Escribe filas como CSV.</td></tr>
+    <tr><td><code>contar_filas(texto: Texto)</code></td><td>Cantidad de filas de un texto CSV.</td></tr>
+    <tr><td><code>tomar_columnas(filas: Arreglo&lt;Arreglo&lt;Texto&gt;&gt;, indices: Arreglo&lt;Entero&gt;)</code></td><td>Se queda con las columnas indicadas de cada fila. Ejemplo: tomar_columnas(filas, [0, 2])</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

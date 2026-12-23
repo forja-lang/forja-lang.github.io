@@ -1,0 +1,28 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo auth (stdlib) — Forja">
+  <h1>Módulo <code>auth</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/auth.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Registro/login con contraseñas hasheadas, sesión y rate limit.</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>autenticador(almacen_sesiones, buscar_usuario, maximo_intentos: Entero, ventana_segundos: Entero)</code></td><td>`maximo_intentos` por `ventana_segundos`, por identificador y por IP.</td></tr>
+    <tr><td><code>hash_contrasena(contrasena: Texto)</code></td><td>hash contrasena</td></tr>
+    <tr><td><code>verificar_contrasena(contrasena: Texto, hash: Texto)</code></td><td>Verifica contrasena</td></tr>
+    <tr><td><code>problemas_de_contrasena(contrasena: Texto)</code></td><td>Devuelve una lista de problemas (vacía si la contrasena sirve).</td></tr>
+    <tr><td><code>registrar(guardia, identificador: Texto, contrasena: Texto, crear_usuario)</code></td><td>`crear_usuario(identificador, hash)` debe devolver el id del usuario nuevo, o nulo si ya existía / falló.</td></tr>
+    <tr><td><code>iniciar_sesion(guardia, solicitud, respuesta, identificador: Texto, contrasena: Texto)</code></td><td>Inicia sesion</td></tr>
+    <tr><td><code>cerrar_sesion(guardia, solicitud, respuesta)</code></td><td>Cierra sesion</td></tr>
+    <tr><td><code>sesion_actual(guardia, solicitud)</code></td><td>Sesión vigente o nulo. Para guardias de rutas: si (auth.sesion_actual(guardia, solicitud) == nulo) &#123; ... 403 ... &#125;</td></tr>
+    <tr><td><code>es_error(valor)</code></td><td>Verifica si es error</td></tr>
+    <tr><td><code>error_de(valor)</code></td><td>error de</td></tr>
+    <tr><td><code>valor_de(valor)</code></td><td>valor de</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/auth.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

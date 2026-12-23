@@ -1,0 +1,44 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo android (stdlib) — Forja">
+  <h1>Módulo <code>android</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/android.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Interacción nativa con Android (UI, sensores, ubicación, notificaciones).</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>toast(mensaje: Texto, largo: Booleano)</code></td><td>Muestra un mensaje emergente nativo (Toast) en la pantalla</td></tr>
+    <tr><td><code>vibrar(ms: Entero)</code></td><td>Hace vibrar el dispositivo durante la cantidad de milisegundos especificada</td></tr>
+    <tr><td><code>efecto_haptico(tipo: Texto)</code></td><td>Dispara un efecto háptico del sistema ("clic", "doble_clic", "seleccion", "error", "exito")</td></tr>
+    <tr><td><code>pantalla_encendida(mantener: Booleano)</code></td><td>Mantiene o libera la pantalla encendida (FLAG_KEEP_SCREEN_ON)</td></tr>
+    <tr><td><code>pantalla_orientacion(modo: Texto)</code></td><td>Bloquea o ajusta la orientación de la pantalla ("vertical", "horizontal", "auto")</td></tr>
+    <tr><td><code>notificacion_canal_crear(id: Texto, nombre: Texto, importancia: Texto)</code></td><td>Crea un canal de notificación (requerido en Android 8.0+)</td></tr>
+    <tr><td><code>notificacion(id: Entero, canal_id: Texto, titulo: Texto, mensaje: Texto)</code></td><td>Envía una notificación a la barra de estado del sistema</td></tr>
+    <tr><td><code>notificacion_cancelar(id: Entero)</code></td><td>Cancela una notificación activa por su ID</td></tr>
+    <tr><td><code>almacenamiento_guardar(clave: Texto, valor: Texto)</code></td><td>Guarda una preferencia clave-valor persistente</td></tr>
+    <tr><td><code>almacenamiento_leer(clave: Texto, defecto: Texto)</code></td><td>Lee una preferencia guardada (retorna 'defecto' si la clave no existe)</td></tr>
+    <tr><td><code>almacenamiento_eliminar(clave: Texto)</code></td><td>Elimina una clave del almacenamiento persistente</td></tr>
+    <tr><td><code>guardar_seguro(clave: Texto, secreto: Texto)</code></td><td>Cifra y guarda un secreto usando AES-256 respaldado por el Android KeyStore nativo</td></tr>
+    <tr><td><code>leer_seguro(clave: Texto)</code></td><td>Lee y desencripta un secreto almacenado mediante el Android KeyStore</td></tr>
+    <tr><td><code>ubicacion_actual()</code></td><td>Retorna las coordenadas GPS actuales: [latitud, longitud, altitud, precision]</td></tr>
+    <tr><td><code>bateria_nivel()</code></td><td>Retorna el porcentaje actual de batería (0-100)</td></tr>
+    <tr><td><code>bateria_cargando()</code></td><td>Retorna verdadero si el dispositivo está conectado a un cargador</td></tr>
+    <tr><td><code>sensor_acelerometro()</code></td><td>Retorna los valores del acelerómetro 3D: [x, y, z]</td></tr>
+    <tr><td><code>sensor_giroscopio()</code></td><td>Retorna los valores del giroscopio 3D: [x, y, z]</td></tr>
+    <tr><td><code>camara_tomar_foto()</code></td><td>Abre la cámara del sistema para tomar una foto y devuelve la ruta del archivo</td></tr>
+    <tr><td><code>camara_escanear_qr()</code></td><td>Abre el escáner de código QR nativo y retorna el texto decodificado</td></tr>
+    <tr><td><code>permiso_verificar(permiso: Texto)</code></td><td>Verifica si la app tiene un permiso runtime ("camara", "ubicacion", "notificaciones")</td></tr>
+    <tr><td><code>permiso_solicitar(permiso: Texto)</code></td><td>Solicita interactivamente un permiso al usuario</td></tr>
+    <tr><td><code>biometria_autenticar(titulo: Texto)</code></td><td>Abre la autenticación biométrica (Huella / Rostro). Retorna verdadero si fue exitoso</td></tr>
+    <tr><td><code>compartir_texto(texto: Texto)</code></td><td>Abre el menú nativo de compartir texto (WhatsApp, Email, etc.)</td></tr>
+    <tr><td><code>abrir_url(url: Texto)</code></td><td>Abre una URL en el navegador predeterminado del dispositivo</td></tr>
+    <tr><td><code>clipboard_copiar(texto: Texto)</code></td><td>Copia un texto al portapapeles del sistema</td></tr>
+    <tr><td><code>clipboard_pegar()</code></td><td>Lee el contenido del portapapeles del sistema</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/android.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 11 · Clases y objetos — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={11} />
   <h1>Día 11 · Clases y objetos</h1>
   <p class="lead">Una <strong>clase</strong> agrupa datos y comportamiento. Es la base de la programación orientada a objetos en Forja.</p>
 
@@ -61,5 +63,5 @@ p.<span class="fn">saludar</span>()</code></pre>
     <br /><a href="/curso/solucionario/#dia-11">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/12-enums/">Día 12 · Enums y tipos algebraicos →</a></p>
+  <CursoPie dia={11} />
 </Layout>

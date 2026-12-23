@@ -26,6 +26,15 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>es_error(valor)</code></td><td>Verifica si es error</td></tr>
     <tr><td><code>desenvolver_o(valor, por_defecto)</code></td><td>Extrae el valor o devuelve un valor por defecto</td></tr>
     <tr><td><code>desenvolver(valor)</code></td><td>Extrae el valor de un Resultado/Opcion o propaga el error</td></tr>
+    <tr><td><code>mapear(valor, callback)</code></td><td>mapear</td></tr>
+    <tr><td><code>mapear_error(valor, callback)</code></td><td>mapear error</td></tr>
+    <tr><td><code>encadenar(valor, callback)</code></td><td>encadenar</td></tr>
+    <tr><td><code>a_opcion(valor)</code></td><td>Convierte a opcion</td></tr>
+    <tr><td><code>desde_opcion(valor, mensaje)</code></td><td>desde opcion</td></tr>
+    <tr><td><code>como_error(valor, mensaje)</code></td><td>como error</td></tr>
+    <tr><td><code>partir(valor)</code></td><td>partir</td></tr>
+    <tr><td><code>verificar_condicion(condicion, mensaje)</code></td><td>Verifica condicion</td></tr>
+    <tr><td><code>recoger(valores)</code></td><td>recoger</td></tr>
   </table>
 
   <h2>Uso con pattern matching</h2>
@@ -33,25 +42,25 @@ import Layout from '../../../layouts/Layout.astro';
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> manejo_opcion.fa</span></div>
     <pre><code><span class="kw">variable</span> usuario_opt = env.obtener_variable(<span class="st">"USER"</span>)
-<span class="kw">coincidir</span> (usuario_opt) &brace;
-    <span class="kw">caso</span> Alguno(v) -> &brace;
+<span class="kw">coincidir</span> (usuario_opt) &#123;
+    <span class="kw">caso</span> Alguno(v) -> &#123;
         <span class="fn">escribir_linea</span>(<span class="st">"Usuario: "</span> + v)
-    &rbrace;
-    <span class="kw">caso</span> Ninguno -> &brace;
+    &#125;
+    <span class="kw">caso</span> Ninguno -> &#123;
         <span class="fn">escribir_linea</span>(<span class="st">"Usuario: desconocido"</span>)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="co">// Para Resultado:</span>
 <span class="kw">variable</span> archivo = <span class="fn">archivo_leer</span>(<span class="st">"datos.txt"</span>)
-<span class="kw">coincidir</span> (archivo) &brace;
-    <span class="kw">caso</span> Ok(contenido) -> &brace;
+<span class="kw">coincidir</span> (archivo) &#123;
+    <span class="kw">caso</span> Ok(contenido) -> &#123;
         <span class="fn">escribir_linea</span>(<span class="st">"Contenido: "</span> + contenido)
-    &rbrace;
-    <span class="kw">caso</span> Error(msg) -> &brace;
+    &#125;
+    <span class="kw">caso</span> Error(msg) -> &#123;
         <span class="fn">escribir_linea</span>(<span class="st">"Error: "</span> + msg)
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>Casos de uso</h2>

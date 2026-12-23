@@ -16,6 +16,12 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>decimal()</code></td><td>Retorna un decimal aleatorio en [0.0, 1.0) Usa entero(max=1000000) y divide para obtener precisión de 6 decimales</td></tr>
     <tr><td><code>elemento(arr)</code></td><td>Retorna un elemento aleatorio de un arreglo El arreglo debe tener al menos un elemento</td></tr>
     <tr><td><code>mezclar(arr)</code></td><td>Retorna un arreglo mezclado aleatoriamente (algoritmo Fisher-Yates) No modifica el arreglo original; retorna una copia mezclada</td></tr>
+    <tr><td><code>entero_entre(minimo: Entero, maximo: Entero)</code></td><td>Retorna un entero aleatorio en [minimo, maximo] (ambos incluidos).</td></tr>
+    <tr><td><code>decimal_entre(minimo: Decimal, maximo: Decimal)</code></td><td>Retorna un decimal aleatorio en [minimo, maximo).</td></tr>
+    <tr><td><code>booleano_aleatorio()</code></td><td>Verdadero o falso con la misma probabilidad.</td></tr>
+    <tr><td><code>elegir(arr)</code></td><td>Elemento aleatorio (alias de `elemento`, pensado para leer mejor).</td></tr>
+    <tr><td><code>muestra(arr, cantidad: Entero)</code></td><td>Muestra de `cantidad` elementos sin repetir (orden aleatorio). Si cantidad supera el largo, devuelve todos mezclados.</td></tr>
+    <tr><td><code>ponderado(opciones, pesos)</code></td><td>Elige un elemento con probabilidad proporcional a su peso. Ejemplo: ponderado(["a","b"], [3,1]) → "a" el 75% de las veces.</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

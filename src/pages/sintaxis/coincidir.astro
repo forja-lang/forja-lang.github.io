@@ -15,17 +15,17 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg> Estructura</span></div>
     <pre><code><span class="kw">variable</span> dia = <span class="nu">3</span>
 
-<span class="kw">coincidir</span> (dia) &lbrace;
-    <span class="kw">caso</span> <span class="nu">1</span> -&gt; &lbrace;
+<span class="kw">coincidir</span> (dia) &#123;
+    <span class="kw">caso</span> <span class="nu">1</span> -&gt; &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Lunes&quot;</span>)
-    &rbrace;
-    <span class="kw">caso</span> <span class="nu">3</span> -&gt; &lbrace;
+    &#125;
+    <span class="kw">caso</span> <span class="nu">3</span> -&gt; &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Miércoles&quot;</span>)
-    &rbrace;
-    <span class="kw">caso</span> _ -&gt; &lbrace;
+    &#125;
+    <span class="kw">caso</span> _ -&gt; &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Otro día&quot;</span>)
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>Coincidir con valores</h2>
@@ -36,24 +36,24 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-hash"/></svg> Números</span></div>
     <pre><code><span class="kw">variable</span> dia = 3
 
-<span class="kw">coincidir</span> (dia) &lbrace;
-    <span class="kw">caso</span> 1 -> &lbrace;
+<span class="kw">coincidir</span> (dia) &#123;
+    <span class="kw">caso</span> 1 -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Lunes"</span>)
-    &rbrace;
-    <span class="kw">caso</span> 2 -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> 2 -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Martes"</span>)
-    &rbrace;
-    <span class="kw">caso</span> 3 -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> 3 -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Miércoles"</span>)
-    &rbrace;
-    <span class="kw">caso</span> _ -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> _ -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Fin de semana"</span>)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 <span class="co">// → Miércoles</span></code></pre>
   </div>
 
-  <div class="tip"><strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Alternativa:</strong> También podés usar <code><span class="kw">otro</span></code> como wildcard/default explícito en lugar de <code>_</code>: <code>caso otro -> &lbrace; ... &rbrace;</code></div>
+  <div class="tip"><strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> Alternativa:</strong> También podés usar <code><span class="kw">otro</span></code> como wildcard/default explícito en lugar de <code>_</code>: <code>caso otro -> &#123; ... &#125;</code></div>
 
   <h2>Tipos algebraicos (enums)</h2>
 
@@ -65,14 +65,14 @@ import Layout from '../../layouts/Layout.astro';
 
 <span class="kw">variable</span> r = Ok(200)
 
-<span class="kw">coincidir</span> (r) &lbrace;
-    <span class="kw">caso</span> Ok(codigo) -> &lbrace;
+<span class="kw">coincidir</span> (r) &#123;
+    <span class="kw">caso</span> Ok(codigo) -> &#123;
         <span class="fn">escribir</span>(<span class="st">"OK: "</span> + codigo)
-    &rbrace;
-    <span class="kw">caso</span> Error(msg) -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> Error(msg) -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Falló: "</span> + msg)
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>Patrones múltiples y comodín</h2>
@@ -83,28 +83,28 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg> Pipes y wildcard</span></div>
     <pre><code><span class="kw">variable</span> nota = <span class="nu">9</span>
 
-<span class="kw">coincidir</span> (nota) &lbrace;
-    <span class="kw">caso</span> <span class="nu">10</span> | <span class="nu">9</span> -&gt; &lbrace;
+<span class="kw">coincidir</span> (nota) &#123;
+    <span class="kw">caso</span> <span class="nu">10</span> | <span class="nu">9</span> -&gt; &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Excelente&quot;</span>)
-    &rbrace;
-    <span class="kw">caso</span> <span class="nu">8</span> | <span class="nu">7</span> -&gt; &lbrace;
+    &#125;
+    <span class="kw">caso</span> <span class="nu">8</span> | <span class="nu">7</span> -&gt; &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Bueno&quot;</span>)
-    &rbrace;
-    <span class="kw">caso</span> _ -&gt; &lbrace;
+    &#125;
+    <span class="kw">caso</span> _ -&gt; &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Reprobar&quot;</span>)
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>Equivalencia con Rust</h2>
 
   <table>
     <tr><th>Forja</th><th>Rust</th></tr>
-    <tr><td><code>coincidir (x) &lbrace; caso ... &rbrace;</code></td><td><code>match x &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>caso 1 -> &lbrace; ... &rbrace;</code></td><td><code>1 => &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>caso _ -> &lbrace; ... &rbrace;</code></td><td><code>_ => &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>caso Algo(n) -> &lbrace; ... &rbrace;</code></td><td><code>Algo(n) => &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>caso 1 | 2 -> &lbrace; ... &rbrace;</code></td><td><code>1 | 2 => &lbrace; ... &rbrace;</code></td></tr>
-    <tr><td><code>caso otro -> &lbrace; ... &rbrace;</code></td><td><code>_ => &lbrace; ... &rbrace;</code> (default)</td></tr>
+    <tr><td><code>coincidir (x) &#123; caso ... &#125;</code></td><td><code>match x &#123; ... &#125;</code></td></tr>
+    <tr><td><code>caso 1 -> &#123; ... &#125;</code></td><td><code>1 => &#123; ... &#125;</code></td></tr>
+    <tr><td><code>caso _ -> &#123; ... &#125;</code></td><td><code>_ => &#123; ... &#125;</code></td></tr>
+    <tr><td><code>caso Algo(n) -> &#123; ... &#125;</code></td><td><code>Algo(n) => &#123; ... &#125;</code></td></tr>
+    <tr><td><code>caso 1 | 2 -> &#123; ... &#125;</code></td><td><code>1 | 2 => &#123; ... &#125;</code></td></tr>
+    <tr><td><code>caso otro -> &#123; ... &#125;</code></td><td><code>_ => &#123; ... &#125;</code> (default)</td></tr>
   </table>
 </Layout>

@@ -4,9 +4,9 @@ import Layout from '../../../layouts/Layout.astro';
 
 <Layout title="Biblioteca Estándar (std) — Visión General — Forja">
   <h1>Biblioteca Estándar (<code>std</code>)</h1>
-  <p><strong>Directorio:</strong> <code>library/std/</code> — más de <strong>40 módulos</strong> escritos en Forja, incrustados en el binario via <code>compiler/forja-registry/src/stdlib_embedded.rs</code>.</p>
+  <p><strong>Directorio:</strong> <code>library/std/</code> — <strong>59 módulos</strong> <code>.fa</code> escritos en Forja, incrustados en el binario por <code>compiler/forja-registry/src/stdlib_embedded.rs</code>. Las tablas de funciones se generan desde el código fuente con <code>python scripts/documentar-std.py</code>.</p>
 
-  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> ¿Cómo importar?</strong> Los módulos se importan con <code>importar std/nombre_modulo</code> (o <code>importar nombre_modulo</code> según la configuración de proyecto).</div>
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> ¿Cómo importar?</strong> Los módulos se importan con <code>importar "std/nombre_modulo"</code>; los módulos del proyecto se importan por ruta relativa sin extensión, por ejemplo <code>importar "modulos/utilidades"</code>.</div>
 
   <h2>Módulos por categoría</h2>
 
@@ -29,7 +29,10 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><a href="toml/">toml</a></td><td>Parseo y generación de TOML</td></tr>
     <tr><td><a href="hex/">hex</a></td><td>Codificación/decodificación hexadecimal</td></tr>
     <tr><td><a href="codificacion/">codificacion</a></td><td>Base64, UUID y otros formatos</td></tr>
-    <tr><td><a href="colecciones/">colecciones</a></td><td>Estructuras de datos (pilas, colas, listas)</td></tr>
+    <tr><td><a href="colecciones/">colecciones</a></td><td>Operaciones funcionales sobre arreglos y mapas (mapa, filtrar, reducir, ordenar)</td></tr>
+    <tr><td><a href="datos/">datos</a></td><td>Acceso a SQLite: pool, migraciones, consultas parametrizadas</td></tr>
+    <tr><td><a href="plantillas/">plantillas</a></td><td>Plantillas HTML con escape automático</td></tr>
+    <tr><td><a href="vista/">vista</a></td><td>HTML seguro y accesible armado con funciones</td></tr>
     <tr><td><a href="texto/">texto</a></td><td>Operaciones con cadenas de texto</td></tr>
   </table>
 
@@ -58,6 +61,14 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><a href="tls/">tls</a></td><td>Seguridad TLS/SSL</td></tr>
     <tr><td><a href="quic/">quic</a></td><td>Protocolo QUIC</td></tr>
     <tr><td><a href="url/">url</a></td><td>Parseo y construcción de URLs</td></tr>
+    <tr><td><a href="redis/">redis</a></td><td>Cliente Redis (RESP) sobre TCP</td></tr>
+    <tr><td><a href="cache/">cache</a></td><td>Caché de texto sobre Redis</td></tr>
+    <tr><td><a href="sesion/">sesion</a></td><td>Sesiones con cookie firmada y CSRF</td></tr>
+    <tr><td><a href="auth/">auth</a></td><td>Registro/login con hash de contraseñas y rate limit</td></tr>
+    <tr><td><a href="limitador/">limitador</a></td><td>Limitador de intentos por clave y ventana</td></tr>
+    <tr><td><a href="trabajos/">trabajos</a></td><td>Cola de trabajos en segundo plano</td></tr>
+    <tr><td><a href="gzip/">gzip</a></td><td>Compresión gzip a Base64</td></tr>
+    <tr><td><a href="compartido/">compartido</a></td><td>Estado y celdas compartidas entre hilos</td></tr>
   </table>
 
   <h3>Sistema y Procesos</h3>
@@ -69,6 +80,8 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><a href="señales/">señales</a></td><td>Señales del sistema operativo</td></tr>
     <tr><td><a href="arg/">arg</a></td><td>Argumentos de línea de comandos</td></tr>
     <tr><td><a href="sandbox/">sandbox</a></td><td>Aislamiento de red/archivos/procesos</td></tr>
+    <tr><td><a href="android/">android</a></td><td>Integración nativa con Android (UI, sensores, ubicación)</td></tr>
+    <tr><td><a href="xhb/">xhb</a></td><td>Archivos HomeBank XHB (finanzas personales)</td></tr>
   </table>
 
   <h3>Criptografía y Hash</h3>
@@ -88,11 +101,12 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><a href="log/">log</a></td><td>Registro de eventos (logging)</td></tr>
     <tr><td><a href="perfilado/">perfilado</a></td><td>Perfilado de rendimiento</td></tr>
     <tr><td><a href="tui/">tui</a></td><td>Interfaces de terminal (TUI)</td></tr>
+    <tr><td><a href="ui/">ui</a></td><td>UI inmediata nativa (widgets, layout, temas) para <code>forja aot</code></td></tr>
   </table>
 
-  <h2>Visiones combinadas</h2>
+  <h2>Resúmenes por área</h2>
   <ul>
-    <li><a href="datos/">Formatos de datos</a> — json / csv / toml / hex</li>
+    <li>Formatos de datos — <a href="json/">json</a>, <a href="csv/">csv</a>, <a href="toml/">toml</a>, <a href="hex/">hex</a></li>
     <li><a href="crypto_hash/">Criptografía y hashing</a> — crypto / hash</li>
     <li><a href="ffi_sistema/">Interoperabilidad</a> — ffi / proceso / env / señales</li>
     <li><a href="http/">Cliente/servidor HTTP</a> — cliente_http / cliente_h2 / servidor_web / servidor_h2</li>

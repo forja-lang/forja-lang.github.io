@@ -1,14 +1,16 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 21 · Ownership y préstamos — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={21} />
   <h1>Día 21 · Ownership y préstamos</h1>
-  <p class="lead">Forja gestiona la memoria de forma segura mediante <strong>propiedad</strong> (ownership) y <strong>préstamos</strong> (borrowing), sin recolector de basura.</p>
+  <p class="lead">Por defecto Forja usa un recolector de basura conservador. Además, con <code>estricto: verdadero</code> en <code>forja.yaml</code> el compilador activa el <strong>chequeo de propiedad</strong> (ownership) y <strong>préstamos</strong> (borrowing) al estilo Rust.</p>
 
-  <h2>Propiedad</h2>
-  <p>Cada valor tiene un único dueño. Al asignar a otra variable, la propiedad se transfiere (move).</p>
+  <h2>Propiedad (modo estricto)</h2>
+  <p>En modo estricto cada valor tiene un único dueño. Al asignar a otra variable, la propiedad se transfiere (<em>move</em>) y el original deja de ser usable.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>ownership.fa</span></div>
     <pre><code><span class="kw">variable</span> original = [<span class="st">1</span>, <span class="st">2</span>, <span class="st">3</span>]
@@ -18,7 +20,7 @@ import Layout from '../../layouts/Layout.astro';
   </div>
 
   <h2>Préstamos</h2>
-  <p>Puedes prestar un valor sin transferir la propiedad usando referencias <code>&#38;</code> (inmutable) o <code>&#38;mut</code> (mutable).</p>
+  <p>Podés prestar un valor sin transferir la propiedad usando referencias <code>&#38;</code> (inmutable) o <code>&#38;mut</code> (mutable). En <code>ejemplos</code> y en la guía de <a href="/sintaxis/ownership/">ownership</a> hay más casos; el ejemplo siguiente funciona también sin modo estricto.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>prestamos.fa</span></div>
     <pre><code><span class="kw">funcion</span> <span class="fn">longitud_total</span>(lista) -> <span class="ty">Entero</span> &#123;
@@ -39,5 +41,5 @@ import Layout from '../../layouts/Layout.astro';
     <br /><a href="/curso/solucionario/#dia-21">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/22-concurrencia/">Día 22 · Concurrencia →</a></p>
+  <CursoPie dia={21} />
 </Layout>

@@ -26,8 +26,10 @@ import Layout from '../../layouts/Layout.astro';
     <tr><td><code>ejecutar</code>, <code>ejecutar_vm</code>, <code>ejecutar_jit</code></td><td>Compila y ejecuta devolviendo la salida como <code>Vec&lt;String&gt;</code>.</td></tr>
     <tr><td><code>transpilar_a_rust</code></td><td>Fuente → proyecto Rust (<a href="/arquitectura/transpiler/">transpilador</a>).</td></tr>
     <tr><td><code>ejecutar_con_pgo</code></td><td>Ejecuta con perfil de optimización (<a href="/arquitectura/vm/">PGO</a>).</td></tr>
+    <tr><td><code>compilar_a_llvm</code> / <code>compilar_a_llvm_desde</code></td><td>Fuente → LLVM IR para el backend <a href="/arquitectura/llvm/">AOT</a>.</td></tr>
+    <tr><td><code>ejecutar_con_sesion</code> / <code>compilar_pipeline_completa_desde_con_sesion</code></td><td>Ejecutar/compilar con una <code>Sesion</code> explícita (<code>estricto</code>, <code>contratos</code>).</td></tr>
   </table>
 
   <h2>Quién la usa</h2>
-  <p>La <a href="/arquitectura/cli/">CLI</a>, el <a href="/arquitectura/repl/">REPL</a>, el LSP/DAP y los runtimes de <a href="/arquitectura/wasm/">WASM</a> y <a href="/arquitectura/android/">Android</a>.</p>
+  <p>La <a href="/arquitectura/cli/">CLI</a>, el <a href="/arquitectura/repl/">REPL</a>, el LSP/DAP, el <a href="/arquitectura/wasm/">playground WASM</a> y la UI nativa (<code>std/ui</code>).</p>
 </Layout>

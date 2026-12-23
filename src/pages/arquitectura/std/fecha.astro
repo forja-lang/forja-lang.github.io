@@ -11,8 +11,6 @@ import Layout from '../../../layouts/Layout.astro';
   <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>_comp(ts: Entero)</code></td><td>Obtiene componentes como arreglo: [año, mes, dia, hora, minuto, segundo, nombre_dia, nombre_mes]</td></tr>
-    <tr><td><code>_fmt(valor, digitos: Entero)</code></td><td>Formatea número con ceros a la izquierda</td></tr>
     <tr><td><code>ahora()</code></td><td>Devuelve la fecha y hora actuales</td></tr>
     <tr><td><code>hoy()</code></td><td>Devuelve la fecha de hoy</td></tr>
     <tr><td><code>hora_actual()</code></td><td>Devuelve la hora actual</td></tr>
@@ -20,6 +18,18 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>parsear(texto: Texto, formato: Texto)</code></td><td>Parsea una URL en sus componentes</td></tr>
     <tr><td><code>formato_largo(ts: Entero)</code></td><td>Formatea la fecha en formato largo</td></tr>
     <tr><td><code>formato_corto(ts: Entero)</code></td><td>Formatea la fecha en formato corto</td></tr>
+    <tr><td><code>timestamp_actual()</code></td><td>Timestamp Unix actual (segundos).</td></tr>
+    <tr><td><code>sumar_segundos(ts: Entero, segundos: Entero)</code></td><td>Suma segundos</td></tr>
+    <tr><td><code>sumar_dias(ts: Entero, dias: Entero)</code></td><td>Suma dias</td></tr>
+    <tr><td><code>sumar_horas(ts: Entero, horas: Entero)</code></td><td>Suma horas</td></tr>
+    <tr><td><code>diferencia_segundos(a: Entero, b: Entero)</code></td><td>Segundos entre `a` y `b` (positivo si `b` es posterior).</td></tr>
+    <tr><td><code>diferencia_dias(a: Entero, b: Entero)</code></td><td>Días completos entre dos timestamps.</td></tr>
+    <tr><td><code>inicio_del_dia(ts: Entero)</code></td><td>Timestamp de las 00:00:00 del día de `ts`.</td></tr>
+    <tr><td><code>es_bisiesto(anio: Entero)</code></td><td>Verifica si es bisiesto</td></tr>
+    <tr><td><code>dias_del_mes(anio: Entero, mes: Entero)</code></td><td>dias del mes</td></tr>
+    <tr><td><code>componentes(ts: Entero)</code></td><td>Componentes de un timestamp como mapa. Claves: anio, mes, dia, hora, minuto, segundo, dia_semana, mes_nombre.</td></tr>
+    <tr><td><code>es_fin_de_semana(ts: Entero)</code></td><td>Verdadero si `ts` cae sábado o domingo.</td></tr>
+    <tr><td><code>iso(ts: Entero)</code></td><td>Texto ISO-8601: "2024-05-01T13:04:05".</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

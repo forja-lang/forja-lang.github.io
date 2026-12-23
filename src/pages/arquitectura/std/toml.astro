@@ -11,8 +11,14 @@ import Layout from '../../../layouts/Layout.astro';
   <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>parsear(texto: Texto)</code></td><td>Parsea texto TOML a un mapa Forja</td></tr>
+    <tr><td><code>parsear(texto: Texto)</code></td><td>Nota: los nativos devuelven el valor crudo (mapa / texto), no un Resultado. Envolver en `Ok` mantiene el contrato que declara la firma.</td></tr>
     <tr><td><code>generar(mapa: Mapa&lt;Texto&gt;)</code></td><td>Genera texto TOML desde un valor</td></tr>
+    <tr><td><code>obtener_valor(mapa, clave: Texto, por_defecto)</code></td><td>Valor de la clave, o `por_defecto` si no está.</td></tr>
+    <tr><td><code>tiene(mapa, clave: Texto)</code></td><td>tiene</td></tr>
+    <tr><td><code>fijar(mapa, clave: Texto, valor)</code></td><td>Nuevo mapa con la clave fijada.</td></tr>
+    <tr><td><code>quitar(mapa, clave: Texto)</code></td><td>Nuevo mapa sin la clave.</td></tr>
+    <tr><td><code>leer_toml(ruta: Texto)</code></td><td>Lee toml</td></tr>
+    <tr><td><code>escribir_toml(ruta: Texto, mapa)</code></td><td>Escribe toml</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

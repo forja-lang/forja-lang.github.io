@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo plantillas (stdlib) — Forja">
+  <h1>Módulo <code>plantillas</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/plantillas.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Plantillas de texto con escape HTML automático (SSR seguro).</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>escapar_html(texto: Texto)</code></td><td>Escapa los cinco caracteres que rompen HTML (`&amp;` primero, si no se escapa dos veces lo ya escapado).</td></tr>
+    <tr><td><code>interpolar(plantilla: Texto, datos)</code></td><td>interpolar</td></tr>
+    <tr><td><code>interpolar_filas(plantilla: Texto, filas)</code></td><td>Interpola varias filas con la misma plantilla y une el resultado.</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/plantillas.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

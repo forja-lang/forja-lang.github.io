@@ -65,11 +65,11 @@ flowchart TB
     <li><strong>Bytecode</strong> → VM <em>ForjaFast</em> o JIT tiered.</li>
     <li><strong>AOT</strong> → ejecutable autónomo con bytecode incrustado (<a href="/arquitectura/aot/">driver + selfrun</a>).</li>
     <li><strong>Ensamblador</strong> x86-64/ARM64 (<a href="/arquitectura/asm/">compiler_asm</a>) y <strong>LLVM IR</strong> (<a href="/arquitectura/llvm/">backend_llvm</a>).</li>
-    <li><strong>Rust</strong> (<a href="/arquitectura/transpiler/">transpiler</a>), <strong>WASM</strong> y <strong>Android</strong>.</li>
+    <li><strong>Rust</strong> (<a href="/arquitectura/transpiler/">transpiler</a>), <strong>AOT con UI inmediata</strong> (<code>std/ui</code>) y <strong>WASM</strong>.</li>
   </ul>
 
   <h2>Crates del compilador</h2>
-  <p>Todos son miembros del workspace y se compilan en orden de dependencia. <code>forja-syntax</code> es submódulo (lo consume <code>forja-gui-rt</code>); el resto vive en el árbol.</p>
+  <p>Todos son miembros del workspace y se compilan en orden de dependencia. <code>forja-syntax</code> es submódulo; el resto vive en el árbol.</p>
   <table>
     <tr><th>Crate</th><th>Rol</th></tr>
     <tr><td><code>forja-span</code> / <code>forja-errors</code></td><td>Spans, source map y diagnósticos en español.</td></tr>

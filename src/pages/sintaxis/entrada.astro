@@ -31,7 +31,7 @@ import Layout from '../../layouts/Layout.astro';
 <span class="co">// edad_texto es Texto, no Entero</span></code></pre>
   </div>
 
-  <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>Nota:</strong> <code>leer()</code> siempre devuelve <code>Texto</code>. Si necesitás un número, usá la conversión automática de la VM o parseá manualmente.</div>
+  <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>Nota:</strong> <code>leer()</code> siempre devuelve <code>Texto</code>. Si necesitás un número, convertilo con <code>a_entero(leer())</code> o <code>a_decimal(leer())</code>.</div>
 
   <h2>Equivalencia con Rust</h2>
 

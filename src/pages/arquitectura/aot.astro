@@ -18,9 +18,10 @@ import Layout from '../../layouts/Layout.astro';
 
   <h2>Casos</h2>
   <ul>
-    <li><code>forja compilar programa.fa app.exe</code> — ejecutable de consola.</li>
-    <li>Si el programa hace <code>importar gui</code>, el stub enlaza el runtime gráfico y arranca con ventana.</li>
+    <li><code>forja compilar programa.fa app.exe</code> — ejecutable de consola con bytecode embebido.</li>
+    <li><code>forja aot app.fa app.exe</code> — binario nativo LLVM estricto (si no baja a nativo falla con código ≠ 0 y no genera ejecutable; para bytecode está <code>forja compilar</code>); si la app usa <code>std/ui</code>, incluye la ventana nativa (Win32/X11/Cocoa, rasterizador software, sin GPU) y pesa ~150–260 KB.</li>
     <li>El sandbox de red y los límites de archivo viajan en la configuración incrustada.</li>
+    <li>Opciones de AOT: <code>memoizacion</code> (caché exacta de funciones puras; con <code>perfil: usar</code> también las calientes del <code>.forjaprof</code>) y <code>memoria: sin_gc | arena</code> (<code>arena</code> hace GC completo al final de cada solicitud HTTP).</li>
   </ul>
 
   <p>La política de caché e invalidación vive en <a href="/arquitectura/driver/">forja-driver</a>.</p>

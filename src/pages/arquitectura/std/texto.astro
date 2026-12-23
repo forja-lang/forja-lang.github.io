@@ -15,6 +15,26 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>contar_ocurrencias(texto, patron)</code></td><td>Cuenta cuántas veces aparece un patrón</td></tr>
     <tr><td><code>esta_vacio(s)</code></td><td>Verifica si la cadena está vacía</td></tr>
     <tr><td><code>repetir_texto(s, veces)</code></td><td>Repite la cadena N veces</td></tr>
+    <tr><td><code>esta_en_blanco(s)</code></td><td>Verdadero si el texto está vacío o sólo tiene blancos.</td></tr>
+    <tr><td><code>recortar_izquierda(s)</code></td><td>Recorta izquierda</td></tr>
+    <tr><td><code>recortar_derecha(s)</code></td><td>Recorta derecha</td></tr>
+    <tr><td><code>normalizar_espacios(s)</code></td><td>Quita blancos de los extremos y colapsa los internos a un espacio.</td></tr>
+    <tr><td><code>dividir_lineas(s)</code></td><td>Divide por saltos de línea, tolerando \r\n.</td></tr>
+    <tr><td><code>palabras(s)</code></td><td>Palabras separadas por cualquier blanco (sin elementos vacíos).</td></tr>
+    <tr><td><code>contar_palabras(s)</code></td><td>Cuenta palabras</td></tr>
+    <tr><td><code>a_titulo(s)</code></td><td>Capitaliza cada palabra y pasa el resto a minúsculas.</td></tr>
+    <tr><td><code>rellenar_izquierda(s, ancho, relleno)</code></td><td>rellenar izquierda</td></tr>
+    <tr><td><code>rellenar_derecha(s, ancho, relleno)</code></td><td>rellenar derecha</td></tr>
+    <tr><td><code>centrar(s, ancho)</code></td><td>centrar</td></tr>
+    <tr><td><code>es_solo_digitos(s)</code></td><td>Verifica si es solo digitos</td></tr>
+    <tr><td><code>es_numero(s)</code></td><td>Verdadero para enteros y decimales con signo opcional: "-12", "3.5", ".5" no.</td></tr>
+    <tr><td><code>quitar_prefijo(s, prefijo)</code></td><td>quitar prefijo</td></tr>
+    <tr><td><code>quitar_sufijo(s, sufijo)</code></td><td>quitar sufijo</td></tr>
+    <tr><td><code>abreviar(s, maximo, sufijo)</code></td><td>Recorta a `maximo` caracteres agregando el sufijo si hizo falta.</td></tr>
+    <tr><td><code>enmascarar(s, visibles)</code></td><td>Deja visibles los últimos `visibles` caracteres (para tokens, claves).</td></tr>
+    <tr><td><code>envolver(s, ancho)</code></td><td>Parte el texto en líneas de hasta `ancho` caracteres sin cortar palabras.</td></tr>
+    <tr><td><code>bytes_de_caracter(codigo: Entero)</code></td><td>Bytes UTF-8 que ocupa un carácter según su código Unicode.</td></tr>
+    <tr><td><code>longitud_utf8(texto: Texto)</code></td><td>Longitud de `texto` en BYTES UTF-8.  `longitud` cuenta caracteres (lo que ve el usuario); los protocolos de red cuentan bytes (`Content-Length` de HTTP, `$&lt;largo&gt;` de RESP). Usar `longitud` para eso descuadra el framing en cuanto aparece un acento.</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

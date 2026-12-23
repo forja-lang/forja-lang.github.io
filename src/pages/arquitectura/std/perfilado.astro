@@ -14,6 +14,7 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>iniciar(etiqueta: Texto)</code></td><td>Inicia el perfilador</td></tr>
     <tr><td><code>detener(etiqueta: Texto)</code></td><td>Detiene el perfilador</td></tr>
     <tr><td><code>reportes()</code></td><td>Devuelve los reportes del perfilador</td></tr>
+    <tr><td><code>medir(etiqueta: Texto, iteraciones: Entero, bloque)</code></td><td>Mide un bloque repitiéndolo `iteraciones` veces y arma el reporte. Ejemplo: perfilado.medir("suma", 1000, func() &#123; suma(1, 2) &#125;)</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

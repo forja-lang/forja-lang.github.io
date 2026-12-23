@@ -11,13 +11,13 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> Plantilla de función</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">sumar</span>(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -&gt; <span class="ty">Entero</span> &lbrace;
+    <pre><code><span class="kw">funcion</span> <span class="fn">sumar</span>(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -&gt; <span class="ty">Entero</span> &#123;
     <span class="kw">retornar</span> a + b
-&rbrace;
+&#125;
 
-<span class="kw">funcion</span> <span class="fn">saludar</span>(nombre) &lbrace;
+<span class="kw">funcion</span> <span class="fn">saludar</span>(nombre) &#123;
     <span class="fn">escribir</span>(<span class="st">&quot;Hola, &quot;</span> + nombre)
-&rbrace;
+&#125;
 
 <span class="fn">saludar</span>(<span class="st">&quot;Ana&quot;</span>)
 <span class="fn">escribir</span>(<span class="fn">sumar</span>(<span class="nu">2</span>, <span class="nu">3</span>))</code></pre>
@@ -29,9 +29,9 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Función con retorno</span></div>
-    <pre><code><span class="kw">funcion</span> suma(a, b) &lbrace;
+    <pre><code><span class="kw">funcion</span> suma(a, b) &#123;
     <span class="kw">retornar</span> a + b
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> resultado = suma(3, 4)
 <span class="fn">escribir</span>(resultado)  <span class="co">// → 7</span></code></pre>
@@ -43,9 +43,9 @@ import Layout from '../../layouts/Layout.astro';
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg> Procedimiento</span></div>
-    <pre><code><span class="kw">funcion</span> saludo(nombre) &lbrace;
+    <pre><code><span class="kw">funcion</span> saludo(nombre) &#123;
     <span class="fn">escribir</span>(<span class="st">"Hola, "</span> + nombre + <span class="st">"!"</span>)
-&rbrace;
+&#125;
 
 saludo(<span class="st">"Mundo"</span>)   <span class="co">// → Hola, Mundo!</span>
 saludo(<span class="st">"Forja"</span>)   <span class="co">// → Hola, Forja!</span></code></pre>
@@ -57,9 +57,9 @@ saludo(<span class="st">"Forja"</span>)   <span class="co">// → Hola, Forja!</
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> Tipado explícito</span></div>
-    <pre><code><span class="kw">funcion</span> suma(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -> <span class="ty">Entero</span> &lbrace;
+    <pre><code><span class="kw">funcion</span> suma(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -> <span class="ty">Entero</span> &#123;
     <span class="kw">retornar</span> a + b
-&rbrace;</code></pre>
+&#125;</code></pre>
   </div>
 
   <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> El tipo de retorno se indica con <code>-> Tipo</code> (igual que en Rust). Si no se especifica, se infiere.</div>
@@ -88,9 +88,9 @@ saludo(<span class="st">"Forja"</span>)   <span class="co">// → Hola, Forja!</
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Genéricos</span></div>
-    <pre><code><span class="kw">funcion</span> imprimir&lt;T&gt;(valor: T) &lbrace;
+    <pre><code><span class="kw">funcion</span> imprimir&lt;T&gt;(valor: T) &#123;
     <span class="fn">escribir</span>(valor)
-&rbrace;
+&#125;
 
 <span class="fn">imprimir</span>(<span class="st">&quot;texto&quot;</span>)
 <span class="fn">imprimir</span>(<span class="nu">42</span>)</code></pre>
@@ -102,9 +102,9 @@ saludo(<span class="st">"Forja"</span>)   <span class="co">// → Hola, Forja!</
 
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg> Préstamo (borrowing)</span></div>
-    <pre><code><span class="kw">funcion</span> mostrar(<span class="kw">prestado</span> valor) &lbrace;
+    <pre><code><span class="kw">funcion</span> mostrar(<span class="kw">prestado</span> valor) &#123;
     <span class="fn">escribir</span>(<span class="st">"El valor es: "</span> + valor)
-&rbrace;
+&#125;
 
 <span class="kw">variable</span> dato = 42
 mostrar(dato)  <span class="co">// prestado, no se mueve</span>
@@ -115,7 +115,7 @@ mostrar(dato)  <span class="co">// prestado, no se mueve</span>
 
   <table>
     <tr><th>Forja</th><th>Rust</th></tr>
-    <tr><td><code>funcion f(a, b) &lbrace; ... &rbrace;</code></td><td><code>fn f(a: String, b: String) &lbrace; ... &rbrace;</code></td></tr>
+    <tr><td><code>funcion f(a, b) &#123; ... &#125;</code></td><td><code>fn f(a: String, b: String) &#123; ... &#125;</code></td></tr>
     <tr><td><code>funcion f(a) -> Entero</code></td><td><code>fn f(a: String) -> i64</code></td></tr>
     <tr><td><code>funcion f(prestado a)</code></td><td><code>fn f(a: &str)</code></td></tr>
     <tr><td><code>retornar expr</code></td><td><code>return expr;</code></td></tr>

@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 16 · Resultado y Opción — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={16} />
   <h1>Día 16 · Resultado y Opción</h1>
   <p class="lead">Forja trae dos tipos integrados para manejar ausencia y errores sin excepciones: <code>Opcion&lt;T&gt;</code> y <code>Resultado&lt;T, E&gt;</code>.</p>
 
@@ -11,11 +13,16 @@ import Layout from '../../layouts/Layout.astro';
   <p><code>Opcion&lt;T&gt;</code> puede ser <code>Alguno(valor)</code> o <code>Ninguno</code>.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>opcion.fa</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">mitad</span>(n) -&gt; <span class="ty">Opcion</span>&lt;<span class="ty">Entero</span>&gt; &#123;
+    <pre><code><span class="kw">funcion</span> <span class="fn">mitad</span>(n: <span class="ty">Entero</span>) -> <span class="ty">Opcion</span>&lt;<span class="ty">Entero</span>&gt; &#123;
     <span class="kw">si</span> (n % 2 == 0) &#123;
         <span class="kw">retornar</span> Alguno(n / 2)
     &#125;
     <span class="kw">retornar</span> Ninguno
+&#125;
+
+<span class="kw">coincidir</span> (<span class="fn">mitad</span>(8)) &#123;
+    <span class="kw">caso</span> Alguno(v) -> &#123; <span class="fn">escribir</span>(<span class="st">"Mitad: $&#123;v&#125;"</span>) &#125;
+    <span class="kw">caso</span> Ninguno -> &#123; <span class="fn">escribir</span>(<span class="st">"No es par"</span>) &#125;
 &#125;</code></pre>
   </div>
 
@@ -23,7 +30,7 @@ import Layout from '../../layouts/Layout.astro';
   <p><code>Resultado&lt;T, E&gt;</code> puede ser <code>Ok(valor)</code> o <code>Error(motivo)</code>.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>resultado.fa</span></div>
-    <pre><code><span class="kw">funcion</span> <span class="fn">dividir</span>(a, b) -&gt; <span class="ty">Resultado</span>&lt;<span class="ty">Decimal</span>, <span class="ty">Texto</span>&gt; &#123;
+    <pre><code><span class="kw">funcion</span> <span class="fn">dividir</span>(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -> <span class="ty">Resultado</span>&lt;<span class="ty">Entero</span>, <span class="ty">Texto</span>&gt; &#123;
     <span class="kw">si</span> (b == 0) &#123;
         <span class="kw">retornar</span> Error(<span class="st">"división por cero"</span>)
     &#125;
@@ -34,10 +41,15 @@ import Layout from '../../layouts/Layout.astro';
   <h2>Procesarlos con coincidir</h2>
   <div class="code-block-wrapper">
     <div class="code-header"><span>procesar.fa</span></div>
-    <pre><code><span class="kw">variable</span> r = <span class="fn">dividir</span>(10, 2)
+    <pre><code><span class="kw">funcion</span> <span class="fn">dividir</span>(a: <span class="ty">Entero</span>, b: <span class="ty">Entero</span>) -> <span class="ty">Resultado</span>&lt;<span class="ty">Entero</span>, <span class="ty">Texto</span>&gt; &#123;
+    <span class="kw">si</span> (b == 0) &#123; <span class="kw">retornar</span> Error(<span class="st">"división por cero"</span>) &#125;
+    <span class="kw">retornar</span> Ok(a / b)
+&#125;
+
+<span class="kw">variable</span> r = <span class="fn">dividir</span>(10, 2)
 <span class="kw">coincidir</span> (r) &#123;
-    <span class="kw">caso</span> Ok(v) -&gt; &#123; <span class="fn">escribir</span>(<span class="st">"Resultado: $&#123;v&#125;"</span>) &#125;
-    <span class="kw">caso</span> Error(e) -&gt; &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e&#125;"</span>) &#125;
+    <span class="kw">caso</span> Ok(v) -> &#123; <span class="fn">escribir</span>(<span class="st">"Resultado: $&#123;v&#125;"</span>) &#125;
+    <span class="kw">caso</span> Error(e) -> &#123; <span class="fn">escribir</span>(<span class="st">"Error: $&#123;e&#125;"</span>) &#125;
 &#125;</code></pre>
   </div>
 
@@ -50,5 +62,5 @@ import Layout from '../../layouts/Layout.astro';
     <br /><a href="/curso/solucionario/#dia-16">Ver solución →</a>
   </div>
 
-  <p class="nav-siguiente"><a href="/curso/17-modulos/">Día 17 · Módulos e imports →</a></p>
+  <CursoPie dia={16} />
 </Layout>

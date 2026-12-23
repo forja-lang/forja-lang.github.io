@@ -14,6 +14,10 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>nuevo(duracion_ms: Entero)</code></td><td>Crea un temporizador</td></tr>
     <tr><td><code>dormir(ms: Entero)</code></td><td>Duerme la ejecución durante N milisegundos</td></tr>
     <tr><td><code>medir(inicio: Entero)</code></td><td>Mide el tiempo transcurrido</td></tr>
+    <tr><td><code>ahora_ms()</code></td><td>Reloj monótono en milisegundos (época Unix).</td></tr>
+    <tr><td><code>pausar(ms: Entero)</code></td><td>Igual que `dormir`, con nombre de pausa.</td></tr>
+    <tr><td><code>medir_bloque(bloque)</code></td><td>Ejecuta el bloque y devuelve cuántos milisegundos tardó.</td></tr>
+    <tr><td><code>dentro_de(ms: Entero, bloque)</code></td><td>Ejecuta el bloque con timeout: verdadero si terminó a tiempo. Nota: Forja no puede interrumpir una llamada en curso; el timeout se comprueba al volver, así que sólo evita seguir si el bloque se colgó.</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

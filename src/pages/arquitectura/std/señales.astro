@@ -11,10 +11,12 @@ import Layout from '../../../layouts/Layout.astro';
   <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>manejar_sigint(handler: Texto)</code></td><td>Registra un manejador para SIGINT (Ctrl+C)</td></tr>
-    <tr><td><code>manejar_sigterm(handler: Texto)</code></td><td>Registra un manejador para SIGTERM</td></tr>
+    <tr><td><code>instalar_apagado()</code></td><td>Instala SIGINT/SIGTERM/Ctrl+C reales que marcan apagado ordenado.</td></tr>
+    <tr><td><code>apagado_solicitado()</code></td><td>apagado solicitado</td></tr>
+    <tr><td><code>manejar_sigint(_handler: Texto)</code></td><td>Compatibilidad: instala el apagado ordenado real (el nombre del handler no se invoca; el proceso consulta `apagado_solicitado()` / sale del servidor).</td></tr>
+    <tr><td><code>manejar_sigterm(_handler: Texto)</code></td><td>Registra un manejador para SIGTERM</td></tr>
     <tr><td><code>ignorar(senal: Texto)</code></td><td>Ignora una señal</td></tr>
-    <tr><td><code>enviar(pid: Entero, senal: Texto)</code></td><td>Envía datos por la conexión TLS</td></tr>
+    <tr><td><code>enviar(pid: Entero, senal: Texto)</code></td><td>Envía </td></tr>
   </table>
 
   <h2>Casos de uso</h2>

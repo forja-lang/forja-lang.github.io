@@ -1,0 +1,24 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout title="Módulo xhb (stdlib) — Forja">
+  <h1>Módulo <code>xhb</code></h1>
+  <p><strong>Archivo:</strong> <code>library/std/xhb.fa</code></p>
+
+  <h2>¿Por qué existe?</h2>
+  <p>Parseo y serialización de archivos HomeBank XHB (finanzas personales XML).</p>
+
+  <h2>Funciones principales</h2>
+  <table>
+    <tr><th>Función</th><th>Descripción</th></tr>
+    <tr><td><code>parsear(xml)</code></td><td>Parsea un texto XML formato HomeBank XHB y retorna una estructura de datos.</td></tr>
+    <tr><td><code>serializar(datos)</code></td><td>Serializa una estructura de datos XHB a texto XML HomeBank con fidelidad byte a byte.</td></tr>
+    <tr><td><code>serializar_json(datos)</code></td><td>Convierte una estructura de datos XHB a texto JSON.</td></tr>
+    <tr><td><code>leer_xhb(ruta)</code></td><td>Lee un archivo .xhb y lo parsea a un objeto XHB.</td></tr>
+    <tr><td><code>leer_xhb_como_json(ruta)</code></td><td>Lee un archivo .xhb, lo parsea y lo convierte a JSON.</td></tr>
+    <tr><td><code>guardar_xhb(ruta, datos)</code></td><td>Serializa y guarda un objeto XHB en un archivo .xhb.</td></tr>
+    <tr><td><code>guardar_xhb_como_json(ruta, datos)</code></td><td>Serializa y guarda un objeto XHB en un archivo .json.</td></tr>
+  </table>
+
+  <div class="info"><strong><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg> Documentación:</strong> Consultá el archivo fuente <code>library/std/xhb.fa</code> para ver la implementación completa y todos los detalles.</div>
+</Layout>

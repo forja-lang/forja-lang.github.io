@@ -29,7 +29,7 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>factorial(n)</code></td><td>Calcula el factorial de n (n!)</td></tr>
     <tr><td><code>es_par(n)</code></td><td>Retorna verdadero si n es par</td></tr>
     <tr><td><code>es_impar(n)</code></td><td>Retorna verdadero si n es impar</td></tr>
-    <tr><td><code>redondear(x)</code></td><td>Redondea un número al entero más cercano</td></tr>
+    <tr><td><code>redondear(x)</code></td><td>Redondea al entero más cercano (mitades hacia afuera de cero).</td></tr>
     <tr><td><code>suma_array(arr)</code></td><td>Suma todos los elementos de un array</td></tr>
     <tr><td><code>promedio(arr)</code></td><td>Calcula el promedio de los elementos de un array</td></tr>
     <tr><td><code>mcd(a, b)</code></td><td>Máximo Común Divisor (algoritmo de Euclides)</td></tr>
@@ -40,6 +40,23 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>redondear_exacto(e: Exacto, decimales: Entero)</code></td><td>Redondea un Exacto a la cantidad de decimales especificada Ejemplo: redondear_exacto(123.4567, 2) -&gt; 123.45</td></tr>
     <tr><td><code>exacto_absoluto(e: Exacto)</code></td><td>Valor absoluto de un Exacto</td></tr>
     <tr><td><code>exacto_potencia(base: Exacto, exp: Exacto)</code></td><td>Potencia de Exacto (exponente entero, exponenciación binaria) Calcula base^exp usando el algoritmo de exponenciación binaria rápida Ejemplo: exacto_potencia(2.0, 3.0) -&gt; 8.0</td></tr>
+    <tr><td><code>signo(x)</code></td><td>Signo: -1, 0 o 1.</td></tr>
+    <tr><td><code>producto_array(arr)</code></td><td>Producto de todos los elementos (1 si el arreglo está vacío).</td></tr>
+    <tr><td><code>maximo_array(arr)</code></td><td>Mayor elemento (0 si el arreglo está vacío).</td></tr>
+    <tr><td><code>minimo_array(arr)</code></td><td>Menor elemento (0 si el arreglo está vacío).</td></tr>
+    <tr><td><code>mediana(arr)</code></td><td>Mediana (promedio de los centrales si la cantidad es par).</td></tr>
+    <tr><td><code>moda(arr)</code></td><td>Valor más repetido (el primero en lograrlo si hay empate).</td></tr>
+    <tr><td><code>varianza(arr)</code></td><td>Varianza poblacional.</td></tr>
+    <tr><td><code>desviacion_estandar(arr)</code></td><td>desviacion estandar</td></tr>
+    <tr><td><code>es_primo(n)</code></td><td>Verifica si es primo</td></tr>
+    <tr><td><code>primos_hasta(n)</code></td><td>Arreglo con todos los primos en [2, n].</td></tr>
+    <tr><td><code>fibonacci(n)</code></td><td>fibonacci</td></tr>
+    <tr><td><code>potencia_modular(base, exp, modulo)</code></td><td>base^exp mod modulo (exponenciación binaria).</td></tr>
+    <tr><td><code>suma_digitos(n)</code></td><td>suma digitos</td></tr>
+    <tr><td><code>combinaciones(n, k)</code></td><td>Coeficiente binomial C(n, k).</td></tr>
+    <tr><td><code>raiz_cuadrada(x)</code></td><td>Raíz cuadrada por Newton-Raphson (0 para negativos).</td></tr>
+    <tr><td><code>redondear_a(x, decimales)</code></td><td>Redondea a `decimales` posiciones.</td></tr>
+    <tr><td><code>porcentaje(parte, total)</code></td><td>Porcentaje de `parte` sobre `total` (0 si total es 0).</td></tr>
   </table>
 
   <h2>Casos de uso</h2>

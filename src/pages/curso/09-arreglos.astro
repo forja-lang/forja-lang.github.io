@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CursoBarra from '../../components/CursoBarra.astro';
+import CursoPie from '../../components/CursoPie.astro';
 ---
 
 <Layout title="Día 9 · Arreglos — Curso Forja">
-  <p class="breadcrumb"><a href="/curso/">← Curso: Forja en 30 días</a></p>
+  <CursoBarra dia={9} />
   <h1>Día 9 · Arreglos</h1>
 
   <p>Un arreglo guarda varios valores en orden. Se crea con corchetes <code>[ ]</code>.</p>
@@ -39,10 +41,13 @@ nums[1] = 99
 
   <h2>Operaciones comunes</h2>
   <div class="code-block-wrapper">
-    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> agregar / contiene</span></div>
-    <pre><code><span class="kw">variable</span> a = [1, 2]
-<span class="fn">agregar</span>(a, 3)              <span class="co">// [1, 2, 3]</span>
-<span class="fn">escribir</span>(<span class="fn">contiene</span>(a, 2))   <span class="co">// verdadero</span></code></pre>
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> empujar / contiene_valor</span></div>
+    <pre><code><span class="kw">importar</span> <span class="st">"std/colecciones"</span>
+
+<span class="kw">variable</span> a = [1, 2]
+a.<span class="fn">empujar</span>(3)                                <span class="co">// [1, 2, 3]</span>
+<span class="fn">escribir</span>(a[2])
+<span class="fn">escribir</span>(colecciones.<span class="fn">contiene_valor</span>(a, 2))   <span class="co">// verdadero</span></code></pre>
   </div>
 
   <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> Acceder a un índice fuera de rango produce un error en tiempo de ejecución. Verificá siempre con <code>longitud()</code>.</div>
@@ -52,10 +57,5 @@ nums[1] = 99
 
   <p>Comparalo con el <a href="/curso/solucionario/#dia-9">solucionario</a>.</p>
 
-  <p class="nav-siguiente"><a href="/curso/10-mapas/">Día 10 · Mapas →</a></p>
-
-  <style>
-    .breadcrumb { font-size: 0.85rem; color: var(--text-dim); }
-    .nav-siguiente { margin-top: 2rem; font-weight: 600; }
-  </style>
+  <CursoPie dia={9} />
 </Layout>

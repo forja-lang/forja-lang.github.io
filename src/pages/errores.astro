@@ -1,98 +1,65 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
+
 <Layout title="Sistema de errores — Forja">
-  <h1>Sistema de Errores e Internos de Diagnóstico</h1>
+  <h1>Sistema de errores y diagnóstico</h1>
 
   <p><strong>Crates:</strong> <code>compiler/forja-errors</code> (diagnósticos), <code>compiler/forja-span</code> (posiciones) y <code>compiler/forja-session</code> (configuración).</p>
 
-  <p>Forja implementa un motor de diagnóstico educativo diseñado para asistir activamente al estudiante o desarrollador. En lugar de limitarse a abortar la compilación con mensajes crípticos, localiza con precisión el origen y ofrece soluciones directas en español.</p>
+  <p>Forja implementa un motor de diagnóstico pensado para enseñar: cada error trae categoría en español, línea/columna (con <code>Span</code> opcional), un código estable (<code>E0308</code>, etc.) y una sugerencia concreta.</p>
 
   <div class="info">
-    <svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> <strong>Filosofía Educativa:</strong> Los errores son clasificados bajo nombres tradicionales o educativos (como "Ortografía" para errores léxicos, o "Gramática" para errores sintácticos) para suavizar la curva de aprendizaje de compiladores.
+    <svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> <strong>Filosofía educativa:</strong> los errores se agrupan bajo nombres cercanos al lenguaje natural («Ortografía» para el lexer, «Gramática» para el parser, «Pertenencia» para préstamos) para suavizar la curva de aprendizaje.
   </div>
 
   <h2>Módulo <code>color</code></h2>
-  <p>Proporciona formateo de salida ANSI para la terminal, facilitando la legibilidad de los reportes coloreados.</p>
-  <ul>
-    <li><code>rojo</code>, <code>verde</code>, <code>amarillo</code>, <code>azul</code>, <code>magenta</code>, <code>cyan</code>, <code>gris</code>, <code>negrita</code>: Funciones auxiliares que envuelven un string con los códigos ANSI de escape correspondientes y añaden el reset al final.
-      <ul>
-        <li><strong>¿Por qué?:</strong> Para no repetir secuencias de escape ANSI por todo el compilador y garantizar que la terminal se limpie automáticamente.</li>
-        <li><strong>¿Cómo?:</strong> Concatena el string de entrada entre la constante del color y la constante de reseteo (<code>RESET = "\x1b[0m"</code>).</li>
-        <li><strong>¿Para qué?:</strong> Colorear secciones clave del error en la salida CLI estándar.</li>
-      </ul>
-    </li>
-  </ul>
+  <p>Formateo ANSI para la terminal (<code>rojo</code>, <code>verde</code>, <code>amarillo</code>, <code>azul</code>, <code>magenta</code>, <code>cyan</code>, <code>gris</code>, <code>negrita</code>, fondos, <code>etiqueta</code>). También hay helpers de nivel: <code>establecer_nivel</code>, <code>establecer_json_mode</code> y <code>establecer_color_mode</code>.</p>
 
   <h2>Enumeración <code>ErrorTipo</code></h2>
-  <p>Representa las categorías fundamentales de errores en el ciclo de vida del compilador:</p>
   <table>
-    <tr><th>Variante</th><th>Categoría Educativa</th><th>Fase de Origen</th><th>Propósito</th></tr>
+    <tr><th>Variante</th><th>Categoría educativa</th><th>Fase de origen</th><th>Propósito</th></tr>
     <tr><td><code>ErrorLexico</code></td><td>Ortografía</td><td>Lexer</td><td>Caracteres extraños, cadenas o comentarios sin cerrar.</td></tr>
-    <tr><td><code>ErrorSintactico</code></td><td>Gramática</td><td>Parser</td><td>Incumplimiento de la gramática formal del lenguaje.</td></tr>
-    <tr><td><code>ErrorDePropiedad</code></td><td>Pertenencia</td><td>Borrow Checker</td><td>Violación de reglas de ciclo de vida u ownership.</td></tr>
-    <tr><td><code>ErrorDeTipo</code></td><td>Tipos de datos</td><td>Type Checker</td><td>Incompatibilidad semántica de tipos en asignaciones o llamadas.</td></tr>
-    <tr><td><code>ErrorSemantico</code></td><td>Significado</td><td>Semántica</td><td>Variables no declaradas, ámbitos rotos o variables duplicadas.</td></tr>
-    <tr><td><code>ErrorInterno</code></td><td>Interno</td><td>Cualquiera</td><td>Fallas no recuperables de la VM, IO o bugs del compilador.</td></tr>
+    <tr><td><code>ErrorSintactico</code></td><td>Gramática</td><td>Parser</td><td>Incumplimiento de la gramática del lenguaje.</td></tr>
+    <tr><td><code>ErrorDePropiedad</code></td><td>Pertenencia</td><td>Borrow Checker</td><td>Violación de reglas de préstamos, mutabilidad o ámbitos.</td></tr>
+    <tr><td><code>ErrorDeTipo</code></td><td>Tipos de datos</td><td>Type Checker</td><td>Incompatibilidad de tipos en asignaciones, llamadas o contratos.</td></tr>
+    <tr><td><code>ErrorSemantico</code></td><td>Significado</td><td>Semántica</td><td>Variables no declaradas, ámbitos rotos, funciones inexistentes.</td></tr>
+    <tr><td><code>ErrorInterno</code></td><td>Interno</td><td>Cualquiera</td><td>Fallas no recuperables del compilador, la VM o la E/S.</td></tr>
   </table>
 
-  <h2>Estructura principal <code>ErrorForja</code></h2>
+  <h2>Estructura de <code>ErrorForja</code></h2>
   <div class="code-block-wrapper">
-    <div class="code-header"><span>Definición de ErrorForja</span></div>
-    <pre><code><span class="kw">pub struct</span> ErrorForja &lbrace;
+    <div class="code-header"><span>compiler/forja-errors/src/lib.rs</span></div>
+    <pre><code><span class="kw">pub struct</span> ErrorForja &#123;
     <span class="kw">pub</span> tipo: ErrorTipo,
     <span class="kw">pub</span> linea: usize,
     <span class="kw">pub</span> columna: usize,
-    <span class="kw">pub</span> mensaje: String,
-    <span class="kw">pub</span> sugerencia: String,
-&rbrace;</code></pre>
+    <span class="kw">pub</span> span_bytes: <span class="ty">Option</span>&lt;forja_span::Span&gt;,
+    <span class="kw">pub</span> mensaje: <span class="ty">Box</span>&lt;str&gt;,
+    <span class="kw">pub</span> sugerencia: <span class="ty">Box</span>&lt;str&gt;,
+    <span class="kw">pub</span> codigo: <span class="ty">Box</span>&lt;str&gt;,
+    <span class="kw">pub</span> span: <span class="ty">Option</span>&lt;Span&gt;,
+&#125;</code></pre>
   </div>
 
-  <h2>Desglose de Funciones de <code>ErrorForja</code></h2>
-
-  <h3><code>pub fn new(tipo: ErrorTipo, linea: usize, columna: usize, mensaje: &str, sugerencia: &str) -> Self</code></h3>
+  <h2>Constructores y métodos</h2>
   <ul>
-    <li><strong>¿Por qué?:</strong> Constructor simplificado para instanciar estructuras de error uniformes en cualquier parte del pipeline.</li>
-    <li><strong>¿Cómo?:</strong> Convierte las referencias de string en <code>String</code> con asignación en heap y devuelve el objeto <code>ErrorForja</code>.</li>
-    <li><strong>¿Para qué?:</strong> Usado por el Lexer, Parser y Type Checker para instanciar y lanzar errores.</li>
+    <li><code>ErrorForja::nuevo(tipo, linea, columna, mensaje, sugerencia)</code> — construye un error con posición y sugerencia.</li>
+    <li><code>ErrorForja::con_codigo(tipo, linea, columna, span, mensaje, sugerencia)</code> — agrega un <code>Span</code> exacto para señalar el rango.</li>
+    <li><code>codigo_efectivo()</code> — devuelve el código explícito o lo deriva de <code>ErrorTipo</code>.</li>
+    <li><code>span_efectivo()</code> — devuelve el <code>Span</code> o un punto en la columna.</li>
+    <li><code>mostrar_con_contexto(fuente)</code> — reporte con líneas vecinas, cursor <code>^^^^</code>, código y ayuda.</li>
+    <li><code>mostrar_compacto()</code> — versión de una línea para logs.</li>
+    <li><code>to_json()</code> — salida JSON estable para editores y el <code>json: verdadero</code> de <code>forja.yaml</code>.</li>
   </ul>
 
-  <h3><code>pub fn mostrar_con_contexto(&self, source: &str) -> String</code></h3>
+  <h2>Funciones asociadas</h2>
   <ul>
-    <li><strong>¿Por qué?:</strong> Facilita la comprensión visual del error mostrando la línea exacta del código fuente que falló, junto con la línea anterior y posterior para dar contexto al usuario.</li>
-    <li><strong>¿Cómo?:</strong> 
-      <ol>
-        <li>Divide el código fuente en líneas usando <code>source.lines()</code>.</li>
-        <li>Identifica el índice correspondiente restando 1 a <code>self.linea</code>.</li>
-        <li>Si existe una línea anterior, la agrega con formato <code>[NroLínea] │ [Texto]</code>.</li>
-        <li>Agrega la línea del error apuntando con un cursor <code>↑ [Mensaje]</code> desplazado espacialmente según la columna.</li>
-        <li>Si existe una línea posterior, la concatena para completar el bloque visual.</li>
-        <li>Añade la sugerencia de corrección formateada al pie del error.</li>
-      </ol>
-    </li>
-    <li><strong>¿Para qué?:</strong> Generar el reporte contextualizado que se imprime en consola al fallar la compilación o transpilación en la terminal.</li>
+    <li><code>categoria_educativa(&amp;ErrorTipo) -&gt; &amp;'static str</code> — traduce la variante a «Ortografía», «Gramática», «Pertenencia», etc.</li>
+    <li><code>formatear_error_runtime(mensaje, backtrace)</code> — da formato a un error de ejecución (y a la pila si <code>pila: verdadero</code>).</li>
   </ul>
 
-  <h3><code>pub fn to_json(&self) -> String</code></h3>
-  <ul>
-    <li><strong>¿Por qué?:</strong> Permite integraciones sencillas con extensiones de editores (como VS Code) u otros servicios web sin añadir dependencias pesadas de serialización.</li>
-    <li><strong>¿Cómo?:</strong> Formatea manualmente un string crudo interpolando las propiedades del error. Llama internamente a <code>escape_json</code> para asegurar la validez sintáctica del JSON final.</li>
-    <li><strong>¿Para qué?:</strong> Formatear la salida de errores en JSON cuando <code>json: verdadero</code> está en <code>forja.yaml</code>.</li>
-  </ul>
-
-  <h3><code>fn escape_json(&self, s: &str) -> String</code></h3>
-  <ul>
-    <li><strong>¿Por qué?:</strong> Para prevenir inyecciones JSON accidentales o de sintaxis cuando el mensaje de error contiene caracteres de control o comillas dobles.</li>
-    <li><strong>¿Cómo?:</strong> Recorre cada carácter del string de entrada en un loop. Si encuentra caracteres especiales (<code>\</code>, <code>"</code>, salto de línea, retorno de carro, tabulación), los reemplaza por su secuencia de escape JSON correspondiente. Los caracteres de control no estándar se convierten a secuencias unicode hexadecimales.</li>
-    <li><strong>¿Para qué?:</strong> Garantizar la robustez sintáctica de la cadena producida por <code>to_json()</code>.</li>
-  </ul>
-
-  <h2>Funciones del Módulo Asociadas</h2>
-
-  <h3><code>pub fn categoria_educativa(tipo: &ErrorTipo) -> &'static str</code></h3>
-  <ul>
-    <li><strong>¿Por qué?:</strong> Traducir jerga técnica de compiladores a términos comunes de lectoescritura.</li>
-    <li><strong>¿Cómo?:</strong> Usa un match para mapear <code>ErrorLexico</code> a "Ortografía", <code>ErrorSintactico</code> a "Gramática", <code>ErrorDePropiedad</code> a "Pertenencia", etc.</li>
-    <li><strong>¿Para qué?:</strong> Encabezado del reporte impreso en terminal o consumido en los diagnósticos del IDE.</li>
-  </ul>
+  <div class="info">
+    <strong>Flujo en la CLI:</strong> <code>forja ejecutar</code>, <code>forja aot</code>, <code>forja contratos</code> y el LSP usan estos mismos diagnósticos; con <code>json: verdadero</code> se emiten en JSON.
+  </div>
 </Layout>

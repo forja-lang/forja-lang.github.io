@@ -40,14 +40,14 @@ import Layout from '../../layouts/Layout.astro';
 
 <span class="kw">variable</span> f = <span class="fn">Circulo</span>(<span class="nu">2.0</span>)
 
-<span class="kw">coincidir</span> (f) &lbrace;
-    <span class="kw">caso</span> <span class="fn">Circulo</span>(r) -&gt; &lbrace;
+<span class="kw">coincidir</span> (f) &#123;
+    <span class="kw">caso</span> <span class="fn">Circulo</span>(r) -&gt; &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Círculo de radio &quot;</span> + r)
-    &rbrace;
-    <span class="kw">caso</span> <span class="fn">Rect</span>(a, b) -&gt; &lbrace;
+    &#125;
+    <span class="kw">caso</span> <span class="fn">Rect</span>(a, b) -&gt; &#123;
         <span class="fn">escribir</span>(<span class="st">&quot;Rectángulo &quot;</span> + a + <span class="st">&quot; x &quot;</span> + b)
-    &rbrace;
-&rbrace;</code></pre>
+    &#125;
+&#125;</code></pre>
   </div>
 
   <h2>Uso con <code>coincidir</code></h2>
@@ -58,24 +58,24 @@ import Layout from '../../layouts/Layout.astro';
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg> Ejemplo completo</span></div>
     <pre><code><span class="kw">tipo</span> Resultado = Ok(Entero) | Error(Texto)
 
-<span class="kw">funcion</span> dividir(a, b) &lbrace;
-    <span class="kw">si</span> (b == 0) &lbrace;
+<span class="kw">funcion</span> dividir(a, b) &#123;
+    <span class="kw">si</span> (b == 0) &#123;
         <span class="kw">retornar</span> Error(<span class="st">"No se puede dividir por cero"</span>)
-    &rbrace; <span class="kw">sino</span> &lbrace;
+    &#125; <span class="kw">sino</span> &#123;
         <span class="kw">retornar</span> Ok(a / b)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 
 <span class="kw">variable</span> res = dividir(10, 2)
 
-<span class="kw">coincidir</span> (res) &lbrace;
-    <span class="kw">caso</span> Ok(valor) -> &lbrace;
+<span class="kw">coincidir</span> (res) &#123;
+    <span class="kw">caso</span> Ok(valor) -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Resultado: "</span> + valor)
-    &rbrace;
-    <span class="kw">caso</span> Error(msg) -> &lbrace;
+    &#125;
+    <span class="kw">caso</span> Error(msg) -> &#123;
         <span class="fn">escribir</span>(<span class="st">"Error: "</span> + msg)
-    &rbrace;
-&rbrace;
+    &#125;
+&#125;
 <span class="co">// → Resultado: 5</span></code></pre>
   </div>
 
@@ -94,11 +94,11 @@ import Layout from '../../layouts/Layout.astro';
 
   <table>
     <tr><th>Forja</th><th>Rust</th></tr>
-    <tr><td><code>tipo Opcion = Algo | Nada</code></td><td><code>enum Opcion &lbrace; Algo, Nada &rbrace;</code></td></tr>
-    <tr><td><code>tipo Resultado = Ok(Entero) | Error(Texto)</code></td><td><code>enum Resultado &lbrace; Ok(i64), Error(String) &rbrace;</code></td></tr>
+    <tr><td><code>tipo Opcion = Algo | Nada</code></td><td><code>enum Opcion &#123; Algo, Nada &#125;</code></td></tr>
+    <tr><td><code>tipo Resultado = Ok(Entero) | Error(Texto)</code></td><td><code>enum Resultado &#123; Ok(i64), Error(String) &#125;</code></td></tr>
     <tr><td><code>Algo(42)</code></td><td><code>Opcion::Algo(42)</code></td></tr>
-    <tr><td><code>caso Algo(n) -> &lbrace; ... &rbrace;</code></td><td><code>Opcion::Algo(n) =&gt; &lbrace; ... &rbrace;</code></td></tr>
+    <tr><td><code>caso Algo(n) -> &#123; ... &#125;</code></td><td><code>Opcion::Algo(n) =&gt; &#123; ... &#125;</code></td></tr>
   </table>
 
-  <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>Estado:</strong> Los tipos algebraicos están definidos a nivel de AST y lexer con soporte parcial en VM y transpilador. El soporte completo está en desarrollo activo.</div>
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> <strong>Estado:</strong> los tipos algebraicos (<code>tipo</code>) y <code>coincidir</code> con verificación de exhaustividad funcionan en la VM y en AOT.</div>
 </Layout>
