@@ -87,7 +87,7 @@ const fuente = fuentePara(Astro.url.pathname);
     <script>
       import { navLinks } from "../data/nav";
       import { ejecutarForja } from "../wasm/run.js";
-      import { resaltarForja, resaltarRust } from "../wasm/highlight.js";
+      import { resaltarForja, resaltarRust, resaltarTerminal } from "../wasm/highlight.js";
 
       /* ── Tema ──────────────────────────────────────────────── */
       const THEME_KEY = "forja-theme";
@@ -256,8 +256,13 @@ const fuente = fuentePara(Astro.url.pathname);
           // (p. ej. GUI) se colorean acá con el mismo resaltador en runtime.
           if (code.querySelector("span")) return;
           const texto = code.textContent ?? "";
-          if (!esForja(texto, false)) return;
-          code.innerHTML = resaltarForja(texto);
+          if (esForja(texto, false)) {
+            code.innerHTML = resaltarForja(texto);
+            return;
+          }
+          if (/^\s*(\$|forja |\.\/|FORJA_|cargo |npm |git |curl |irm |cd |mkdir |gcc |clang |python )/m.test(texto)) {
+            code.innerHTML = resaltarTerminal(texto);
+          }
         });
       }
 
@@ -288,7 +293,7 @@ const fuente = fuentePara(Astro.url.pathname);
           if (/\bui\./.test(limpio)) return false;
         }
         // Forja (español).
-        return /\b(variable|constante|funcion|escribir|leer|para|mientras|si|sino|retornar|clase|rasgo|coincidir|caso|importar|Texto|Entero|Decimal|Booleano|Exacto|verdadero|falso|nulo|requiere|asegura|siempre|nuevo|constructor|implementa|seleccionar|resultado|repetir|romper|continuar|hilo|canal|prestado|enviar|recibir)\b/.test(limpio);
+        return /\b(variable|constante|funcion|escribir|leer|para|mientras|si|sino|retornar|clase|rasgo|coincidir|caso|importar|Texto|Entero|Decimal|Booleano|Exacto|verdadero|falso|nulo|requiere|asegura|siempre|nuevo|constructor|implementa|seleccionar|resultado|repetir|romper|continuar|hilo|canal|prestado|enviar|recibir)\b|\bui\./.test(limpio);
       }
 
       async function ejecutarBloque(pre: HTMLElement, cons: HTMLElement) {

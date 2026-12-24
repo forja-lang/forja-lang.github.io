@@ -16,6 +16,7 @@ function esc(s) {
 // resto no coloree dentro de ellos.
 const FORJA_TOKENS = [
   ["co", /\/\/[^\n]*/],
+  ["co", /#[^\n]*/],
   ["co", /\/\*[\s\S]*?\*\//],
   ["st", /"(?:[^"\\]|\\.)*"/],
   ["fn", /\b(escribir|leer)\b/],
@@ -43,6 +44,31 @@ export function resaltarForja(code) {
   }
   out += esc(code.slice(last));
   return out;
+}
+
+export function resaltarTerminal(code) {
+  return code
+    .split("\n")
+    .map((linea) => {
+      const idx = linea.indexOf("#");
+      const cuerpo = idx >= 0 ? linea.slice(0, idx) : linea;
+      const comentario = idx >= 0 ? linea.slice(idx) : "";
+      let html;
+      const m = cuerpo.match(/^(\s*)(forja)(\s+)(\S+)(.*)$/);
+      if (m) {
+        html =
+          esc(m[1]) +
+          `<span class="cmd">${esc(m[2])}</span>` +
+          esc(m[3]) +
+          `<span class="sub">${esc(m[4])}</span>` +
+          esc(m[5]);
+      } else {
+        html = esc(cuerpo);
+      }
+      if (comentario) html += `<span class="co">${esc(comentario)}</span>`;
+      return html;
+    })
+    .join("\n");
 }
 
 export function resaltarRust(code) {
