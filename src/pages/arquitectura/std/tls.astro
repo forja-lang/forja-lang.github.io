@@ -6,16 +6,16 @@ import Layout from '../../../layouts/Layout.astro';
   <p><strong>Archivo:</strong> <code>library/std/tls.fa</code></p>
 
   <h2>¿Por qué existe?</h2>
-  <p>Provee conexiones seguras con TLS. Es un módulo esencial para programas Forja que necesiten esta funcionalidad.</p>
+  <p>Provee conexiones seguras con TLS: cliente con validación del sistema y pinning SHA-256 (<code>conectar</code>, <code>conectar_con_pin</code>, <code>enviar</code>, <code>recibir</code>, <code>cerrar</code>) y servidor (<code>aceptar</code>, usado por <code>std/servidor_web</code>). Funciona en VM (rustls) y AOT (OpenSSL dinámico; Secure Transport en macOS).</p>
 
   <h2>Funciones principales</h2>
   <table>
     <tr><th>Función</th><th>Descripción</th></tr>
-    <tr><td><code>conectar(host: Texto, puerto: Entero)</code></td><td>Conecta un cliente WebSocket</td></tr>
+    <tr><td><code>conectar(host: Texto, puerto: Entero)</code></td><td>Conecta a un servidor TLS con validación de certificado del sistema</td></tr>
     <tr><td><code>conectar_con_pin(host: Texto, puerto: Entero, pin_sha256: Texto)</code></td><td>Conecta con verificación de pinning</td></tr>
     <tr><td><code>enviar(conn: Entero, datos: Texto)</code></td><td>Envía datos por la conexión TLS</td></tr>
     <tr><td><code>recibir(conn: Entero, tamano: Entero)</code></td><td>Recibe datos de la conexión TLS</td></tr>
-    <tr><td><code>aceptar(socket: Entero, cert: Texto, key: Texto)</code></td><td>aceptar</td></tr>
+    <tr><td><code>aceptar(socket: Entero, cert: Texto, key: Texto)</code></td><td>Adjunta una sesión TLS servidor a un socket aceptado</td></tr>
     <tr><td><code>cerrar(conn: Entero)</code></td><td>Cierra la conexión TLS</td></tr>
   </table>
 
