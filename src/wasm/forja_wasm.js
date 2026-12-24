@@ -24,14 +24,14 @@ export function compilar(codigo) {
 /**
  * Compila y ejecuta código Forja en la VM, devolviendo el output.
  * El navegador no interpreta ANSI: los errores se devuelven sin color.
- * @param {string} source
+ * @param {string} fuente
  * @returns {string}
  */
-export function forja_ejecutar(source) {
+export function forja_ejecutar(fuente) {
     let deferred3_0;
     let deferred3_1;
     try {
-        const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const ptr0 = passStringToWasm0(fuente, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
         const ret = wasm.forja_ejecutar(ptr0, len0);
         var ptr2 = ret[0];

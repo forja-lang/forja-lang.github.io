@@ -250,6 +250,17 @@ const fuente = fuentePara(Astro.url.pathname);
       }
 
       /* ── Ejecutar bloques Forja + mini consola ─────────────── */
+      function resaltarBloques() {
+        document.querySelectorAll<HTMLElement>("pre > code").forEach((code) => {
+          // Los snippets ya coloreados traen <span>; los nuevos en texto plano
+          // (p. ej. GUI) se colorean acá con el mismo resaltador en runtime.
+          if (code.querySelector("span")) return;
+          const texto = code.textContent ?? "";
+          if (!esForja(texto)) return;
+          code.innerHTML = resaltarForja(texto);
+        });
+      }
+
       function esForja(codigo: string) {
         // Sin comentarios ni strings, para no confundir palabras sueltas.
         const limpio = codigo
@@ -317,7 +328,9 @@ const fuente = fuentePara(Astro.url.pathname);
         if (location.pathname.startsWith("/uso")) return;
         // La UI nativa (std/ui) se compila con `forja aot` sobre rasterizador software y no corre
         // en el playground del navegador: sus ejemplos no llevan botón.
-        if (location.pathname.startsWith("/sintaxis/gui/")) return;
+        if (location.pathname.startsWith("/sintaxis/gui/") ||
+            location.pathname.startsWith("/curso/24-gui") ||
+            location.pathname.startsWith("/curso/25-gui-avanzada")) return;
         document.querySelectorAll<HTMLElement>("pre").forEach((pre) => {
           // Opt-out explícito para fragmentos, multi-archivo o pseudocódigo.
           if (pre.closest("[data-sin-ejecutar]")) return;
@@ -465,6 +478,7 @@ const fuente = fuentePara(Astro.url.pathname);
         markActive();
         buildToc();
         addCopyButtons();
+        resaltarBloques();
         initRunBlocks();
         initVerCodigo();
         buildPager(navLinks);

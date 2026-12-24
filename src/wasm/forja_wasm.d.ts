@@ -11,7 +11,7 @@ export function compilar(codigo: string): string;
  * Compila y ejecuta código Forja en la VM, devolviendo el output.
  * El navegador no interpreta ANSI: los errores se devuelven sin color.
  */
-export function forja_ejecutar(source: string): string;
+export function forja_ejecutar(fuente: string): string;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
