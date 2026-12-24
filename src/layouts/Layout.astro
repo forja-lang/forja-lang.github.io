@@ -256,12 +256,12 @@ const fuente = fuentePara(Astro.url.pathname);
           // (p. ej. GUI) se colorean acá con el mismo resaltador en runtime.
           if (code.querySelector("span")) return;
           const texto = code.textContent ?? "";
-          if (!esForja(texto)) return;
+          if (!esForja(texto, false)) return;
           code.innerHTML = resaltarForja(texto);
         });
       }
 
-      function esForja(codigo: string) {
+      function esForja(codigo: string, ejecutable = true) {
         // Sin comentarios ni strings, para no confundir palabras sueltas.
         const limpio = codigo
           .replace(/\/\/[^\n]*/g, " ")
@@ -278,13 +278,15 @@ const fuente = fuentePara(Astro.url.pathname);
         // Ejemplos que dependen de stdin o de módulos que el WASM del navegador
         // no puede ejecutar (archivos, red, SQLite, GUI, procesos, etc.): se
         // muestran con Copiar pero sin botón Ejecutar que fallaría o colgaría.
-        if (/\b(leer|leer_linea|entrada|pedir_texto|pedir_numero)\s*\(/.test(limpio)) {
-          return false;
+        if (ejecutable) {
+          if (/\b(leer|leer_linea|entrada|pedir_texto|pedir_numero)\s*\(/.test(limpio)) {
+            return false;
+          }
+          if (/\bimportar\s*["']std\/(archivo|sqlite|red|sockets|cliente_http|cliente_h2|cliente_h3|servidor_web|servidor_h2|servidor_http|websocket|tls|quic|proceso|env|señales|ffi|sandbox|ui|sistema|arg|mmap|android|auth|cache|redis|sesion|trabajos|compartido|limitador|gzip|plantillas|vista|xhb|datos)["']/.test(limpio)) {
+            return false;
+          }
+          if (/\bui\./.test(limpio)) return false;
         }
-        if (/\bimportar\s*["']std\/(archivo|sqlite|red|sockets|cliente_http|cliente_h2|cliente_h3|servidor_web|servidor_h2|servidor_http|websocket|tls|quic|proceso|env|señales|ffi|sandbox|ui|sistema|arg|mmap|android|auth|cache|redis|sesion|trabajos|compartido|limitador|gzip|plantillas|vista|xhb|datos)["']/.test(limpio)) {
-          return false;
-        }
-        if (/\bui\./.test(limpio)) return false;
         // Forja (español).
         return /\b(variable|constante|funcion|escribir|leer|para|mientras|si|sino|retornar|clase|rasgo|coincidir|caso|importar|Texto|Entero|Decimal|Booleano|Exacto|verdadero|falso|nulo|requiere|asegura|siempre|nuevo|constructor|implementa|seleccionar|resultado|repetir|romper|continuar|hilo|canal|prestado|enviar|recibir)\b/.test(limpio);
       }
