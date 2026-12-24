@@ -18,6 +18,9 @@ import Layout from '../../../layouts/Layout.astro';
     <tr><td><code>actualizar(url: Texto, cuerpo: Texto)</code></td><td>Reemplaza un recurso con PUT</td></tr>
     <tr><td><code>eliminar(url: Texto)</code></td><td>Realiza una petición DELETE</td></tr>
     <tr><td><code>modificar_parcial(url: Texto, cuerpo: Texto)</code></td><td>Modifica parcialmente un recurso con PATCH</td></tr>
+    <tr><td><code>ClienteH2.pedir_ruta(ruta)</code></td><td>GET reutilizando la conexión del cliente</td></tr>
+    <tr><td><code>ClienteH2.enviar_cuerpo(ruta, cuerpo)</code></td><td>POST reutilizando la conexión del cliente</td></tr>
+    <tr><td><code>ClienteH2.cerrar_h2()</code></td><td>Cierra el socket y la conexión HTTP/2 del cliente</td></tr>
   </table>
 
   <h2>Casos de uso</h2>
