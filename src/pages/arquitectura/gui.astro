@@ -7,7 +7,7 @@ import Layout from '../../layouts/Layout.astro';
   <p><strong>Archivos:</strong> <code>library/std/ui.fa</code> (API Forja) · <code>src/backend_llvm/ui.c</code> (runtime C) · <code>src/backend_llvm.rs</code> (lo concatena en <code>RUNTIME_C</code>) · <code>demos/ui/</code> (demos y fotos).</p>
 
   <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg>
-    La interfaz gráfica de Forja es una UI inmediata nativa que compila el backend AOT (<code>forja aot</code>) sobre rasterizador software, sin GPU, sin Rust y sin Cargo en runtime; ventana nativa en Windows (Win32), Linux (X11) y macOS (Cocoa).</div>
+    La interfaz gráfica de Forja es una UI inmediata nativa que compila el backend AOT (<code>forja aot</code>) sobre rasterizador software, sin GPU, sin Rust y sin Cargo en runtime; ventana nativa en Windows (Win32), Linux (X11), macOS (Cocoa) y Android (<code>ANativeWindow</code> vía <code>forja-rt-gui</code> + <code>ForjaActivity</code>).</div>
 
   <h2>¿Qué es?</h2>
   <p>Una UI <strong>inmediata</strong> al estilo egui: cada cuadro el programa describe los widgets con llamadas y el runtime los dibuja con el estado anterior (hover, foco, arrastre). Sin árbol retenido y sin capa de bindings. Corre sobre una ventana nativa (Win32 en Windows, X11 en Linux, Cocoa en macOS) con doble búfer de 32 bits, rasterizador propio con antialiasing y un atlas de glifos alfa; el texto no usa GDI en régimen.</p>
@@ -64,6 +64,7 @@ FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=300 ./app.exe</code></pre>
     <tr><td>Imágenes</td><td><code>imagen(ruta, ancho, alto)</code>: jpg/png/bmp cacheada con <code>stb_image</code>; <code>ancho</code> 0 = celda/columna, <code>alto</code> 0 = proporcional; devuelve falso si falla</td></tr>
     <tr><td>Métricas</td><td><code>latencia_ms()</code>, <code>latencia_promedio_ms()</code>, <code>frames()</code>, <code>ancho()</code>, <code>alto()</code>, <code>raton_x()</code>, <code>raton_y()</code>, <code>pulsado()</code></td></tr>
     <tr><td>Entrada guionada</td><td><code>mover(x, y)</code>, <code>pulsar()</code>, <code>soltar()</code>, <code>tecla(c)</code> (tests y headless)</td></tr>
+    <tr><td>Scroll</td><td><code>desplazable()</code> / <code>fin_desplazable()</code> (contenedor con desplazamiento vertical táctil/rueda y recorte)</td></tr>
   </table>
 
   <p>Las ranuras de color son 0 fondo, 1 panel, 2 texto, 3 texto suave, 4 acento, 5 acento hover, 6 acento activo, 7 borde y 8 campo; las de medida, 0 radio, 1 padding, 2 espacio y 3 tamaño de texto.</p>
@@ -89,6 +90,9 @@ FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=300 ./app.exe</code></pre>
     <tr><td>Dependencias (<code>Cargo.lock</code>)</td><td>266 paquetes · ~60 KB</td></tr>
     <tr><td>Compilar una app con UI</td><td><code>forja aot</code>: ~3–4 s</td></tr>
   </table>
+
+  <h2>Runtime interpretado y Android (<code>forja-gui-rt</code>)</h2>
+  <p><code>forja-rt-gui</code> (<code>library/gui-rt</code>) ejecuta apps <code>std/ui</code> sobre la VM con el mismo backend C de <code>ui.c</code>; <code>forja ejecutar app.fa</code> lo usa automáticamente si detecta <code>std/ui</code> y <code>forja compilar</code> puede empaquetar un stub <code>forja-rt-gui</code> + bytecode FBC. En Android se compila como <code>cdylib</code> (<code>scripts/build-android.sh</code>, 4 ABIs) y se empaqueta en AAR (<code>scripts/build-aar.sh</code>) con <code>ForjaActivity</code>, escalado por densidad, scroll, teclado virtual, assets copiados al directorio interno, hot reload TCP 7355 (<code>forja transmitir</code>) y <code>std/android</code> (KeyStore AES/GCM, sensores, GPS, biometría, cámara/QR, notificaciones, permisos, etc.). La API Java <code>com.forja.ForjaRuntime</code>/<code>ForjaSession</code> ofrece sesiones con VM persistente, callbacks de salida/entrada y bytecode.</p>
 
   <h2>Demo, tests y documentación</h2>
   <ul>
