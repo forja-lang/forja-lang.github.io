@@ -59,7 +59,7 @@ mostrar(dato)                          <span class="co">// presta dato a la func
 <span class="fn">escribir</span>(<span class="st">"Dato sigue disponible: "</span> + dato)  <span class="co">// OK sigue vivo</span></code></pre>
   </div>
 
-  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> <strong>Sin <code>prestado</code>: </strong> Si el parámetro no lleva <code>prestado</code>, el valor se <strong>mueve</strong> a la función y la variable original ya no se puede usar.</div>
+  <div class="info"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg> <strong>Sin <code>prestado</code>: </strong> Si el parámetro no lleva <code>prestado</code>, un valor no-<code>Copy</code> (clases, <code>Opcion</code>, <code>Resultado</code> en modo estricto) se <strong>mueve</strong> a la función y la variable original ya no se puede usar. Arreglos y mapas son referencias compartidas y no se mueven.</div>
 
   <h3>Préstamo mutable con <code>prestado mut</code></h3>
 
@@ -85,7 +85,7 @@ mostrar(dato)                          <span class="co">// presta dato a la func
     <tr><th>Error</th><th>Qué detecta</th></tr>
     <tr><td>Variable no declarada</td><td>Usar una variable antes de crearla</td></tr>
     <tr><td>Modificar inmutable</td><td>Asignar a una <code>constante</code> o variable no-mut</td></tr>
-    <tr><td>Variable movida</td><td>Usar variable después de transferir su ownership</td></tr>
+    <tr><td>Variable movida</td><td>Usar una variable no-<code>Copy</code> (clases, <code>Opcion</code>, <code>Resultado</code>) después de transferir su ownership en modo estricto</td></tr>
     <tr><td>Préstamo inválido</td><td>Prestar una variable que ya fue movida</td></tr>
     <tr><td>Modificar con préstamos activos</td><td>Escribir en variable que tiene referencias activas</td></tr>
     <tr><td>Ambigüedad de ámbitos</td><td>Variables que se solapan en scopes anidados</td></tr>
@@ -127,5 +127,5 @@ mostrar(dato)
     <tr><td><code>prestado mut param</code></td><td><code>param: &mut Tipo</code></td></tr>
   </table>
 
-  <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>Estado actual:</strong> el Borrow Checker de Forja está operativo para verificar declaración de variables, mutabilidad, préstamos y ámbitos (por ejemplo, no podés leer una variable mientras tiene un préstamo mutable activo). El tracking completo de movimientos (move) automáticos está en desarrollo; la keyword <code><span class="kw">prestado</span></code> en parámetros habilita el borrowing explícito. La memoria dinámica se gestiona con GC conservador en runtime.</div>
+  <div class="warning"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>Estado actual:</strong> el Borrow Checker de Forja está operativo para verificar declaración de variables, mutabilidad, préstamos y ámbitos (por ejemplo, no podés leer una variable mientras tiene un préstamo mutable activo). En modo estricto se detecta el <em>move</em> de clases, <code>Opcion</code> y <code>Resultado</code>; los arreglos y mapas se comparten por referencia y no se marcan como movidos. La keyword <code><span class="kw">prestado</span></code> en parámetros habilita el borrowing explícito. La memoria dinámica se gestiona con GC conservador en runtime.</div>
 </Layout>

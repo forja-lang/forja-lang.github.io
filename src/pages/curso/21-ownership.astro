@@ -10,13 +10,17 @@ import CursoPie from '../../components/CursoPie.astro';
   <p class="lead">Por defecto Forja usa un recolector de basura conservador. Además, con <code>estricto: verdadero</code> en <code>forja.yaml</code> el compilador activa el <strong>chequeo de propiedad</strong> (ownership) y <strong>préstamos</strong> (borrowing) al estilo Rust.</p>
 
   <h2>Propiedad (modo estricto)</h2>
-  <p>En modo estricto cada valor tiene un único dueño. Al asignar a otra variable, la propiedad se transfiere (<em>move</em>) y el original deja de ser usable.</p>
+  <p>En modo estricto los valores que no son <em>Copy</em> (clases, <code>Opcion</code>, <code>Resultado</code>) tienen un único dueño. Al asignar a otra variable, la propiedad se transfiere (<em>move</em>) y el original deja de ser usable. Los arreglos y mapas son referencias compartidas: se pueden aliasar y siguen siendo válidos en ambas variables.</p>
   <div class="code-block-wrapper">
     <div class="code-header"><span>ownership.fa</span></div>
-    <pre><code><span class="kw">variable</span> original = [<span class="st">1</span>, <span class="st">2</span>, <span class="st">3</span>]
+    <pre><code><span class="kw">clase</span> Caja &#123;
+    valor
+    <span class="kw">constructor</span>() &#123; <span class="kw">este</span>.valor = <span class="st">1</span> &#125;
+&#125;
+<span class="kw">variable</span> original = <span class="kw">nuevo</span> Caja()
 <span class="kw">variable</span> movido = original   <span class="co">// la propiedad pasa a 'movido'</span>
-<span class="fn">escribir</span>(movido[<span class="st">0</span>])
-<span class="co">// escribir(original[0])  // X 'original' ya no es válido</span></code></pre>
+<span class="fn">escribir</span>(movido.valor)
+<span class="co">// escribir(original.valor)  // X 'original' ya no es válido</span></code></pre>
   </div>
 
   <h2>Préstamos</h2>
