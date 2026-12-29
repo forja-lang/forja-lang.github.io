@@ -15,7 +15,7 @@ import Layout from '../layouts/Layout.astro';
   </p>
 
   <div class="code-block-wrapper">
-    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-snowflake"/></svg><svg class="ico" aria-hidden="true"><use href="#i-apple"/></svg> Linux / macOS</span></div>
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-snowflake"/></svg> Linux</span></div>
     <pre><code>curl -fsSL https://raw.githubusercontent.com/forja-lang/forja/main/scripts/install.sh | sh</code></pre>
   </div>
 
@@ -25,10 +25,10 @@ import Layout from '../layouts/Layout.astro';
   </div>
 
   <p>
-    Los instaladores detectan tu sistema, descargan el paquete de la
-    <a href="https://github.com/forja-lang/forja/releases">última release</a>,
-    <strong>verifican el SHA-256</strong> y agregan los binarios a tu
-    <code>PATH</code>.
+    Los scripts de bootstrap descargan, verifican la firma del instalador
+    nativo y lo ejecutan. El asistente en la terminal permite elegir carpeta y
+    componentes, verifica el SHA-256 y agrega los binarios a tu <code>PATH</code>.
+    En Windows el binario nativo es <code>forja-setup-x64.exe</code>.
   </p>
 
   <table>
@@ -38,9 +38,7 @@ import Layout from '../layouts/Layout.astro';
     <tbody>
       <tr><td>Linux x86_64</td><td><code>forja-&lt;ver&gt;-linux-x64.tar.gz</code></td></tr>
       <tr><td>Linux ARM64</td><td><code>forja-&lt;ver&gt;-linux-arm64.tar.gz</code></td></tr>
-      <tr><td>macOS Intel</td><td><code>forja-&lt;ver&gt;-macos-x64.tar.gz</code></td></tr>
-      <tr><td>macOS Apple Silicon</td><td><code>forja-&lt;ver&gt;-macos-arm64.tar.gz</code></td></tr>
-      <tr><td>Windows x64</td><td><code>forja-&lt;ver&gt;-windows-x64.zip</code></td></tr>
+            <tr><td>Windows x64</td><td><code>forja-&lt;ver&gt;-windows-x64.zip</code></td></tr>
     </tbody>
   </table>
 
