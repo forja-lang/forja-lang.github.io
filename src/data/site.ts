@@ -29,6 +29,7 @@ export const footerNav = [
       { title: "Releases", href: `${repoUrl}/releases` },
       { title: "Issues", href: `${repoUrl}/issues` },
       { title: "Roadmap", href: "/roadmap/" },
+      { title: "Privacidad", href: "/privacidad/" },
       { title: "Licencia GPL-3.0", href: `${repoUrl}/blob/main/LICENSE.md` },
     ],
   },

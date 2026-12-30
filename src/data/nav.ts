@@ -157,6 +157,7 @@ export const navSections: NavSection[] = [
       { title: "Sistema de errores", href: "/errores/" },
       { title: "Ejemplos", href: "/ejemplos/" },
       { title: "Roadmap", href: "/roadmap/" },
+      { title: "Privacidad", href: "/privacidad/" },
     ],
   },
 ];
