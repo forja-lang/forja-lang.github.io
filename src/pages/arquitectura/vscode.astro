@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import pkg from '../../../package.json';
 ---
 
 <Layout title="Extensiones para editores — Forja">
@@ -78,7 +79,7 @@ import Layout from '../../layouts/Layout.astro';
 npm install
 npm run compile
 npx @vscode/vsce package
-code --install-extension forja-syntax-0.16.0.vsix</code></pre>
+code --install-extension forja-syntax-{pkg.version}.vsix</code></pre>
   </div>
 
   <table>
