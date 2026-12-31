@@ -69,7 +69,7 @@ export const navSections: NavSection[] = [
       { title: "API pública de forja", href: "/arquitectura/biblioteca/", sub: true },
       { title: "CLI y configuración", href: "/arquitectura/cli/", sub: true },
       { title: "REPL y modo aprender", href: "/arquitectura/repl/", sub: true },
-      { title: "Editores: LSP, DAP y VS Code", href: "/arquitectura/vscode/", sub: true },
+      { title: "Extensiones para editores", href: "/arquitectura/vscode/", sub: true },
       { title: "UI nativa (std/ui)", href: "/arquitectura/gui/", sub: true },
       { title: "Ensamblador nativo", href: "/arquitectura/asm/", sub: true },
       { title: "Backend LLVM", href: "/arquitectura/llvm/", sub: true },

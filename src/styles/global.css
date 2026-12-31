@@ -34,8 +34,9 @@
   --btn-fg: #0b0a08;
   --btn-hover: #eee7da;
 
-  --code-bg: #12100c;
-  --code-header: #1a160f;
+  --code-bg: #080607;
+  --code-header: #141011;
+  --code-border: #2d2325;
 
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
   --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.28);
@@ -45,14 +46,15 @@
   --success: #6ee7b7;
   --danger: #fda4af;
 
-  /* Resaltado de código: siempre sobre fondo oscuro. */
-  --syn-kw: #fbbf24;
-  --syn-fn: #34d399;
-  --syn-ty: #22d3ee;
-  --syn-st: #fcd34d;
-  --syn-co: #7a746a;
-  --syn-op: #fb7185;
-  --syn-nu: #a5b4fc;
+  /* Resaltado de código: paleta de la app Forja (siempre sobre fondo oscuro). */
+  --syn-kw: #ff8c69;
+  --syn-fn: #ffd666;
+  --syn-ty: #82b1ff;
+  --syn-st: #a3e68f;
+  --syn-co: #8e807a;
+  --syn-op: #b0a09a;
+  --syn-nu: #ffb74d;
+  --syn-var: #f5ede8;
 }
 
 [data-theme="light"] {
@@ -86,26 +88,28 @@
   --success: #047857;
   --danger: #be123c;
 
-  /* Sobre fondo claro, el amarillo puro no se lee. */
-  --syn-kw: #b45309;
-  --syn-fn: #047857;
-  --syn-ty: #0e7490;
-  --syn-st: #92400e;
-  --syn-co: #8a8378;
-  --syn-op: #be123c;
-  --syn-nu: #4338ca;
+  /* Adaptación clara de la paleta de la app. */
+  --syn-kw: #c2410c;
+  --syn-fn: #a16207;
+  --syn-ty: #1d4ed8;
+  --syn-st: #15803d;
+  --syn-co: #8a7a72;
+  --syn-op: #7a6a62;
+  --syn-nu: #b45309;
+  --syn-var: #16130f;
 }
 
 /* Los bloques de código son oscuros en ambos temas. */
 pre,
 .code-block-wrapper {
-  --syn-kw: #fbbf24;
-  --syn-fn: #34d399;
-  --syn-ty: #22d3ee;
-  --syn-st: #fcd34d;
-  --syn-co: #7a746a;
-  --syn-op: #fb7185;
-  --syn-nu: #a5b4fc;
+  --syn-kw: #ff8c69;
+  --syn-fn: #ffd666;
+  --syn-ty: #82b1ff;
+  --syn-st: #a3e68f;
+  --syn-co: #8e807a;
+  --syn-op: #b0a09a;
+  --syn-nu: #ffb74d;
+  --syn-var: #f5ede8;
 }
 
 /* Nombres heredados: 15 páginas todavía escriben var(--fuego), var(--bg-card)… */
@@ -1152,7 +1156,7 @@ pre {
   overflow: hidden;
   border-radius: 14px;
   background: var(--code-bg);
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-soft);
+  box-shadow: inset 0 0 0 1px var(--code-border), var(--shadow-soft);
 }
 
 .code-header {
@@ -1181,10 +1185,10 @@ pre {
   overflow-x: auto;
   border-radius: 14px;
   background: var(--code-bg);
-  color: #ded9ee;
+  color: var(--syn-var);
   font-size: 12.5px;
   line-height: 1.75;
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-soft);
+  box-shadow: inset 0 0 0 1px var(--code-border), var(--shadow-soft);
 }
 
 .code-block-wrapper pre {

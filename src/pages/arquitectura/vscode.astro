@@ -2,26 +2,210 @@
 import Layout from '../../layouts/Layout.astro';
 ---
 
-<Layout title="Editores: LSP, DAP y VS Code — Forja">
-  <h1>Editores: LSP, DAP y la extensión de VS Code</h1>
-  <p><strong>Archivos:</strong> <code>src/tools/forja-lsp</code>, <code>src/tools/forja-dap</code>, <code>src/lsp/</code>, <code>src/debugger.rs</code>, <code>vscode/</code></p>
-
-  <h2>LSP</h2>
-  <p><code>forja-lsp</code> es un binario propio sobre <code>tower-lsp</code>. La lógica de asistencia vive en <code>src/lsp/</code>: <code>completado.rs</code>, <code>firma.rs</code>, <code>index_stdlib.rs</code> y <code>snippets.rs</code>. Reusa <a href="/arquitectura/syntax/">forja-syntax</a> y <a href="/arquitectura/errors/">forja-errors</a>, así los diagnósticos coinciden con los de la CLI, y <a href="/arquitectura/lint/">forja-lint</a> aporta las advertencias.</p>
-
-  <h2>DAP</h2>
-  <p><code>forja-dap</code> es el adaptador de depuración; <code>src/debugger.rs</code> expone breakpoints, paso a paso y stack. Se compila con la feature <code>dap</code>.</p>
-
-  <h2>Extensión de VS Code</h2>
-  <p><code>vscode/forja-syntax/</code> aporta resaltado (TextMate grammar) y configuración del lenguaje. La extensión vive en su propio repo y se clona para empaquetarla.</p>
+<Layout title="Extensiones para editores — Forja">
+  <h1>Extensiones para editores</h1>
+  <p>Forja tiene extensiones oficiales para los editores más usados. Todas viven como submódulos del repo paraguas <a href="https://github.com/forja-lang/forja-linters"><code>forja-lang/forja-linters</code></a> y comparten la misma sintaxis, la paleta de colores de la app y los comandos principales: <strong>ejecutar</strong>, <strong>compilar</strong>, <strong>aot</strong> y <strong>transmitir</strong>.</p>
 
   <div class="code-block-wrapper">
-    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg> Instalación desde terminal</span></div>
-    <pre><code>code --install-extension vscode/forja-syntax/forja-syntax-0.2.0.vsix</code></pre>
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg> Clonar todas las extensiones</span></div>
+    <pre><code>git clone --recurse-submodules https://github.com/forja-lang/forja-linters.git</code></pre>
   </div>
 
-  <h2>Compilar las herramientas</h2>
-  <pre><code>cargo build --release --features all   # incluye LSP
-cargo build -p forja-lsp --features lsp
-cargo build -p forja-dap --features dap</code></pre>
+  <h2>Resumen</h2>
+  <table>
+    <thead>
+      <tr><th>Editor</th><th>Submódulo</th><th>Qué incluye</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>VS Code</strong></td>
+        <td><code>forja-linters/vscode</code></td>
+        <td>Gramática TextMate, tema <strong>Forja</strong>, LSP, debugger DAP y 4 atajos.</td>
+      </tr>
+      <tr>
+        <td><strong>Neovim</strong></td>
+        <td><code>forja-linters/neovim</code></td>
+        <td>Sintaxis Vim, colorscheme <code>forja</code>, comandos/atajos, LSP y DAP opcional con <code>nvim-dap</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>JetBrains</strong></td>
+        <td><code>forja-linters/jetbrains</code></td>
+        <td>Lenguaje y file type <code>.fa</code>, lexer propio, resaltado con la paleta y acciones con atajos.</td>
+      </tr>
+      <tr>
+        <td><strong>Zed</strong></td>
+        <td><code>forja-linters/zed</code></td>
+        <td>Gramática tree-sitter, queries, tema <strong>Forja</strong> y extensión Rust para <code>forja-lsp</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Sublime Text</strong></td>
+        <td><code>forja-linters/sublime</code></td>
+        <td>Sintaxis, esquema de colores, keymap, plugin de comandos y settings para LSP.</td>
+      </tr>
+      <tr>
+        <td><strong>Helix</strong></td>
+        <td><code>forja-linters/helix</code></td>
+        <td><code>languages.toml</code>, queries, tema <strong>Forja</strong> y LSP automático.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Paleta compartida</h2>
+  <p>Todas las extensiones usan la paleta de código de la app Forja (fondo <code>#080607</code>, borde <code>#2d2325</code>):</p>
+  <table>
+    <thead>
+      <tr><th>Token</th><th>Color</th><th>Uso</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Keyword</td><td><code>#ff8c69</code></td><td><code>variable</code>, <code>si</code>, <code>funcion</code>, <code>clase</code>, <code>coincidir</code>, booleanos y nulo</td></tr>
+      <tr><td>Type</td><td><code>#82b1ff</code></td><td><code>Entero</code>, <code>Decimal</code>, <code>Texto</code>, <code>Booleano</code>, <code>Exacto</code></td></tr>
+      <tr><td>Function</td><td><code>#ffd666</code></td><td>funciones, builtins y atributos</td></tr>
+      <tr><td>String</td><td><code>#a3e68f</code></td><td>textos y caracteres</td></tr>
+      <tr><td>Number</td><td><code>#ffb74d</code></td><td>literales numéricos</td></tr>
+      <tr><td>Comment</td><td><code>#8e807a</code></td><td>comentarios <code>//</code>, <code>#</code> y <code>/* */</code></td></tr>
+      <tr><td>Operator / punctuation</td><td><code>#b0a09a</code></td><td>operadores y símbolos</td></tr>
+      <tr><td>Variable</td><td><code>#f5ede8</code></td><td>identificadores base</td></tr>
+    </tbody>
+  </table>
+
+  <h2>VS Code</h2>
+  <p>Repositorio: <a href="https://github.com/forja-lang/forja-vscode"><code>forja-lang/forja-vscode</code></a> · ruta <code>forja-linters/vscode/forja-syntax</code>.</p>
+  <p>Incluye gramática TextMate, configuración del lenguaje, tema de colores <strong>Forja</strong>, cliente LSP opcional (<code>forja-lsp</code>) y debugger DAP opcional (<code>forja-dap</code>).</p>
+
+  <div class="code-block-wrapper">
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg> Empaquetar e instalar</span></div>
+    <pre><code>cd forja-linters/vscode/forja-syntax
+npm install
+npm run compile
+npx @vscode/vsce package
+code --install-extension forja-syntax-0.15.3.vsix</code></pre>
+  </div>
+
+  <table>
+    <thead><tr><th>Atajo</th><th>Comando</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td><code>Ctrl+Alt+R</code></td><td><code>forja.run</code></td><td><code>forja ejecutar</code> sobre el archivo activo</td></tr>
+      <tr><td><code>Ctrl+Alt+B</code></td><td><code>forja.build</code></td><td><code>forja compilar</code></td></tr>
+      <tr><td><code>Ctrl+Alt+A</code></td><td><code>forja.aot</code></td><td><code>forja aot</code></td></tr>
+      <tr><td><code>Ctrl+Alt+H</code></td><td><code>forja.transmitir</code></td><td><code>forja transmitir</code> (hot reload)</td></tr>
+      <tr><td><code>Ctrl+Alt+D</code></td><td><code>forja.runDebug</code></td><td>inicia la depuración DAP</td></tr>
+    </tbody>
+  </table>
+
+  <p>Ajustes: <code>forja.command</code> (ejecutable de la CLI), <code>forja.lsp.path</code> (ruta a <code>forja-lsp</code>) y <code>forja.lsp.enabled</code> (activar/desactivar LSP). El debugger usa la configuración <code>type: "forja"</code> y busca <code>forja-dap</code> en <code>PATH</code> o <code>target/debug|release</code>.</p>
+
+  <h2>Neovim</h2>
+  <p>Repositorio: <a href="https://github.com/forja-lang/forja-neovim"><code>forja-lang/forja-neovim</code></a> · ruta <code>forja-linters/neovim</code>.</p>
+  <p>Incluye <code>ftdetect</code>, sintaxis Vim, <code>ftplugin</code>, colorscheme <code>forja</code>, comandos, atajos y configuración de LSP/DAP.</p>
+
+  <div class="code-block-wrapper">
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg> Instalación con lazy.nvim</span></div>
+    <pre><code>&#123;
+  "forja-lang/forja-neovim",
+  config = function()
+    require("forja").setup()
+  end,
+&#125;</code></pre>
+  </div>
+
+  <table>
+    <thead><tr><th>Comando</th><th>Atajo</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td><code>:ForjaEjecutar</code></td><td><code>&lt;leader&gt;fr</code></td><td>Abre una terminal con <code>forja ejecutar</code></td></tr>
+      <tr><td><code>:ForjaCompilar</code></td><td><code>&lt;leader&gt;fb</code></td><td><code>forja compilar</code></td></tr>
+      <tr><td><code>:ForjaAot</code></td><td><code>&lt;leader&gt;fa</code></td><td><code>forja aot</code></td></tr>
+      <tr><td><code>:ForjaTransmitir</code></td><td><code>&lt;leader&gt;fh</code></td><td><code>forja transmitir</code></td></tr>
+      <tr><td><code>:ForjaDebug</code></td><td><code>&lt;leader&gt;fd</code></td><td>Continúa con <code>nvim-dap</code> si está instalado</td></tr>
+    </tbody>
+  </table>
+
+  <p>LSP: al abrir un <code>.fa</code> se inicia <code>forja-lsp</code> con <code>vim.lsp.start</code> si está en <code>PATH</code>. DAP: si <code>nvim-dap</code> está instalado, se registra el adapter <code>forja-dap</code>. Variables opcionales: <code>vim.g.forja_command</code>, <code>vim.g.forja_lsp_command</code> y <code>vim.g.forja_lsp_enabled</code>. Tema: <code>:colorscheme forja</code>.</p>
+
+  <h2>JetBrains</h2>
+  <p>Repositorio: <a href="https://github.com/forja-lang/forja-jetbrains"><code>forja-lang/forja-jetbrains</code></a> · ruta <code>forja-linters/jetbrains</code>.</p>
+  <p>Plugin para IntelliJ IDEA y derivados (2023.3+) con file type <code>.fa</code>, lenguaje <code>Forja</code>, lexer/parser propios, resaltado de sintaxis y acciones en el menú Tools.</p>
+
+  <div class="code-block-wrapper">
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg> Compilar el plugin</span></div>
+    <pre><code>cd forja-linters/jetbrains
+./gradlew buildPlugin
+# instalar el ZIP generado desde Settings → Plugins → Install Plugin from Disk</code></pre>
+  </div>
+
+  <table>
+    <thead><tr><th>Atajo</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td><code>Ctrl+Alt+R</code></td><td><code>forja ejecutar</code></td></tr>
+      <tr><td><code>Ctrl+Alt+B</code></td><td><code>forja compilar</code></td></tr>
+      <tr><td><code>Ctrl+Alt+A</code></td><td><code>forja aot</code></td></tr>
+      <tr><td><code>Ctrl+Alt+H</code></td><td><code>forja transmitir</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>LSP: se configura con el plugin <strong>LSP4IJ</strong> apuntando a <code>forja-lsp</code> para archivos <code>.fa</code>. DAP: se conecta un plugin DAP compatible con <code>forja-dap</code> y <code>type = forja</code>.</p>
+
+  <h2>Zed</h2>
+  <p>Repositorio: <a href="https://github.com/forja-lang/forja-zed"><code>forja-lang/forja-zed</code></a> · ruta <code>forja-linters/zed</code>. Usa la gramática compartida <a href="https://github.com/forja-lang/tree-sitter-forja"><code>forja-lang/tree-sitter-forja</code></a>.</p>
+  <p>Incluye <code>extension.toml</code>, configuración del lenguaje <code>forja</code>, queries de resaltado, tema <strong>Forja</strong> y una extensión Rust que provee el comando del servidor <code>forja-lsp</code>.</p>
+
+  <div class="code-block-wrapper">
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg> Tareas en Zed</span></div>
+    <pre><code>&#123;
+  "label": "Forja: ejecutar",
+  "command": "forja",
+  "args": ["ejecutar", "$ZED_FILE"]
+&#125;</code></pre>
+  </div>
+
+  <p>Se instala desde el repositorio de extensiones de Zed. Requiere <code>forja-lsp</code> en <code>PATH</code> para LSP. Las tareas equivalentes son <code>ejecutar</code>, <code>compilar</code>, <code>aot</code> y <code>transmitir</code>.</p>
+
+  <h2>Sublime Text</h2>
+  <p>Repositorio: <a href="https://github.com/forja-lang/forja-sublime"><code>forja-lang/forja-sublime</code></a> · ruta <code>forja-linters/sublime</code>.</p>
+  <div class="code-block-wrapper">
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg> Instalación</span></div>
+    <pre><code># copiar la carpeta dentro de Packages de Sublime Text, por ejemplo:
+cp -r forja-linters/sublime ~/.config/sublime-text/Packages/forja-sublime</code></pre>
+  </div>
+  <p>Incluye <code>Forja.sublime-syntax</code>, <code>Forja.sublime-color-scheme</code>, <code>Default.sublime-keymap</code> y el plugin <code>forja.py</code>.</p>
+
+  <table>
+    <thead><tr><th>Atajo</th><th>Comando</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td><code>Ctrl+Alt+R</code></td><td><code>forja_run</code></td><td><code>forja ejecutar</code></td></tr>
+      <tr><td><code>Ctrl+Alt+B</code></td><td><code>forja_compile</code></td><td><code>forja compilar</code></td></tr>
+      <tr><td><code>Ctrl+Alt+A</code></td><td><code>forja_aot</code></td><td><code>forja aot</code></td></tr>
+      <tr><td><code>Ctrl+Alt+H</code></td><td><code>forja_transmit</code></td><td><code>forja transmitir</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>LSP: copiá <code>LSP-forja.sublime-settings</code> a <code>Packages/User/</code> teniendo instalado el paquete <strong>LSP</strong>.</p>
+
+  <h2>Helix</h2>
+  <p>Repositorio: <a href="https://github.com/forja-lang/forja-helix"><code>forja-lang/forja-helix</code></a> · ruta <code>forja-linters/helix</code>. Usa <code>tree-sitter-forja</code>.</p>
+  <div class="code-block-wrapper">
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg> Instalación</span></div>
+    <pre><code># fusionar languages.toml en ~/.config/helix/languages.toml
+cp -r forja-linters/helix/runtime/queries/forja ~/.config/helix/runtime/queries/
+cp forja-linters/helix/themes/forja.toml ~/.config/helix/themes/
+hx --grammar fetch
+hx --grammar build</code></pre>
+  </div>
+  <p>En <code>~/.config/helix/config.toml</code> activá <code>theme = "forja"</code>. Helix inicia <code>forja-lsp</code> automáticamente si está en <code>PATH</code>. Los comandos se ejecutan con <code>:sh</code>:</p>
+  <div class="code-block-wrapper">
+    <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg> Comandos</span></div>
+    <pre><code>:sh forja ejecutar %
+:sh forja compilar %
+:sh forja aot %
+:sh forja transmitir %</code></pre>
+  </div>
+
+  <h2>LSP y DAP</h2>
+  <p>El servidor de lenguaje y el adaptador de depuración son binarios propios de Forja y los usan las extensiones que lo soportan:</p>
+  <table>
+    <thead><tr><th>Binario</th><th>Compilar</th><th>Función</th></tr></thead>
+    <tbody>
+      <tr><td><code>forja-lsp</code></td><td><code>cargo build -p forja-lsp --features lsp</code></td><td>Diagnósticos, autocompletado y firma sobre <a href="/arquitectura/syntax/">forja-syntax</a> y <a href="/arquitectura/lint/">forja-lint</a>.</td></tr>
+      <tr><td><code>forja-dap</code></td><td><code>cargo build --features dap</code></td><td>Breakpoints, paso a paso, stack e inspección de variables.</td></tr>
+    </tbody>
+  </table>
 </Layout>

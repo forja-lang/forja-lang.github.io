@@ -85,6 +85,6 @@ El playground interactivo requiere el binario WASM del compilador, que se genera
 ## Repositorios relacionados
 
 - [forja-lang/forja](https://github.com/forja-lang/forja) — Núcleo del lenguaje
-- [forja-lang/vscode](https://github.com/forja-lang/vscode) — Extensión de VS Code
+- [forja-lang/forja-linters](https://github.com/forja-lang/forja-linters) — Extensiones para VS Code, Neovim, JetBrains, Zed, Sublime Text y Helix
 - [forja-lang/ejemplos](https://github.com/forja-lang/ejemplos) — Ejemplos
 - [forja-lang/patches](https://github.com/forja-lang/patches) — Parches a dependencias

@@ -3,14 +3,14 @@
 // Misma paleta que la extensión VS Code y la documentación
 
 const PALETA = {
-  keyword:  '#f59e0b',   // fuego/amber - keywords
-  type:     '#06b6d4',   // cian - tipos
-  function: '#10b981',   // verde - builtins
-  string:   '#fbbf24',   // gold - strings
-  comment:  '#5b6a84',   // gris azulado - comments
-  number:   '#818cf8',   // acero/indigo - numbers
-  operator: '#ec4899',   // rosa - operators
-  variable: '#e2e8f0',   // texto base - variables
+  keyword:  '#ff8c69',   // coral - keywords
+  type:     '#82b1ff',   // azul - tipos
+  function: '#ffd666',   // amarillo - funciones
+  string:   '#a3e68f',   // verde - strings
+  comment:  '#8e807a',   // gris cálido - comments
+  number:   '#ffb74d',   // naranja - numbers
+  operator: '#b0a09a',   // arena - operators
+  variable: '#f5ede8',   // texto base - variables
 };
 
 // Regex tokens

@@ -12,33 +12,24 @@ import Layout from '../layouts/Layout.astro';
     <pre><code>Forja (fa) — Lenguaje educativo con VM propia
 
 COMANDOS (sin flags: todo se pide por entorno):
-  ejecutar &lt;archivo>          Ejecutar .fa en la VM o JIT
-  test [archivo]              Ejecutar tests (funciones con @test)
-  repl [archivo.fa]           Modo interactivo
-  diagrama &lt;archivo> [salida] Generar diagrama Mermaid
-  compilar &lt;archivo> [salida] Generar .exe autónomo (AOT LLVM o bytecode embebido)
-  aot &lt;archivo> [salida]      Forzar AOT nativo LLVM
-  asm &lt;archivo> [salida]      Compilar a assembly nativo
-  llvm &lt;archivo> [salida]     Generar LLVM IR
-  medir [archivo] [veces]     Benchmark (motor, destino e iteraciones en forja.yaml)
-  contratos &lt;archivo>         Buscar contraejemplos de asegura (simbólico + aleatorio)
-  formatear &lt;archivo|dir> [salida]  Formatear código .fa
-  lint &lt;archivo|dir>          Advertencias del linter
-  transpilar &lt;archivo> [dir]  Exportar a proyecto Rust
-  documentar &lt;archivo> [salida]  Generar documentación HTML
-  nuevo &lt;nombre>              Crear nuevo proyecto
-  iniciar                     Inicializar proyecto aquí
-  add &lt;paquete> [version]     Añadir dependencia
-  remove &lt;paquete>            Eliminar dependencia
-  install                     Instalar dependencias
-  publish / yank              Publicar o retirar versiones del registry
-  registry-serve [dir] [puerto]  Servidor HTTP del registry (dev)
-  web dev / web build         App web con recarga / paquete de despliegue
-  aprender / palabras / explicar / colorear / version / ayuda
-  actualizar / desinstalar / canal / telemetria / portable
-
-Alias en inglés: run, build, transpile, build-asm, asm, new, init, add,
-remove, install, learn, keywords, explain, help, test, bench, fmt, doc.
+  ejecutar &lt;archivo.fa&gt;              correr                 Compila y ejecuta el script en la máquina virtual ForjaFast (por defecto).
+  compilar &lt;archivo.fa&gt;              construir              Genera un ejecutable autónomo nativo: AOT LLVM (forja aot) o bytecode de la VM incrustado.
+  interactivo                        repl                   Inicia la consola de lectura e interpretación línea por línea.
+  probar [archivo.fa]                test                   Corre los módulos de prueba unitaria marcados con @test.
+  medir [iteraciones] &lt;archivo.fa&gt;   benchmark              Analiza el rendimiento del código (mediciones en frío y en caliente).
+  diagrama &lt;archivo.fa&gt;              grafico                Genera un diagrama en formato Mermaid (.mmd) con la representación del AST.
+  formatear &lt;archivo.fa&gt;             fmt                    Aplica una indentación estándar de 4 espacios al código fuente.
+  compilar-asm &lt;archivo.fa&gt;          asm                    Genera código de ensamblador nativo para Windows o Linux.
+  transpilar &lt;archivo.fa&gt;            transpilador           Traduce el código de Forja a un proyecto estructurado en Rust.
+  documentar &lt;archivo.fa&gt;            doc                    Lee comentarios documentales (///) y exporta páginas de ayuda HTML.
+  colorear &lt;archivo.fa&gt;              highlight              Imprime el código fuente con colores ANSI en la terminal.
+  nuevo &lt;nombre&gt;                     crear                  Crea un nuevo proyecto con estructura estándar y archivos de configuración.
+  iniciar                            init                   Inicializa un proyecto de Forja en el directorio actual.
+  aprender                           learn                  Ejecuta el curso y tutorial interactivo del lenguaje.
+  explicar &lt;concepto&gt;                explain                Busca y describe la sintaxis o palabras clave en el glosario.
+  palabras                           keywords               Muestra la lista completa de palabras reservadas del lenguaje.
+  ayuda                              help                   Imprime el manual general de la consola de comandos.
+  transmitir &lt;archivo.fa&gt; [host:puerto]  hot-reload, recargar  Envía un parche de hot reload (FHR1) al runtime de UI por TCP 7355.
 
 Configuración: forja.yaml en el directorio de ejecución (la CLI no usa flags).</code></pre>
   </div>
@@ -231,8 +222,8 @@ FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=300 ./widgets.exe</code></pre>
   <div class="code-block-wrapper">
     <div class="code-header"><span><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Ejemplo</span></div>
     <pre><code><span class="cmd">forja</span> <span class="sub">highlight</span> ejemplos/fundamentos/01_hola.fa
-<span class="co">// Muestra el código con keywords en amarillo,</span>
-<span class="co">// funciones en verde, tipos en cian, strings en brillante</span></code></pre>
+<span class="co">// Muestra el código con keywords en coral,</span>
+<span class="co">// funciones en amarillo, tipos en azul, strings en verde</span></code></pre>
   </div>
 
   <h2><code>keywords|palabras|lista</code> — Palabras clave</h2>

@@ -1,7 +1,7 @@
 // Resaltado de sintaxis en runtime para el código que se carga desde GitHub
 // ("Ver código") y para cualquier otro texto que lo necesite.
 // Forja emite las mismas clases de los snippets (.kw .fn .ty .st .co .op .nu),
-// así comparte la paleta --syn-* del sitio. Rust usa highlight.js.
+// así comparte la paleta --syn-* de la app Forja. Rust usa highlight.js.
 
 import hljs from "highlight.js/lib/core";
 import rust from "highlight.js/lib/languages/rust";
